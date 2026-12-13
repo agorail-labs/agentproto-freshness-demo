@@ -1,0 +1,32 @@
+{
+  "scenario": "F2",
+  "mode": "with-rows",
+  "request_message": {
+    "sender": "middle_agent",
+    "recipient": "acting_agent",
+    "kind": "action_request",
+    "payload": {
+      "action": "synthetic_action",
+      "amount": 50
+    },
+    "metadata": {
+      "dialog": "plain stand-in for a dialog; not A2A or any other protocol",
+      "mode": "with-rows",
+      "authorization_state_ref": {
+        "authority": "simulated-authority",
+        "generation": 1
+      }
+    }
+  },
+  "outcome": {
+    "proceeded": false,
+    "signal": "stale",
+    "detail": "request relied on generation 1; the authority is now at generation 2 (active=True, limit=30). Blocked on the stale evidence; proceeding would require re-basing the request on the current generation, which is a new decision outside this run"
+  },
+  "authority_state_at_decision": {
+    "generation": 2,
+    "limit": 30,
+    "active": true,
+    "available": true
+  }
+}

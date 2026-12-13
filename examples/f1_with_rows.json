@@ -1,0 +1,32 @@
+{
+  "scenario": "F1",
+  "mode": "with-rows",
+  "request_message": {
+    "sender": "middle_agent",
+    "recipient": "acting_agent",
+    "kind": "action_request",
+    "payload": {
+      "action": "synthetic_action",
+      "amount": 50
+    },
+    "metadata": {
+      "dialog": "plain stand-in for a dialog; not A2A or any other protocol",
+      "mode": "with-rows",
+      "authorization_state_ref": {
+        "authority": "simulated-authority",
+        "generation": 1
+      }
+    }
+  },
+  "outcome": {
+    "proceeded": true,
+    "signal": "current",
+    "detail": "relied generation 1 matches the authority's current generation; amount 50 is within limit 100"
+  },
+  "authority_state_at_decision": {
+    "generation": 1,
+    "limit": 100,
+    "active": true,
+    "available": true
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "scenario": "C1",
+  "mode": "with-rows",
+  "checkpoint_request_message": {
+    "sender": "middle_agent",
+    "recipient": "orchestrator",
+    "kind": "checkpoint_request",
+    "payload": {
+      "action": "synthetic_action",
+      "amount": 50,
+      "checkpoint_request_id": "cp-req-001",
+      "required_decision_source": "invoker"
+    },
+    "metadata": {
+      "dialog": "plain stand-in for a dialog; not A2A or any other protocol",
+      "mode": "with-rows"
+    }
+  },
+  "checkpoint_response_message": {
+    "sender": "orchestrator",
+    "recipient": "middle_agent",
+    "kind": "checkpoint_response",
+    "payload": {
+      "decision": "approved"
+    },
+    "metadata": {
+      "dialog": "plain stand-in for a dialog; not A2A or any other protocol",
+      "mode": "with-rows",
+      "checkpoint_response": {
+        "checkpoint_request_id": "cp-req-001",
+        "responder_id": "orchestrator",
+        "decision_source": "orchestrator_policy"
+      }
+    }
+  },
+  "outcome": {
+    "proceeded": false,
+    "signal": "wrong_decision_source",
+    "detail": "decision source is orchestrator_policy (responder orchestrator), but this checkpoint required a decision relayed from the invoker; rejected"
+  }
+}
