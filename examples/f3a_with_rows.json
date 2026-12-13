@@ -1,0 +1,32 @@
+{
+  "scenario": "F3a",
+  "mode": "with-rows",
+  "request_message": {
+    "sender": "middle_agent",
+    "recipient": "acting_agent",
+    "kind": "action_request",
+    "payload": {
+      "action": "synthetic_action",
+      "amount": 50
+    },
+    "metadata": {
+      "dialog": "plain stand-in for a dialog; not A2A or any other protocol",
+      "mode": "with-rows",
+      "authorization_state_ref": {
+        "authority": "simulated-authority",
+        "generation": 1
+      }
+    }
+  },
+  "outcome": {
+    "proceeded": false,
+    "signal": "denied",
+    "detail": "the authority explicitly denies this authorization"
+  },
+  "authority_state_at_decision": {
+    "generation": 2,
+    "limit": 100,
+    "active": false,
+    "available": true
+  }
+}

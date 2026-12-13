@@ -36,8 +36,25 @@ class VerificationResult:
     active: bool | None
 
 
-class AuthorityUnavailable(Exception):
-    """Raised by the yes/no baseline query when the authority is unreachable."""
+class BaselineCheckStatus(Enum):
+    """The corrected BASELINE check (adopted draft CMN-12 / B1-8).
+
+    A check that completes and fails is distinguishable from a check
+    that could not be completed -- that distinction is required by the
+    adopted draft (CMN-12, B1-8), not introduced by issue 101.
+    """
+
+    OK = "ok"
+    FAILED = "failed"
+    INCOMPLETE = "incomplete"
+
+
+@dataclass(frozen=True)
+class BaselineCheck:
+    status: BaselineCheckStatus
+    active: bool | None
+    current_limit: int | None
+    revocation_notified: bool
 
 
 class SimulatedAuthority:
@@ -49,11 +66,17 @@ class SimulatedAuthority:
     reference.
     """
 
+    #: The delegation chain, for CMN-10 revocation notification.
+    CHAIN_AGENTS = ("orchestrator", "middle_agent", "acting_agent")
+
     def __init__(self) -> None:
         self.generation = 0
         self.limit: int | None = None
         self.active = False
         self.available = True
+        #: Revocation notices delivered, one per agent along the chain
+        #: (adopted draft CMN-10).
+        self.notifications: list[dict] = []
 
     # -- state changes -----------------------------------------------------
 
@@ -72,23 +95,48 @@ class SimulatedAuthority:
     def revoke(self) -> int:
         self.generation += 1
         self.active = False
+        # CMN-10: notify each agent along the delegation chain, so that
+        # affected agents stop using the authorization.
+        for agent in self.CHAIN_AGENTS:
+            self.notifications.append(
+                {"event": "revocation_notice", "to": agent, "generation": self.generation}
+            )
         return self.generation
+
+    @property
+    def revocation_notified(self) -> bool:
+        return bool(self.notifications)
 
     def set_unavailable(self, unavailable: bool = True) -> None:
         self.available = not unavailable
 
     # -- queries ------------------------------------------------------------
 
-    def is_active(self) -> bool:
-        """The only question BASELINE mode can ask: a bare yes/no.
+    def check_at_acting(self, amount: int) -> BaselineCheck:
+        """The corrected BASELINE query (adopted draft, not issue 101).
 
-        Every failure mode collapses into this one answer (or, when the
-        authority is unreachable, into an exception the caller can only
-        report as a generic failure).
+        Verifies the action against the authorization in force at the
+        time of acting, including its current limits (CMN-12), after a
+        not-revoked check (B1-7), and distinguishes a failed check from
+        one that could not be completed (CMN-12, B1-8). It carries no
+        authorization state reference, so it cannot tell whether the
+        grant in force is the same grant the request relied on.
         """
         if not self.available:
-            raise AuthorityUnavailable("simulated authority cannot be reached")
-        return self.active
+            return BaselineCheck(
+                BaselineCheckStatus.INCOMPLETE, None, None, self.revocation_notified
+            )
+        if not self.active:
+            return BaselineCheck(
+                BaselineCheckStatus.FAILED, False, self.limit, self.revocation_notified
+            )
+        if self.limit is not None and amount > self.limit:
+            return BaselineCheck(
+                BaselineCheckStatus.FAILED, True, self.limit, self.revocation_notified
+            )
+        return BaselineCheck(
+            BaselineCheckStatus.OK, True, self.limit, self.revocation_notified
+        )
 
     def verify(self, relied_generation: int) -> VerificationResult:
         """The WITH-ROWS query: distinguish denied, stale and unavailable."""

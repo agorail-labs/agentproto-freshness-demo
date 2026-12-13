@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agentproto-freshness-demo"
-version = "0.1.0"
+version = "0.2.0"
 description = "What the authorization-freshness requirements proposed in agentproto issue 101 (CMN-13, CMN-14, B2-5) make detectable in a three-agent chain"
 readme = "README.md"
 license = { text = "Apache-2.0" }

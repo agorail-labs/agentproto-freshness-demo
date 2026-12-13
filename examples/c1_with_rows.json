@@ -8,6 +8,7 @@
     "payload": {
       "action": "synthetic_action",
       "amount": 50,
+      "operation_id": "op-cp-req-001",
       "checkpoint_request_id": "cp-req-001",
       "required_decision_source": "invoker"
     },
@@ -21,7 +22,8 @@
     "recipient": "middle_agent",
     "kind": "checkpoint_response",
     "payload": {
-      "decision": "approved"
+      "decision": "approved",
+      "authorized_operation": "op-cp-req-001"
     },
     "metadata": {
       "dialog": "plain stand-in for a dialog; not A2A or any other protocol",

@@ -1,4 +1,4 @@
-"""The seven scenarios, each run in both modes.
+"""The scenarios, each run in both modes (F3 in two variants, F3a/F3b).
 
 Every scenario starts from the same setup (see EXPECTED.md): a synthetic
 authorization with limit 100 granted at generation 1, and a request for
@@ -18,14 +18,28 @@ from .checkpoints import Checkpoint, checkpoint_response, evaluate_checkpoint_re
 AMOUNT = 50
 INITIAL_LIMIT = 100
 
+# Which adopted-draft requirement the corrected BASELINE relies on.
+BASELINE_BASIS = {
+    "F1": "CMN-12 (verification at acting time)",
+    "F2": "CMN-12 (verification against current limits)",
+    "F3a": "CMN-10 (revocation notification), B1-7 (not-revoked check), B1-8",
+    "F3b": "CMN-10 (notification), CMN-12 (check at acting time — passes)",
+    "F4": "CMN-12, B1-8 (failed vs incomplete)",
+    "F5": "CMN-12, B1-8 (failed vs incomplete)",
+    "C1": "B2-1, B2-2, B2-3, B2-4 (all satisfied — baseline cannot catch this)",
+    "C2": "B2-3, B2-4 (response authorizes only the operation it answers)",
+}
+
+# Issue-101 row that makes any REMAINING difference (v0.2).
 ROW_FOR_SCENARIO = {
     "F1": "— (control: no row needed)",
-    "F2": "CMN-13, surfaced through CMN-14",
-    "F3": "CMN-13, surfaced through CMN-14",
-    "F4": "CMN-14",
-    "F5": "CMN-14",
+    "F2": "— (no action difference; CMN-14's `stale` adds signal precision only)",
+    "F3a": "— (no difference)",
+    "F3b": "CMN-13, surfaced through CMN-14",
+    "F4": "— (no difference; distinction is CMN-12/B1-8)",
+    "F5": "— (no difference; distinction is CMN-12/B1-8)",
     "C1": "B2-5",
-    "C2": "B2-5",
+    "C2": "— (no action difference; B2-5 catches it by correlation, baseline by B2-3/B2-4)",
 }
 
 
@@ -57,8 +71,13 @@ def _run_action_scenario(scenario: str, mode: str) -> ScenarioResult:
     # ... then, while it is in flight, the scenario's change happens.
     if scenario == "F2":
         authority.amend(30)  # narrowed: limit 100 -> 30, still active (gen 2)
-    elif scenario == "F3":
+    elif scenario == "F3a":
+        # Revoked in flight; the CMN-10 revocation notice is delivered
+        # along the chain (revoke() delivers it) before the request
+        # reaches the acting agent. No re-grant.
         authority.revoke()  # gen 2
+    elif scenario == "F3b":
+        authority.revoke()  # gen 2 (notice delivered along the chain)
         authority.grant(INITIAL_LIMIT)  # re-granted, identical terms (gen 3)
     elif scenario == "F4":
         authority.revoke()  # explicit denial at verification time
@@ -131,7 +150,7 @@ def _run_checkpoint_scenario(scenario: str, mode: str) -> ScenarioResult:
     return ScenarioResult(scenario, mode, outcome, example)
 
 
-SCENARIOS = ("F1", "F2", "F3", "F4", "F5", "C1", "C2")
+SCENARIOS = ("F1", "F2", "F3a", "F3b", "F4", "F5", "C1", "C2")
 
 
 def run_scenario(scenario: str, mode: str) -> ScenarioResult:

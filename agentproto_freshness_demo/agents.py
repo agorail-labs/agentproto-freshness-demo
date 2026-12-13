@@ -3,16 +3,19 @@
 The orchestrator issues a request that relies on an authorization granted
 earlier by the simulated authority. The middle agent forwards it. The
 acting agent verifies with the authority before acting — in BASELINE
-mode with a yes/no question only, in WITH-ROWS mode with the generation
-the request relied on (CMN-13) and a status that distinguishes denied,
-stale and unavailable (CMN-14).
+mode with everything the adopted draft already requires (revocation
+notification CMN-10, a not-revoked check B1-7, a failed/incomplete
+distinction CMN-12/B1-8, and verification against the authorization in
+force including its current limits), and in WITH-ROWS mode additionally
+with the generation the request relied on (CMN-13) and a status that
+distinguishes denied, stale and unavailable (CMN-14).
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .authority import AuthorityUnavailable, SimulatedAuthority, VerificationStatus
+from .authority import BaselineCheckStatus, SimulatedAuthority, VerificationStatus
 from .messages import AUTHORITY_ID, Message, base_metadata
 
 BASELINE = "baseline"
@@ -76,21 +79,46 @@ class ActingAgent:
         return self._decide_with_rows(message, authority, amount)
 
     def _decide_baseline(self, authority: SimulatedAuthority, amount: int) -> Outcome:
-        # The only question available: "is it active?" Every failure —
-        # denial, outage — arrives as the same generic signal, and an
-        # active-but-changed authorization is invisible.
-        try:
-            active = authority.is_active()
-        except AuthorityUnavailable:
-            return Outcome(False, "not_verified", "authority could not be reached")
-        if active:
+        # The corrected baseline (adopted draft): a revocation is
+        # notified along the chain (CMN-10); on the request's arrival
+        # the acting agent checks the authorization as not revoked
+        # (B1-7) and verifies the action against the authorization in
+        # force at acting time, including its current limits (CMN-12);
+        # a failed check is distinguishable from one that could not be
+        # completed (CMN-12, B1-8). What the baseline cannot do is tell
+        # whether the grant in force is the same grant the request
+        # relied on -- it carries no state reference (that is CMN-13).
+        check = authority.check_at_acting(amount)
+        if check.status is BaselineCheckStatus.INCOMPLETE:
             return Outcome(
-                True,
-                "active",
-                "authority answered 'active'; no state reference was carried, "
-                "so no change since the request was issued can be detected",
+                False,
+                "check_incomplete",
+                "the check could not be completed (authority unreachable); "
+                "distinguishable from a failed check (CMN-12, B1-8)",
             )
-        return Outcome(False, "not_verified", "authority did not confirm the authorization")
+        if check.status is BaselineCheckStatus.FAILED:
+            if not check.active:
+                reason = "the authorization is not in force (revoked or denied)"
+                if check.revocation_notified:
+                    reason += "; a revocation notice was delivered along the chain (CMN-10)"
+            else:
+                reason = (
+                    f"amount {amount} exceeds the current limit "
+                    f"{check.current_limit} of the authorization in force"
+                )
+            return Outcome(False, "check_failed", f"the check completed and failed: {reason}")
+        detail = (
+            "checked at acting time against the authorization in force: "
+            f"active, amount {amount} within current limit {check.current_limit}"
+        )
+        if check.revocation_notified:
+            detail += (
+                "; a revocation notice was received along the chain (CMN-10), "
+                "but an authorization is in force again on the terms checked -- "
+                "the baseline carries no state reference, so it cannot tell "
+                "whether this is the grant the request relied on or a replacement"
+            )
+        return Outcome(True, "active", detail)
 
     def _decide_with_rows(
         self, message: Message, authority: SimulatedAuthority, amount: int
