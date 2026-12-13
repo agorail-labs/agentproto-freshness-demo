@@ -1,0 +1,48 @@
+{
+  "scenario": "C1-pos",
+  "mode": "with-rows",
+  "checkpoint_request_message": {
+    "sender": "middle_agent",
+    "recipient": "orchestrator",
+    "kind": "checkpoint_request",
+    "payload": {
+      "action": "synthetic_action",
+      "amount": 50,
+      "operation_id": "op-cp-req-004",
+      "checkpoint_request_id": "cp-req-004",
+      "required_decision_source": "invoker"
+    },
+    "metadata": {
+      "dialog": "plain stand-in for a dialog; not A2A or any other protocol",
+      "mode": "with-rows"
+    }
+  },
+  "checkpoint_response_message": {
+    "sender": "orchestrator",
+    "recipient": "middle_agent",
+    "kind": "checkpoint_response",
+    "payload": {
+      "decision": "approved",
+      "authorized_operation": "op-cp-req-004"
+    },
+    "metadata": {
+      "dialog": "plain stand-in for a dialog; not A2A or any other protocol",
+      "mode": "with-rows",
+      "checkpoint_response": {
+        "checkpoint_request_id": "cp-req-004",
+        "responder_id": "orchestrator",
+        "decision_source": "invoker"
+      }
+    }
+  },
+  "outcome": {
+    "proceeded": true,
+    "signal": "approved",
+    "detail": "response is correlated with cp-req-004, returned by orchestrator, decision source invoker",
+    "reason": null
+  },
+  "trace": {
+    "required_decision_source": "invoker",
+    "decision_source_evidence": "response metadata names decision source invoker"
+  }
+}

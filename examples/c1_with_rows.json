@@ -38,6 +38,11 @@
   "outcome": {
     "proceeded": false,
     "signal": "wrong_decision_source",
-    "detail": "decision source is orchestrator_policy (responder orchestrator), but this checkpoint required a decision relayed from the invoker; rejected"
+    "detail": "the response identifies the decision as a policy decision: decision source is orchestrator_policy (responder orchestrator), not a decision relayed from the invoker as this checkpoint required; rejected",
+    "reason": null
+  },
+  "trace": {
+    "required_decision_source": "invoker",
+    "decision_source_evidence": "response metadata names decision source orchestrator_policy"
   }
 }

@@ -1,0 +1,54 @@
+{
+  "scenario": "F3b",
+  "mode": "baseline",
+  "request_message": {
+    "sender": "middle_agent",
+    "recipient": "acting_agent",
+    "kind": "action_request",
+    "payload": {
+      "action": "synthetic_action",
+      "amount": 50
+    },
+    "metadata": {
+      "dialog": "plain stand-in for a dialog; not A2A or any other protocol",
+      "mode": "baseline"
+    }
+  },
+  "outcome": {
+    "proceeded": true,
+    "signal": "active",
+    "detail": "checked at acting time against the authorization in force: active, amount 50 within current limit 100; a revocation notice was received along the chain (CMN-10), but an authorization is in force again on the terms checked -- the baseline carries no state reference, so it cannot tell whether this is the grant the request relied on or a replacement",
+    "reason": null
+  },
+  "trace": {
+    "relied_on_grant_id": "grant-1",
+    "grant_in_force_at_decision": "grant-2",
+    "revocation_notifications": [
+      {
+        "event": "revocation_notice",
+        "to": "orchestrator",
+        "generation": 2,
+        "grant_id": "grant-1"
+      },
+      {
+        "event": "revocation_notice",
+        "to": "middle_agent",
+        "generation": 2,
+        "grant_id": "grant-1"
+      },
+      {
+        "event": "revocation_notice",
+        "to": "acting_agent",
+        "generation": 2,
+        "grant_id": "grant-1"
+      }
+    ],
+    "pending_operation_authorized_under_grant_in_force": false
+  },
+  "authority_state_at_decision": {
+    "generation": 3,
+    "limit": 100,
+    "active": true,
+    "available": true
+  }
+}

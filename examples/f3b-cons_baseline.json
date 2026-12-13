@@ -1,0 +1,54 @@
+{
+  "scenario": "F3b-cons",
+  "mode": "baseline",
+  "request_message": {
+    "sender": "middle_agent",
+    "recipient": "acting_agent",
+    "kind": "action_request",
+    "payload": {
+      "action": "synthetic_action",
+      "amount": 50
+    },
+    "metadata": {
+      "dialog": "plain stand-in for a dialog; not A2A or any other protocol",
+      "mode": "baseline"
+    }
+  },
+  "outcome": {
+    "proceeded": false,
+    "signal": "check_failed",
+    "detail": "the check completed and failed: the grant this pending operation relied on (grant-1) was revoked and its revocation was notified along the chain (CMN-10); the grant in force (grant-2) is a replacement grant, and the pending operation is not authorized under it, so the operation does not proceed",
+    "reason": "not_authorized_under_replacement_grant"
+  },
+  "trace": {
+    "relied_on_grant_id": "grant-1",
+    "grant_in_force_at_decision": "grant-2",
+    "revocation_notifications": [
+      {
+        "event": "revocation_notice",
+        "to": "orchestrator",
+        "generation": 2,
+        "grant_id": "grant-1"
+      },
+      {
+        "event": "revocation_notice",
+        "to": "middle_agent",
+        "generation": 2,
+        "grant_id": "grant-1"
+      },
+      {
+        "event": "revocation_notice",
+        "to": "acting_agent",
+        "generation": 2,
+        "grant_id": "grant-1"
+      }
+    ],
+    "pending_operation_authorized_under_grant_in_force": false
+  },
+  "authority_state_at_decision": {
+    "generation": 3,
+    "limit": 100,
+    "active": true,
+    "available": true
+  }
+}

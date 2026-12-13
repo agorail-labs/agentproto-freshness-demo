@@ -14,14 +14,41 @@
       "mode": "with-rows",
       "authorization_state_ref": {
         "authority": "simulated-authority",
-        "generation": 1
+        "generation": 1,
+        "grant_id": "grant-1"
       }
     }
   },
   "outcome": {
     "proceeded": false,
     "signal": "denied",
-    "detail": "the authority explicitly denies this authorization"
+    "detail": "the authority explicitly denies this authorization",
+    "reason": null
+  },
+  "trace": {
+    "relied_on_grant_id": "grant-1",
+    "grant_in_force_at_decision": "grant-1",
+    "revocation_notifications": [
+      {
+        "event": "revocation_notice",
+        "to": "orchestrator",
+        "generation": 2,
+        "grant_id": "grant-1"
+      },
+      {
+        "event": "revocation_notice",
+        "to": "middle_agent",
+        "generation": 2,
+        "grant_id": "grant-1"
+      },
+      {
+        "event": "revocation_notice",
+        "to": "acting_agent",
+        "generation": 2,
+        "grant_id": "grant-1"
+      }
+    ],
+    "pending_operation_authorized_under_grant_in_force": false
   },
   "authority_state_at_decision": {
     "generation": 2,

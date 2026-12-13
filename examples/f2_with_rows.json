@@ -14,14 +14,22 @@
       "mode": "with-rows",
       "authorization_state_ref": {
         "authority": "simulated-authority",
-        "generation": 1
+        "generation": 1,
+        "grant_id": "grant-1"
       }
     }
   },
   "outcome": {
     "proceeded": false,
     "signal": "stale",
-    "detail": "request relied on generation 1; the authority is now at generation 2 (active=True, limit=30). Blocked on the stale evidence; proceeding would require re-basing the request on the current generation, which is a new decision outside this run"
+    "detail": "request relied on generation 1; the authority is now at generation 2 (active=True, limit=30). Blocked on the stale evidence; proceeding would require re-basing the request on the current generation and re-verifying against the current terms, which is a new decision outside this run; re-basing alone would not permit this request: amount 50 exceeds the current limit 30",
+    "reason": null
+  },
+  "trace": {
+    "relied_on_grant_id": "grant-1",
+    "grant_in_force_at_decision": "grant-1",
+    "revocation_notifications": [],
+    "pending_operation_authorized_under_grant_in_force": false
   },
   "authority_state_at_decision": {
     "generation": 2,

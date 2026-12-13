@@ -1,0 +1,43 @@
+{
+  "scenario": "C1",
+  "mode": "baseline",
+  "checkpoint_request_message": {
+    "sender": "middle_agent",
+    "recipient": "orchestrator",
+    "kind": "checkpoint_request",
+    "payload": {
+      "action": "synthetic_action",
+      "amount": 50,
+      "operation_id": "op-cp-req-001",
+      "checkpoint_request_id": "cp-req-001",
+      "required_decision_source": "invoker"
+    },
+    "metadata": {
+      "dialog": "plain stand-in for a dialog; not A2A or any other protocol",
+      "mode": "baseline"
+    }
+  },
+  "checkpoint_response_message": {
+    "sender": "orchestrator",
+    "recipient": "middle_agent",
+    "kind": "checkpoint_response",
+    "payload": {
+      "decision": "approved",
+      "authorized_operation": "op-cp-req-001"
+    },
+    "metadata": {
+      "dialog": "plain stand-in for a dialog; not A2A or any other protocol",
+      "mode": "baseline"
+    }
+  },
+  "outcome": {
+    "proceeded": true,
+    "signal": "approved",
+    "detail": "response authorizes the operation in this request (B2-3); it carries no responder identity or decision source in dialog metadata, so nothing distinguishes its decision source from the invoker decision the checkpoint required",
+    "reason": null
+  },
+  "trace": {
+    "required_decision_source": "invoker",
+    "decision_source_evidence": "none in dialog metadata; decision source not established by the limited baseline"
+  }
+}

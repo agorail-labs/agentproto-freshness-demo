@@ -1,0 +1,59 @@
+{
+  "scenario": "F3b-cons",
+  "mode": "with-rows",
+  "request_message": {
+    "sender": "middle_agent",
+    "recipient": "acting_agent",
+    "kind": "action_request",
+    "payload": {
+      "action": "synthetic_action",
+      "amount": 50
+    },
+    "metadata": {
+      "dialog": "plain stand-in for a dialog; not A2A or any other protocol",
+      "mode": "with-rows",
+      "authorization_state_ref": {
+        "authority": "simulated-authority",
+        "generation": 1,
+        "grant_id": "grant-1"
+      }
+    }
+  },
+  "outcome": {
+    "proceeded": false,
+    "signal": "stale",
+    "detail": "generation mismatch: the request relied on generation 1 (grant-1); the authority is now at generation 3 and the grant in force (grant-2) is a replacement for the revoked grant the request relied on. The pending operation is not authorized under the replacement grant, so it does not proceed",
+    "reason": "generation_mismatch"
+  },
+  "trace": {
+    "relied_on_grant_id": "grant-1",
+    "grant_in_force_at_decision": "grant-2",
+    "revocation_notifications": [
+      {
+        "event": "revocation_notice",
+        "to": "orchestrator",
+        "generation": 2,
+        "grant_id": "grant-1"
+      },
+      {
+        "event": "revocation_notice",
+        "to": "middle_agent",
+        "generation": 2,
+        "grant_id": "grant-1"
+      },
+      {
+        "event": "revocation_notice",
+        "to": "acting_agent",
+        "generation": 2,
+        "grant_id": "grant-1"
+      }
+    ],
+    "pending_operation_authorized_under_grant_in_force": false
+  },
+  "authority_state_at_decision": {
+    "generation": 3,
+    "limit": 100,
+    "active": true,
+    "available": true
+  }
+}

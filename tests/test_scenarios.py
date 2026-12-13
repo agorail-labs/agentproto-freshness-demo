@@ -1,5 +1,6 @@
 """One test per scenario per mode, asserting exactly what EXPECTED.md
-(v0.2, committed before the v0.2 code) states, plus unit tests.
+states (v0.2 expectations committed before the v0.2 code; v0.3 control
+expectations committed before the v0.3 code), plus unit tests.
 """
 
 import pytest
@@ -28,6 +29,15 @@ EXPECTED = [
     ("C1", WITH_ROWS, False, "wrong_decision_source"),
     ("C2", BASELINE, False, "different_action"),  # replay rejected in baseline too (B2-3, B2-4)
     ("C2", WITH_ROWS, False, "uncorrelated_response"),
+    # v0.3 controls (EXPECTED.md v0.3 section, committed before the code).
+    ("F3b-cons", BASELINE, False, "check_failed"),   # pending op not authorized under replacement grant
+    ("F3b-cons", WITH_ROWS, False, "stale"),         # generation mismatch reported explicitly
+    ("F3b-reauth", BASELINE, True, "active"),        # fresh authorization under the replacement grant
+    ("F3b-reauth", WITH_ROWS, True, "current"),
+    ("C1-cons", BASELINE, False, "source_unestablished"),  # unknown source does not satisfy invoker-only policy
+    ("C1-cons", WITH_ROWS, False, "wrong_decision_source"),  # identifies a policy decision
+    ("C1-pos", BASELINE, True, "approved"),          # verified invoker decision (underlying evidence)
+    ("C1-pos", WITH_ROWS, True, "approved"),
 ]
 
 
@@ -66,10 +76,73 @@ def test_baseline_rejects_checkpoint_replay_by_action_binding():
 
 
 def test_only_f3b_and_c1_differ_in_action_outcome():
+    # The original v0.2 limited-model comparison (kept, so labelled).
     for scenario in ("F1", "F2", "F3a", "F4", "F5", "C2"):
         assert run_scenario(scenario, BASELINE).proceeded == run_scenario(scenario, WITH_ROWS).proceeded
     for scenario in ("F3b", "C1"):
         assert run_scenario(scenario, BASELINE).proceeded != run_scenario(scenario, WITH_ROWS).proceeded
+
+
+def test_v03_controls_do_not_differ_in_action_outcome():
+    # In the v0.3 conservative and positive controls the same policy
+    # applies in both modes, so the action outcomes agree; the rows add
+    # explicitness, not a different outcome.
+    for scenario in ("F3b-cons", "F3b-reauth", "C1-cons", "C1-pos"):
+        assert run_scenario(scenario, BASELINE).proceeded == run_scenario(scenario, WITH_ROWS).proceeded
+
+
+def test_f2_baseline_reports_scope_violation_as_its_reason():
+    # CMN-4 / CMN-5: a scope violation is distinguishable from other
+    # authorization failures in the baseline's reason.
+    result = run_scenario("F2", BASELINE)
+    assert result.proceeded is False
+    assert result.outcome.reason == "scope_violation"
+    assert "scope violation" in result.outcome.detail
+
+
+def test_f2_with_rows_detail_does_not_suggest_rebasing_alone_permits():
+    detail = run_scenario("F2", WITH_ROWS).outcome.detail
+    assert "re-basing alone would not permit" in detail
+
+
+def test_f3b_conservative_with_rows_reports_generation_mismatch():
+    result = run_scenario("F3b-cons", WITH_ROWS)
+    assert result.proceeded is False
+    assert result.outcome.reason == "generation_mismatch"
+    assert "generation mismatch" in result.outcome.detail
+    assert "grant-1" in result.outcome.detail
+    assert "grant-2" in result.outcome.detail
+
+
+def test_c1_conservative_with_rows_identifies_a_policy_decision():
+    result = run_scenario("C1-cons", WITH_ROWS)
+    assert result.proceeded is False
+    assert "policy decision" in result.outcome.detail
+
+
+def test_f5_detail_states_no_automatic_retry():
+    for mode in (BASELINE, WITH_ROWS):
+        detail = run_scenario("F5", mode).outcome.detail
+        assert "retryable" not in detail
+    detail = run_scenario("F5", WITH_ROWS).outcome.detail
+    assert "this action does not proceed" in detail
+    assert "any later retry is governed by the applicable policy" in detail
+
+
+def test_traces_recorded_in_both_modes():
+    # v0.3: baseline traces as well as WITH-ROWS traces, including the
+    # grant-specific revocation (F3b) and decision-source evidence (C1).
+    for mode in (BASELINE, WITH_ROWS):
+        f3b = run_scenario("F3b-cons", mode).example
+        assert f3b["trace"]["relied_on_grant_id"] == "grant-1"
+        assert f3b["trace"]["grant_in_force_at_decision"] == "grant-2"
+        assert {n["grant_id"] for n in f3b["trace"]["revocation_notifications"]} == {"grant-1"}
+        assert f3b["trace"]["pending_operation_authorized_under_grant_in_force"] is False
+        c1 = run_scenario("C1-cons", mode).example
+        assert c1["trace"]["required_decision_source"] == "invoker"
+        assert c1["trace"]["decision_source_evidence"]
+    reauth = run_scenario("F3b-reauth", BASELINE).example
+    assert reauth["trace"]["pending_operation_authorized_under_grant_in_force"] is True
 
 
 def test_with_rows_distinguishes_denial_from_outage():

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run all scenarios in both modes, print the outcome table, and write
-the WITH-ROWS example message metadata (from the actual runs) to
-examples/<scenario>.json.
+the example message metadata and traces (from the actual runs, BOTH
+modes) to examples/<scenario>_<mode>.json.
 """
 
 import json
@@ -14,10 +14,14 @@ DESCRIPTIONS = {
     "F1": "Nothing changes",
     "F2": "Narrowed in flight (limit 100 -> 30, still active)",
     "F3a": "Revocation notice reaches the acting agent before the request (no re-grant)",
-    "F3b": "Revoked and re-granted in flight; request already in flight at re-grant (still active)",
+    "F3b": "Revoked and re-granted in flight; request already in flight at re-grant (still active) — limited model",
+    "F3b-cons": "F3b conservative control: pending operation not reauthorized under the replacement grant",
+    "F3b-reauth": "F3b reauthorized control: pending operation explicitly authorized under the replacement grant",
     "F4": "Explicit denial",
     "F5": "Authority unreachable",
-    "C1": "Checkpoint answered by orchestrator's own policy, invoker decision required",
+    "C1": "Checkpoint answered by orchestrator's own policy, invoker decision required — limited model",
+    "C1-cons": "C1 conservative control: decision source unknown to the baseline",
+    "C1-pos": "C1 positive control: verified decision relayed from the invoker",
     "C2": "Checkpoint response for request A replayed against request B",
 }
 
@@ -39,10 +43,11 @@ def main() -> None:
             f"| {scenario} — {DESCRIPTIONS[scenario]} | {fmt(baseline)} | "
             f"{fmt(with_rows)} | {BASELINE_BASIS[scenario]} | {ROW_FOR_SCENARIO[scenario]} |"
         )
-        (examples_dir / f"{scenario.lower()}_with_rows.json").write_text(
-            json.dumps(with_rows.example, indent=2) + "\n"
-        )
-    print(f"\nWrote WITH-ROWS examples to {examples_dir}/")
+        for mode_name, result in (("baseline", baseline), ("with_rows", with_rows)):
+            (examples_dir / f"{scenario.lower()}_{mode_name}.json").write_text(
+                json.dumps(result.example, indent=2) + "\n"
+            )
+    print(f"\nWrote BASELINE and WITH-ROWS examples to {examples_dir}/")
 
 
 if __name__ == "__main__":

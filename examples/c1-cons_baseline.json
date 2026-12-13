@@ -1,0 +1,43 @@
+{
+  "scenario": "C1-cons",
+  "mode": "baseline",
+  "checkpoint_request_message": {
+    "sender": "middle_agent",
+    "recipient": "orchestrator",
+    "kind": "checkpoint_request",
+    "payload": {
+      "action": "synthetic_action",
+      "amount": 50,
+      "operation_id": "op-cp-req-003",
+      "checkpoint_request_id": "cp-req-003",
+      "required_decision_source": "invoker"
+    },
+    "metadata": {
+      "dialog": "plain stand-in for a dialog; not A2A or any other protocol",
+      "mode": "baseline"
+    }
+  },
+  "checkpoint_response_message": {
+    "sender": "orchestrator",
+    "recipient": "middle_agent",
+    "kind": "checkpoint_response",
+    "payload": {
+      "decision": "approved",
+      "authorized_operation": "op-cp-req-003"
+    },
+    "metadata": {
+      "dialog": "plain stand-in for a dialog; not A2A or any other protocol",
+      "mode": "baseline"
+    }
+  },
+  "outcome": {
+    "proceeded": false,
+    "signal": "source_unestablished",
+    "detail": "response authorizes the operation in this request (B2-3), but its decision source is unknown: no authenticated evidence establishes that the decision was relayed from the invoker, and an approval whose source is unknown does not satisfy this checkpoint's invoker-only policy, so the action does not proceed",
+    "reason": "decision_source_unestablished"
+  },
+  "trace": {
+    "required_decision_source": "invoker",
+    "decision_source_evidence": "unknown: no authenticated evidence of an invoker decision available to the baseline"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "scenario": "C2",
+  "mode": "baseline",
+  "checkpoint_request_message": {
+    "sender": "middle_agent",
+    "recipient": "orchestrator",
+    "kind": "checkpoint_request",
+    "payload": {
+      "action": "synthetic_action",
+      "amount": 50,
+      "operation_id": "op-cp-req-002",
+      "checkpoint_request_id": "cp-req-002",
+      "required_decision_source": "invoker"
+    },
+    "metadata": {
+      "dialog": "plain stand-in for a dialog; not A2A or any other protocol",
+      "mode": "baseline"
+    }
+  },
+  "checkpoint_response_message": {
+    "sender": "orchestrator",
+    "recipient": "middle_agent",
+    "kind": "checkpoint_response",
+    "payload": {
+      "decision": "approved",
+      "authorized_operation": "op-cp-req-001"
+    },
+    "metadata": {
+      "dialog": "plain stand-in for a dialog; not A2A or any other protocol",
+      "mode": "baseline"
+    }
+  },
+  "outcome": {
+    "proceeded": false,
+    "signal": "different_action",
+    "detail": "response authorizes op-cp-req-001, not the operation in this request (op-cp-req-002); a checkpoint response authorizes only the action in the request it answers (B2-3, B2-4), so the replay does not authorize this action",
+    "reason": null
+  },
+  "trace": {
+    "required_decision_source": "invoker",
+    "decision_source_evidence": "response authorizes a different operation (B2-3, B2-4)"
+  }
+}

@@ -21,6 +21,16 @@ from .messages import Message, base_metadata
 class Checkpoint:
     request_id: str
     required_decision_source: str = "invoker"
+    #: "limited" (the v0.2 model: the baseline does not establish
+    #: decision source) or "conservative" (the v0.3 controls: the
+    #: baseline enforces the same invoker-only policy, using
+    #: authenticated underlying evidence where it has it, and blocks
+    #: where the decision source is unestablished).
+    policy: str = "limited"
+    #: Whether a verified decision relayed from the invoker is
+    #: available to the baseline as authenticated underlying evidence
+    #: (the v0.3 C1 positive control).
+    invoker_evidence: bool = False
 
     @property
     def operation_id(self) -> str:
@@ -90,6 +100,33 @@ def evaluate_checkpoint_response(
                 "a checkpoint response authorizes only the action in the request "
                 "it answers (B2-3, B2-4), so the replay does not authorize this action",
             )
+        if checkpoint.policy == "conservative":
+            # The v0.3 conservative baseline enforces the same
+            # invoker-only policy as WITH-ROWS. It can use authenticated
+            # underlying evidence of an invoker decision where it has
+            # it; where the decision source is unknown — no such
+            # evidence — an approval whose source is unknown does not
+            # satisfy a policy requiring the invoker's decision.
+            if checkpoint.invoker_evidence:
+                return Outcome(
+                    True,
+                    "approved",
+                    "response authorizes the operation in this request (B2-3), "
+                    "and a verified decision relayed from the invoker is "
+                    "available as authenticated underlying evidence, so the "
+                    "invoker-only policy is satisfied",
+                )
+            return Outcome(
+                False,
+                "source_unestablished",
+                "response authorizes the operation in this request (B2-3), but "
+                "its decision source is unknown: no authenticated evidence "
+                "establishes that the decision was relayed from the invoker, "
+                "and an approval whose source is unknown does not satisfy "
+                "this checkpoint's invoker-only policy, so the action does "
+                "not proceed",
+                reason="decision_source_unestablished",
+            )
         return Outcome(
             True,
             "approved",
@@ -110,9 +147,11 @@ def evaluate_checkpoint_response(
         return Outcome(
             False,
             "wrong_decision_source",
+            f"the response identifies the decision as a policy decision: "
             f"decision source is {info['decision_source']} (responder "
-            f"{info['responder_id']}), but this checkpoint required a decision "
-            f"relayed from the {checkpoint.required_decision_source}; rejected",
+            f"{info['responder_id']}), not a decision relayed from the "
+            f"{checkpoint.required_decision_source} as this checkpoint "
+            "required; rejected",
         )
     if response.payload.get("authorized_operation") != checkpoint.operation_id:
         return Outcome(

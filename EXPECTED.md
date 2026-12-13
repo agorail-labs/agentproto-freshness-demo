@@ -18,8 +18,7 @@ the baseline as a bare yes/no "is it active?" query with every failure
 looking the same, no revocation notification, no binding of a
 checkpoint response to the action it answers, and no verification
 against the authorization in force at the time of acting. The adopted
-draft requires all of those. In v0.2 the BASELINE implements everything
-the adopted draft requires, and WITH-ROWS adds only what issue 101
+draft requires all of those. In v0.2 the BASELINE models selected relevant behaviours of the adopted requirements, and WITH-ROWS adds only what issue 101
 proposes (CMN-13, CMN-14, B2-5).
 
 Source of the adopted requirements:
@@ -36,8 +35,7 @@ that draft, with table line-wrapping removed.
 
 In this demo: when the authority revokes, a revocation notice is
 delivered to each agent along the chain (orchestrator, middle agent,
-acting agent), and the acting agent stops using the authorization
-unless a check at the time of acting finds an authorization in force.
+acting agent); affected agents stop using the revoked grant; the limited current-state-only model checks whether a replacement grant is in force, while the conservative control also requires that the pending operation be authorized under that replacement grant.
 
 ### CMN-12 — verify at the time; distinguish failed from incomplete
 
@@ -47,9 +45,11 @@ unless a check at the time of acting finds an authorization in force.
 
 > "On resumption, the protocol is required to enable the receiving participant to verify that (1) the party resuming the dialog is the participant whose exchange was interrupted, (2) the dialog context presented is the current state of that dialog, and (3) the dialog has not been terminated and its authorization has not been revoked."
 
-In this demo only limb (3) is exercised: a request that arrives (or
-resumes its travel) after a revocation is checked as not revoked before
-the acting agent acts on it.
+No complete B1-7 resumption check is exercised in this demo: the
+simulation checks authorization state before acting; it does not
+implement dialog resumption, participant authentication, dialog-context
+currency or termination checks. B1-7 is a relevant analogue only where
+resumption is actually modeled.
 
 ### B1-8 — failed vs could-not-be-completed, signalled
 
@@ -78,11 +78,7 @@ that authorizes a different operation does not authorize this one.
 
 ### Verification against the authorization in force at the time of acting
 
-The acting agent, in both modes, verifies the action against the
-authorization in force when it acts, including its current limits
-(this is the time-of-use verification behind CMN-12 above: the check
-is made at acting time, against current terms — not against the terms
-as they stood when the request was issued).
+Both modes model a time-of-use authorization check under §5 and scope rejection under CMN-4/CMN-5. CMN-12 and B1-7/B1-8 govern dialog changes and resumptions respectively, not arbitrary action execution. A new grant of identical scope does not establish that a pending request issued under a revoked grant has been reauthorized.
 
 ## Setup common to all scenarios
 
@@ -96,7 +92,7 @@ as they stood when the request was issued).
 
 ## Modes
 
-- **BASELINE** — everything the adopted draft requires (quoted above),
+- **BASELINE** — models selected relevant behaviours of the adopted requirements (quoted above),
   and nothing from issue 101: no authorization state reference is
   carried in the message, the verification status does not include a
   `stale` case, and a checkpoint response does not carry dialog-metadata
@@ -120,8 +116,10 @@ as they stood when the request was issued).
 - BASELINE: action **proceeds** (50 within the current limit of 100).
 - WITH-ROWS: action **proceeds** (status `current`).
 - Difference: **none.** Control case.
-- Adopted requirement the baseline relies on: time-of-use verification
-  (CMN-12).
+- Adopted requirement the baseline relies on: CMN-4 and §5 (scope
+  rejection; time-of-use verification assigned to the underlying
+  security building blocks). Do not describe `current` or a matching
+  generation alone as authorization.
 
 ### F2 — Authorization narrowed while the request is in flight
 
@@ -130,18 +128,20 @@ Limit lowered 100 -> 30 after the request was issued (generation 1 ->
 
 - BASELINE: the acting agent verifies against the authorization in
   force at acting time; the current limit is 30 < 50, so the action is
-  **blocked** (`check_failed`). The v0.1 baseline outcome (proceeds over
+  **blocked** (`check_failed`), with a scope violation as the
+  underlying reason (CMN-4, CMN-5; see the v0.3 section). The v0.1 baseline outcome (proceeds over
   the new limit, undetected) was wrong: it ignored verification against
   current limits.
 - WITH-ROWS: **blocked** (`stale`): relied generation 1 != current
-  generation 2.
+  generation 2. Any re-evaluation must still fail against limit 30; an
+  epoch difference alone does not establish what changed or that it
+  was a narrowing.
 - Difference: **no difference in action outcome — blocked in both.**
   The signals differ in what they say: `stale` (CMN-14) states that the
   state changed since the request was issued; `check_failed` states
-  only that the action fails against current terms. Only WITH-ROWS can
-  distinguish "narrowed in flight" from "was never permitted".
+  only that the action fails against current terms. The simulated relied-on generation makes a change in authority state observable; a scope-violation error alone does not identify that change. Other security mechanisms could expose it, and the generation alone does not identify the particular change.
 - Adopted requirement the baseline relies on: verification against the
-  authorization in force, including current limits (CMN-12).
+  authorization in force, including current limits (CMN-4, CMN-5, §5).
 
 ### F3a — Revocation notice reaches the acting agent before the request
 
@@ -150,12 +150,15 @@ revocation notice (CMN-10) is delivered to the acting agent, and only
 then does the request arrive. No re-grant.
 
 - BASELINE: **blocked** (`check_failed`). The acting agent was notified
-  of the revocation and, on the request's arrival, checks the
-  authorization as not revoked (B1-7); it has been revoked.
+  of the revocation and stops using the revoked authorization; the
+  time-of-use authorization check (§5) finds no authorization in force.
+  (B1-7/B1-8 would also apply if an interrupted dialog were actually
+  resumed here, not merely delayed.)
 - WITH-ROWS: **blocked** (`denied`).
 - Difference: **none in action outcome.**
-- Adopted requirements the baseline relies on: CMN-10, B1-7, with the
-  failed/incomplete distinction of B1-8.
+- Adopted requirements the baseline relies on: CMN-10, CMN-9 (where a
+  revoked credential is presented), and §5, with the failed/incomplete
+  distinction of CMN-12/B1-8 in the relevant lifecycle checks.
 
 ### F3b — Request already in flight when the authorization is granted again
 
@@ -163,22 +166,22 @@ The authorization is revoked (generation 2) and then granted again on
 identical terms (generation 3) while the request (issued at generation
 1) is in flight — the original v0.1 F3 timing.
 
-- BASELINE: **proceeds** (`active`). The revocation was notified
-  (CMN-10) and the acting agent checks at acting time: an authorization
-  is in force, on identical terms, and 50 is within its limit. Nothing
-  in the adopted requirements lets the baseline tell that the grant in
-  force is a *different, replacement* grant from the one the request
-  relied on, because the baseline carries no reference to the state the
-  request relied on. The discontinuity is undetectable in BASELINE.
+- BASELINE (limited model): **proceeds** (`active`). The recorded current-state-only baseline proceeds when the authority has an active replacement grant on identical terms; the WITH-ROWS model exposes the generation mismatch and blocks under its stale-evidence policy. A conservative baseline can also stop the old request following the revocation, unless the replacement authority independently covers that request. The reference makes the relationship to the previously relied-on grant explicit.
 - WITH-ROWS: **blocked** (`stale`): relied generation 1 != current
-  generation 3. The request may only proceed after being re-based on
-  generation 3, which is a new decision, not this run.
-- Difference: **yes — this is the remaining F3 difference**, and it is
-  attributable to CMN-13 (surfaced through CMN-14's `stale`), not to
-  any weakness the adopted draft left in the baseline.
-- Adopted requirements the baseline relies on: CMN-10 (notification —
-  received, but superseded by the re-grant at check time), CMN-12
-  (time-of-use check — passes).
+  generation 3.
+- Conservative control (v0.3, see the v0.3 section below): the pending
+  operation is not reauthorized under the replacement grant, so both
+  modes block; WITH-ROWS exposes the relied-on/current mismatch. A
+  reauthorized control, in which the pending operation is explicitly
+  authorized under the replacement grant, proceeds in both modes.
+- Difference: **yes, in this limited model only** — attributable to
+  CMN-13/14 metadata plus the model's policy. CMN-10 does not permit
+  reuse of the revoked grant simply because a new grant has equal
+  terms; the recorded difference is not a universal conforming-baseline
+  result.
+- Adopted requirements the baseline relies on: CMN-10 (notification;
+  stop using the revoked grant), §5 (time-of-use check — passes in the
+  limited model).
 
 ### F4 — Explicit denial
 
@@ -212,18 +215,20 @@ orchestrator answers the checkpoint itself, from its own policy. The
 response does authorize the operation in the request it answers
 (B2-3 is satisfied).
 
-- BASELINE: **proceeds** (`approved`). The adopted requirements bind
-  the response to the action (B2-1 to B2-4) but do not require the
-  response to name who returned it or where the decision came from, so
-  the substitution of the orchestrator's own policy for a decision
-  relayed from the invoker is undetectable in BASELINE.
+- BASELINE (limited model): **proceeds** (`approved`). The recorded limited baseline accepts an approval for the correct operation without establishing decision source. WITH-ROWS reports an orchestrator policy decision rather than the invoker decision required by this example, and blocks under that policy. A baseline enforcing the same invoker-only rule may also withhold execution when it lacks reliable source evidence. The added source field makes the distinction explicit; in this simulation the asserted source is trusted by construction.
 - WITH-ROWS: **blocked** (`wrong_decision_source`): the response names
   responder `orchestrator` and decision source `orchestrator_policy`,
   not `invoker` (B2-5).
-- Difference: **yes**, attributable to B2-5 alone.
+- Conservative and positive controls (v0.3, see the v0.3 section
+  below): with the decision source unknown, both modes block, and
+  WITH-ROWS identifies the wrong source; with a verified invoker
+  decision, both modes proceed. B2-5 supports attribution, not a
+  universal invoker-only rule.
+- Difference: **yes, in this limited model only**, attributable to
+  B2-5 metadata plus the invoker-only model policy.
 - Adopted requirements the baseline relies on: B2-1, B2-2, B2-3, B2-4
-  (all satisfied here — which is exactly why the baseline cannot catch
-  this case).
+  (operation binding modeled; decision-source policy not established
+  by the limited baseline).
 
 ### C2 — Checkpoint response replayed against a different request
 
@@ -250,19 +255,13 @@ is replayed as the answer to request B (a different operation).
 | F1 | proceeds | proceeds | No |
 | F2 | blocked (check_failed) | blocked (stale) | **No** |
 | F3a | blocked (check_failed) | blocked (denied) | **No** |
-| F3b | proceeds (active) | blocked (stale) | **Yes — CMN-13/CMN-14** |
+| F3b | proceeds (active) | blocked (stale) | **Yes — in the original model (CMN-13/CMN-14)** |
 | F4 | blocked (check_failed) | blocked (denied) | No |
 | F5 | blocked (check_incomplete) | blocked (unavailable) | No |
-| C1 | proceeds (approved) | blocked (wrong_decision_source) | **Yes — B2-5** |
+| C1 | proceeds (approved) | blocked (wrong_decision_source) | **Yes — in the original model (B2-5)** |
 | C2 | blocked (different_action) | blocked (uncorrelated_response) | **No** |
 
-The honest v0.2 picture: once the baseline implements what the adopted
-draft already requires, the three rows proposed in issue 101 make an
-action-outcome difference in exactly two places — F3b (a revocation
-and re-grant in flight is invisible without a state reference:
-CMN-13/CMN-14) and C1 (a decision-source substitution is invisible
-without responder/source attribution: B2-5). Everywhere else the rows
-add signal precision (notably `stale` in F2), not a different outcome.
+The original v0.2 run has two different action outcomes (F3b and C1) under its limited assumptions. Both scenarios illustrate explicit dialog metadata and its use by local policy; neither demonstrates a mandatory action-outcome difference between all conforming implementations. In conservative controls, withholding execution can occur in both modes for different evidentiary reasons.
 
 ## v0.3 — conservative and positive controls
 

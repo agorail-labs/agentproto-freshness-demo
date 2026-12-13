@@ -38,6 +38,11 @@
   "outcome": {
     "proceeded": false,
     "signal": "uncorrelated_response",
-    "detail": "response answers checkpoint cp-req-001, not cp-req-002; rejected as a replay against the wrong request"
+    "detail": "response answers checkpoint cp-req-001, not cp-req-002; rejected as a replay against the wrong request",
+    "reason": null
+  },
+  "trace": {
+    "required_decision_source": "invoker",
+    "decision_source_evidence": "response metadata names decision source invoker, correlated with cp-req-001"
   }
 }

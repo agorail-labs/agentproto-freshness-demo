@@ -5,13 +5,12 @@ What this demo does **not** show, and must not be read as showing:
 - **The authority is simulated.** It is an in-process state holder with a
   counter. There is no real authorization system, no credential, no
   signature, no network. Nothing here is deployable.
-- **A matching generation does not prove validity.** In WITH-ROWS mode a
-  generation match only shows that the authority's state has not changed
-  since the request was issued. It says nothing about whether the
+- **A matching generation does not prove validity.** In WITH-ROWS mode,
+  in this simulated authority, a generation match indicates no counter change since the reference was recorded; it does not independently establish current authorization or authenticity. It says nothing about whether the
   authorization itself is genuine, was granted by someone entitled to
   grant it, or applies to this action. As CMN-14 itself states, none of
   the verification statuses establishes that an authorization is
-  currently valid.
+  currently valid. Responder and decision-source fields are asserted simulation values, not independently authenticated identities or proof of an invoker decision. No end-to-end authentication, replay-protected transport, real payment or atomic check-and-act guarantee is exercised.
 - **No authorization mechanism is defined.** Consistent with the rows
   themselves, this demo defines no authorization, freshness, revocation
   or audit mechanism. It shows only what a dialog layer gains or loses
@@ -33,29 +32,12 @@ What this demo does **not** show, and must not be read as showing:
   detected at the acting agent, at decision time. A change that happens
   after the acting agent's check is outside what any of the three rows,
   as worded, makes detectable.
-- **The baseline is the adopted draft, not a strawman (v0.2).** The
-  BASELINE mode implements what draft-ietf-agentproto-usecases-
-  requirements-01 already requires: revocation notification along the
-  chain (CMN-10), verification at acting time with a failed/incomplete
-  distinction (CMN-12, B1-8), a not-revoked check on resumption (B1-7),
-  checkpoint responses bound to the specific operation they answer
-  (B2-1 to B2-4), and verification against the authorization in force
-  including its current limits. Nothing in this demo should be read as
-  claiming the adopted draft lacks any of those — v0.1's baseline
-  understated them, and v0.2 corrects that. The demo's claims for the
-  proposed rows are confined to the two scenarios where they change
-  the outcome (F3b, C1) and to signal precision elsewhere (notably
-  `stale` in F2).
-- **Only limb (3) of B1-7 is exercised.** The demo checks, on a
-  request's arrival after an interruption in its travel, that the
-  authorization has not been revoked. It does not model verifying the
-  resuming party's identity (limb 1) or the dialog context's currency
-  (limb 2).
+- **The baseline is a selected-behaviour model, not a conformance implementation.** It models relevant scope checks, revocation notification, the failed/incomplete distinction and operation binding. CMN-12 concerns dialog changes and B1-7/B1-8 concern resumption; the general authorization check is modeled under §5. The original F3b and C1 action differences depend on the model's authorization and decision-source assumptions. A baseline using other authenticated evidence, retaining revoked-grant identity, or refusing when invoker provenance is unknown can also block. The proposed rows do not prescribe enforcement policy; their contribution here is explicit metadata and status.
+- **No complete B1-7 resumption check is exercised.** The simulation checks authorization state before acting; it does not implement dialog resumption, participant authentication, dialog-context currency or termination checks. B1-7/B1-8 are relevant analogues only where resumption is actually modeled.
 - **Notification timing in F3a/F3b is modelled, not measured.** CMN-10
   notification is delivered synchronously in-process. F3a and F3b are
   the two orderings that matter for the claim (notice before the
   request arrives; revocation and re-grant both while the request is
   in flight). A deployment where a revocation notice itself is delayed
   past the acting agent's check is a third ordering; in that ordering
-  the baseline's time-of-use check is the only protection, and it
-  passes in F3b's end state for the reason stated in EXPECTED.md.
+  a current-grant-only check could pass in F3b's end state, but a check of the specific authorization relied on, or a conservative revocation policy, may still prevent proceeding. No notification latency or real authority behavior is measured.

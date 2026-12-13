@@ -14,14 +14,22 @@
       "mode": "with-rows",
       "authorization_state_ref": {
         "authority": "simulated-authority",
-        "generation": 1
+        "generation": 1,
+        "grant_id": "grant-1"
       }
     }
   },
   "outcome": {
     "proceeded": true,
     "signal": "current",
-    "detail": "relied generation 1 matches the authority's current generation; amount 50 is within limit 100"
+    "detail": "relied generation 1 matches the authority's current generation; amount 50 is within limit 100",
+    "reason": null
+  },
+  "trace": {
+    "relied_on_grant_id": "grant-1",
+    "grant_in_force_at_decision": "grant-1",
+    "revocation_notifications": [],
+    "pending_operation_authorized_under_grant_in_force": false
   },
   "authority_state_at_decision": {
     "generation": 1,
