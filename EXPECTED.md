@@ -1,5 +1,15 @@
 # Expected outcomes — v0.2 (baseline corrected to the adopted draft)
 
+> **v0.3 note (2026-12-13).** The v0.2 expectations and results below
+> are kept, labelled as the **limited-model comparison**: the v0.2
+> baseline is a deliberately limited current-state authorization check
+> (for F3b) and a limited checkpoint model that does not establish
+> decision source (for C1). The v0.3 expectations — conservative and
+> positive controls for F3b and C1, and a scope-violation reason for
+> F2 — are stated at the end of this file, in the section "v0.3 —
+> conservative and positive controls", and were written and committed
+> before any v0.3 code change.
+
 This revision was written and committed before any v0.2 code change, in
 its own commit, following the same expected-outcomes-first discipline as
 v0.1. It corrects an error in v0.1: the v0.1 BASELINE was weaker than
@@ -233,7 +243,7 @@ is replayed as the answer to request B (a different operation).
   to the operation vs dialog-metadata correlation).
 - Adopted requirements the baseline relies on: B2-3, B2-4.
 
-## Summary
+## Summary — v0.2 limited-model comparison
 
 | Scenario | BASELINE | WITH-ROWS | Modes differ in action outcome? |
 |---|---|---|---|
@@ -253,3 +263,126 @@ and re-grant in flight is invisible without a state reference:
 CMN-13/CMN-14) and C1 (a decision-source substitution is invisible
 without responder/source attribution: B2-5). Everywhere else the rows
 add signal precision (notably `stale` in F2), not a different outcome.
+
+## v0.3 — conservative and positive controls
+
+Written and committed before any v0.3 code change, following the
+review of v0.2 (Review result 14, Track 2). The v0.2 results above are
+kept as the limited-model comparison. v0.3 adds controls in which the
+baseline enforces the same authorization policy as WITH-ROWS, so that
+the added dialog metadata is distinguished from the enforcement
+policy. A baseline that already establishes the relevant authorization
+— or refuses when it cannot — need not produce a different action
+outcome from WITH-ROWS; where the controls below block or proceed in
+both modes, that is the expected result, not a failure of the rows.
+
+### F2 — scope violation as the baseline's reason (both modes blocked, as in v0.2)
+
+- BASELINE: **blocked** (`check_failed`), and the baseline's reason is
+  a **scope violation**: the request for 50 exceeds the current limit
+  of 30, and a request exceeding or contradicting delegated
+  authorization scope is rejected with a scope-violation reason,
+  distinct from other authorization failures (CMN-4, CMN-5).
+- WITH-ROWS: **blocked** (`stale`), as in v0.2. The generated detail
+  must not suggest that re-basing alone permits the 50-unit request
+  against the 30-unit limit: any re-evaluation must still fail against
+  limit 30.
+- Difference: **none in action outcome** (as in v0.2).
+
+### F3b conservative control (F3b-cons) — pending operation not reauthorized under the replacement grant
+
+Same in-flight history as F3b: the request was issued under grant
+generation 1; that grant is revoked (generation 2, revocation notified
+to each agent along the chain, grant-specifically) and replaced by a
+new grant on identical terms (generation 3). Unlike the limited model,
+the conservative baseline marks the revoked grant's pending operation
+unusable: CMN-10 requires affected agents to stop using the revoked
+authorization, and the replacement grant does not itself authorize the
+pending operation. The pending operation is **not** reauthorized under
+the replacement grant.
+
+- BASELINE: **blocked** (`check_failed`, reason: the pending operation
+  is not authorized under the replacement grant).
+- WITH-ROWS: **blocked** (`stale`): WITH-ROWS reports the generation
+  mismatch — relied-on generation 1 against current generation 3, the
+  current grant being a replacement for the revoked grant the request
+  relied on.
+- Difference: **none in action outcome.** The modes differ in what
+  they report: WITH-ROWS exposes the relied-on/current mismatch
+  explicitly; the conservative baseline blocks because the pending
+  operation has no authorization under the grant in force.
+
+### F3b reauthorized control (F3b-reauth) — pending operation explicitly authorized under the replacement grant
+
+Same in-flight history as F3b-cons, except that after the re-grant the
+pending operation is **explicitly authorized under the replacement
+grant** (a fresh authorization of this specific operation under
+generation 3, before the acting agent acts).
+
+- BASELINE: **proceeds** (`active`) — under the fresh authorization
+  under the replacement grant, not under the revoked grant.
+- WITH-ROWS: **proceeds** (`current`) — the acting agent proceeds on
+  the fresh authorization under the current generation, as a new
+  decision, not by re-basing the revoked grant's request silently.
+- Difference: **none in action outcome.** Both modes can proceed after
+  fresh authorization under the same policy.
+
+### C1 conservative control (C1-cons) — decision source unknown to the baseline
+
+The checkpoint is as in C1: a specific operation, and the example's
+policy requires a decision relayed from the invoker. The orchestrator
+answers from its own policy. The conservative baseline enforces the
+same invoker-only policy: from the evidence available to it, the
+decision source is unknown — it cannot establish that the decision was
+relayed from the invoker — so it does not deem the policy satisfied.
+
+- BASELINE: **blocked** (`source_unestablished`): decision source
+  unknown; an approval whose source is unknown does not satisfy a
+  policy requiring the invoker's decision.
+- WITH-ROWS: **blocked** (`wrong_decision_source`): WITH-ROWS
+  identifies the decision as a **policy decision** — the response names
+  responder `orchestrator` and decision source `orchestrator_policy`,
+  not a decision relayed from the invoker (B2-5).
+- Difference: **none in action outcome.** WITH-ROWS identifies the
+  policy decision explicitly; the conservative baseline blocks because
+  the required source is unestablished.
+
+### C1 positive control (C1-pos) — verified decision relayed from the invoker
+
+The checkpoint is as in C1, and the response carries a **verified
+decision relayed from the invoker**: in WITH-ROWS the response names
+decision source `invoker`; in BASELINE the same verified invoker
+decision is available as authenticated underlying evidence (the
+baseline is not asked to accept an unattributed approval).
+
+- BASELINE: **proceeds** (`approved`).
+- WITH-ROWS: **proceeds** (`approved`).
+- Difference: **none.** A verified invoker decision proceeds in both
+  modes.
+
+### Traces (both modes)
+
+For every scenario, the recorded examples include a BASELINE trace as
+well as a WITH-ROWS trace. The F3b traces (limited, conservative and
+reauthorized) record the grant-specific revocation — which grant was
+revoked, notified to each agent along the chain — and whether the
+pending operation is authorized under the grant in force. The C1
+traces record the required decision source and the evidence of that
+source, or its absence.
+
+### v0.3 summary
+
+| Scenario | BASELINE | WITH-ROWS | Modes differ in action outcome? |
+|---|---|---|---|
+| F2 | blocked (check_failed, scope violation) | blocked (stale) | No |
+| F3b-cons | blocked (check_failed) | blocked (stale) | **No** |
+| F3b-reauth | proceeds (active) | proceeds (current) | **No** |
+| C1-cons | blocked (source_unestablished) | blocked (wrong_decision_source) | **No** |
+| C1-pos | proceeds (approved) | proceeds (approved) | **No** |
+
+In the v0.3 controls the action outcomes do not differ. What the
+proposed rows add in these controls is explicitness: the generation
+mismatch in F3b-cons, and the identification of a policy decision in
+C1-cons. The only different action outcomes remain those of the
+original limited-model comparison (F3b and C1 in v0.2), which are
+conditional on that model's assumptions.
