@@ -1,0 +1,31 @@
+{
+  "case": "p1b_under_B_disclosed",
+  "verdict": "derived_from_other_mandate",
+  "payment_released": false,
+  "detail": "the authority confirms this grant was issued under mandate-B: a verified issuance under an alternative authority, not a continuation of mandate-A. The grant is valid, but it does not satisfy a policy requiring derivation from mandate-A, so the payment is withheld -- on established facts, not on missing evidence",
+  "bank_trace": [
+    {
+      "sender": "gateway",
+      "recipient": "bank",
+      "kind": "local_grant",
+      "payload": {
+        "grant_id": "local-grant-1",
+        "action": "synthetic_payment",
+        "amount": 50
+      },
+      "metadata": {
+        "dialog": "plain stand-in for a dialog; not A2A or any other protocol",
+        "issuer": "gateway",
+        "original_principal": "buyer",
+        "adid_chain": [
+          167,
+          293
+        ],
+        "authorization_state_ref": {
+          "generation": 1
+        },
+        "basis_ref": "mandate-B"
+      }
+    }
+  ]
+}

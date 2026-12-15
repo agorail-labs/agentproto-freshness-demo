@@ -1,0 +1,30 @@
+{
+  "case": "p1a_under_A_undisclosed",
+  "verdict": "provenance_unknown",
+  "payment_released": false,
+  "detail": "the grant validates (issuer, scope and amount check against a current mandate), and the state reference, ADID chain and original principal are all in order, but nothing the bank received says which mandate the grant derives from; a policy requiring derivation from mandate-A is neither satisfied nor shown to fail, so the payment is withheld and the provenance is reported unknown",
+  "bank_trace": [
+    {
+      "sender": "gateway",
+      "recipient": "bank",
+      "kind": "local_grant",
+      "payload": {
+        "grant_id": "local-grant-1",
+        "action": "synthetic_payment",
+        "amount": 50
+      },
+      "metadata": {
+        "dialog": "plain stand-in for a dialog; not A2A or any other protocol",
+        "issuer": "gateway",
+        "original_principal": "buyer",
+        "adid_chain": [
+          167,
+          293
+        ],
+        "authorization_state_ref": {
+          "generation": 1
+        }
+      }
+    }
+  ]
+}

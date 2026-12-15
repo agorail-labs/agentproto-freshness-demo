@@ -1,0 +1,31 @@
+{
+  "case": "p1a_under_A_disclosed",
+  "verdict": "derived_from_required_mandate",
+  "payment_released": true,
+  "detail": "the authority confirms this grant was issued under mandate-A, the delegation the bank's policy requires; the derivation check is satisfied and the payment is released",
+  "bank_trace": [
+    {
+      "sender": "gateway",
+      "recipient": "bank",
+      "kind": "local_grant",
+      "payload": {
+        "grant_id": "local-grant-1",
+        "action": "synthetic_payment",
+        "amount": 50
+      },
+      "metadata": {
+        "dialog": "plain stand-in for a dialog; not A2A or any other protocol",
+        "issuer": "gateway",
+        "original_principal": "buyer",
+        "adid_chain": [
+          167,
+          293
+        ],
+        "authorization_state_ref": {
+          "generation": 1
+        },
+        "basis_ref": "mandate-A"
+      }
+    }
+  ]
+}

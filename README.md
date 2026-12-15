@@ -119,7 +119,7 @@ Requires Python 3.11+.
 ```sh
 python3 -m venv .venv
 .venv/bin/pip install pytest
-.venv/bin/python -m pytest        # 41 tests
+.venv/bin/python -m pytest        # 46 tests
 .venv/bin/python run_demo.py      # prints the table, regenerates examples/
 ```
 
@@ -136,7 +136,12 @@ python3 -m venv .venv
 - `agentproto_freshness_demo/scenarios.py` — the scenarios (F3 in two
   variants, F3a and F3b, plus the v0.3 controls F3b-cons, F3b-reauth,
   C1-cons and C1-pos)
+- `agentproto_freshness_demo/provenance.py` — the delegation-provenance
+  extension (Architecture Q1 two-mandate case), documented in
+  [PROVENANCE.md](PROVENANCE.md)
 - `tests/test_scenarios.py` — asserts exactly the outcomes in EXPECTED.md
+- `tests/test_provenance.py` — asserts the outcomes stated in
+  PROVENANCE.md
 
 ## License
 
