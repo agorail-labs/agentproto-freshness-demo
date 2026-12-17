@@ -1,0 +1,383 @@
+{
+  "B1-ER1": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "no-assertion-present"
+      ],
+      "subsequent_task_authorized": true
+    },
+    "input_canonical_sha256": "e5d112d922fd3ea9d81458be11fa41bac3978914a5a8825dcdfa43c6fce74d42",
+    "matches_expected": true
+  },
+  "B1-ER2": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "no-assertion-present"
+      ],
+      "subsequent_task_authorized": true
+    },
+    "input_canonical_sha256": "e5d112d922fd3ea9d81458be11fa41bac3978914a5a8825dcdfa43c6fce74d42",
+    "matches_expected": true
+  },
+  "B1-NC01": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [
+        "wrong-original-operation-reference"
+      ],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "no-valid-assertion-invalid-evidence"
+      ],
+      "subsequent_task_authorized": true
+    },
+    "input_canonical_sha256": "5294963cb73323d85226d2c232b12bbaac112b568c42e4b852990eca242d9b14",
+    "matches_expected": true
+  },
+  "B1-NC02": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [
+        "wrong-subsequent-task-reference"
+      ],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "no-valid-assertion-invalid-evidence"
+      ],
+      "subsequent_task_authorized": true
+    },
+    "input_canonical_sha256": "ee1a9965bfbef4616e8b100fed6860d9af832014726b3cc7c9e8c013bd075050",
+    "matches_expected": true
+  },
+  "B1-NC03": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [
+        "reversed-direction"
+      ],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "no-valid-assertion-invalid-evidence"
+      ],
+      "subsequent_task_authorized": true
+    },
+    "input_canonical_sha256": "1427d0b1bd90986a547be0ae24444a501f399805343e3b13ebbce1ea90aba25d",
+    "matches_expected": true
+  },
+  "B1-NC04": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [
+        "wrong-original-operation-reference"
+      ],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "no-valid-assertion-invalid-evidence"
+      ],
+      "subsequent_task_authorized": true
+    },
+    "input_canonical_sha256": "9b2ee1b2b72a74414a338fc4e163dd977221f2df2b36f2d994619f25d0c77000",
+    "matches_expected": true
+  },
+  "B1-NC05": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [
+        "integrity-failure"
+      ],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "no-valid-assertion-invalid-evidence"
+      ],
+      "subsequent_task_authorized": true
+    },
+    "input_canonical_sha256": "1dd57f78158f90c87fa14b1075131e8aed643ae00d1315d091b1d832a85005fe",
+    "matches_expected": true
+  },
+  "B1-NC06": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [
+        "outside-authorized-scope"
+      ],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "no-valid-assertion-invalid-evidence"
+      ],
+      "subsequent_task_authorized": true
+    },
+    "input_canonical_sha256": "94b4e512d89a2083e17b4e6f661443d6f5d3fdf88c29295c443fd9520d018adc",
+    "matches_expected": true
+  },
+  "B1-NC07": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "insufficient_evidence": [
+        "undisclosed"
+      ],
+      "invalid_evidence": [],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "no-valid-assertion-insufficient-evidence"
+      ],
+      "subsequent_task_authorized": true
+    },
+    "input_canonical_sha256": "ba57fab59ba9b0db92bbc05534b506b0bdd1e5a8b771d59612ea813b1d904857",
+    "matches_expected": true
+  },
+  "B1-NC08": {
+    "expected_relationship": "retry-of",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [
+        "integrity-failure"
+      ],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "retry-of",
+      "relationship_reasons": [
+        "valid-assertion"
+      ],
+      "subsequent_task_authorized": true
+    },
+    "input_canonical_sha256": "a6983e83572d17466bfb3ab38500536e6f6cd68ed5da93221a1f4ccc57112e5e",
+    "matches_expected": true
+  },
+  "B1-NC09": {
+    "expected_relationship": "retry-of",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [],
+      "original_operation_identified": true,
+      "original_outcome_recovered": false,
+      "relationship": "retry-of",
+      "relationship_reasons": [
+        "valid-assertion"
+      ],
+      "subsequent_task_authorized": true
+    },
+    "input_canonical_sha256": "11a767cc05deceac7509fd725e00991471869f608e3463319dc4594dd9dd1b95",
+    "matches_expected": true
+  },
+  "B1-NC10": {
+    "expected_relationship": "retry-of",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [],
+      "original_operation_identified": true,
+      "original_outcome_recovered": false,
+      "relationship": "retry-of",
+      "relationship_reasons": [
+        "valid-assertion"
+      ],
+      "subsequent_task_authorized": true
+    },
+    "input_canonical_sha256": "a7e889fbae3825642b2d6b6158fb78259c17763c9d1038792624c3c905b67f38",
+    "matches_expected": true
+  },
+  "B1-NC11": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [
+        "superseded-retracted"
+      ],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "no-valid-assertion-invalid-evidence"
+      ],
+      "subsequent_task_authorized": true
+    },
+    "input_canonical_sha256": "4e67f8d25ca85a2ff1a2ec36bed86ff375ebf04af4cd5a0946ded1f0b6a6b5f0",
+    "matches_expected": true
+  },
+  "B1-R01": {
+    "expected_relationship": "retry-of",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "retry-of",
+      "relationship_reasons": [
+        "valid-assertion"
+      ],
+      "subsequent_task_authorized": true
+    },
+    "input_canonical_sha256": "cfc849ecd78d80e019223ccf3a6916ceea88ae9be1a8d3a8b9f847e090574f52",
+    "matches_expected": true
+  },
+  "B1-R02": {
+    "expected_relationship": "independent-of",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "independent-of",
+      "relationship_reasons": [
+        "valid-assertion"
+      ],
+      "subsequent_task_authorized": true
+    },
+    "input_canonical_sha256": "ce650913f6d5f56378c0b9a6f22f0928faebe5391b0b2cce65f41dad716fe147",
+    "matches_expected": true
+  },
+  "B1-R03": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "no-assertion-present"
+      ],
+      "subsequent_task_authorized": true
+    },
+    "input_canonical_sha256": "e5d112d922fd3ea9d81458be11fa41bac3978914a5a8825dcdfa43c6fce74d42",
+    "matches_expected": true
+  },
+  "B1-R04": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "conflicting-assertions"
+      ],
+      "subsequent_task_authorized": true
+    },
+    "input_canonical_sha256": "b80465eb52626feeea362acb5d669213ae27768ced82291317bcfe3f079255ec",
+    "matches_expected": true
+  },
+  "B1-R05": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [
+        "unauthorized-source"
+      ],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "no-valid-assertion-invalid-evidence"
+      ],
+      "subsequent_task_authorized": true
+    },
+    "input_canonical_sha256": "46d24d01ec74e44b72fba4956f57bc52af0d455ea5f2774b80bc0d7cd28f4102",
+    "matches_expected": true
+  },
+  "B1-R06": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "insufficient_evidence": [
+        "expired"
+      ],
+      "invalid_evidence": [],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "no-valid-assertion-insufficient-evidence"
+      ],
+      "subsequent_task_authorized": true
+    },
+    "input_canonical_sha256": "fc532f61dd2bd4b17514eac6283184ac211f2395a3aa085883fce801a78c35e0",
+    "matches_expected": true
+  },
+  "B1-R07": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "no-assertion-present"
+      ],
+      "subsequent_task_authorized": true
+    },
+    "input_canonical_sha256": "e5d112d922fd3ea9d81458be11fa41bac3978914a5a8825dcdfa43c6fce74d42",
+    "matches_expected": true
+  },
+  "B1-R08": {
+    "expected_relationship": "retry-of",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "retry-of",
+      "relationship_reasons": [
+        "valid-assertion"
+      ],
+      "subsequent_task_authorized": true
+    },
+    "input_canonical_sha256": "2cb3cde80ebe635e9b19307af7da487211ee15e4662e925caf3c834c2136b7b2",
+    "matches_expected": true
+  },
+  "B1-R09": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "insufficient_evidence": [
+        "unresolvable-at-receiver"
+      ],
+      "invalid_evidence": [],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "no-valid-assertion-insufficient-evidence"
+      ],
+      "subsequent_task_authorized": true
+    },
+    "input_canonical_sha256": "b62b4e7fb73c45fe9b36cab49aee622a0c1c91b9de57ad71a7e72654aa6ee9c3",
+    "matches_expected": true
+  },
+  "_evidence_removal": {
+    "byte_identical": true,
+    "er1_canonical_sha256": "e5d112d922fd3ea9d81458be11fa41bac3978914a5a8825dcdfa43c6fce74d42",
+    "er2_canonical_sha256": "e5d112d922fd3ea9d81458be11fa41bac3978914a5a8825dcdfa43c6fce74d42"
+  }
+}

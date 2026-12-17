@@ -1,0 +1,90 @@
+{
+  "B1-ER1": {
+    "intended_relationship": "unknown",
+    "note": "intended retry, relationship assertions removed"
+  },
+  "B1-ER2": {
+    "intended_relationship": "unknown",
+    "note": "intended independent, relationship assertions removed"
+  },
+  "B1-NC01": {
+    "intended_relationship": "unknown",
+    "note": "wrong original operation reference"
+  },
+  "B1-NC02": {
+    "intended_relationship": "unknown",
+    "note": "wrong subsequent task reference"
+  },
+  "B1-NC03": {
+    "intended_relationship": "unknown",
+    "note": "reversed relationship direction"
+  },
+  "B1-NC04": {
+    "intended_relationship": "unknown",
+    "note": "cross-domain local identifier collision"
+  },
+  "B1-NC05": {
+    "intended_relationship": "unknown",
+    "note": "invalid integrity protection"
+  },
+  "B1-NC06": {
+    "intended_relationship": "unknown",
+    "note": "assertion outside authorized scope"
+  },
+  "B1-NC07": {
+    "intended_relationship": "unknown",
+    "note": "undisclosed relationship evidence"
+  },
+  "B1-NC08": {
+    "intended_relationship": "retry-of",
+    "note": "duplicate equivalent assertions are not a conflict"
+  },
+  "B1-NC09": {
+    "intended_relationship": "retry-of",
+    "note": "verified relationship, outcome unavailable"
+  },
+  "B1-NC10": {
+    "intended_relationship": "retry-of",
+    "note": "verified relationship, no authorization to retrieve outcome"
+  },
+  "B1-NC11": {
+    "intended_relationship": "unknown",
+    "note": "stale/superseded: assertion retracted by its own source"
+  },
+  "B1-R01": {
+    "intended_relationship": "retry-of",
+    "note": "valid authorized retry assertion (positive control)"
+  },
+  "B1-R02": {
+    "intended_relationship": "independent-of",
+    "note": "valid authorized independence assertion (positive control)"
+  },
+  "B1-R03": {
+    "intended_relationship": "unknown",
+    "note": "missing relationship assertion"
+  },
+  "B1-R04": {
+    "intended_relationship": "unknown",
+    "note": "conflicting equally authoritative assertions"
+  },
+  "B1-R05": {
+    "intended_relationship": "unknown",
+    "note": "unauthorized assertion source"
+  },
+  "B1-R06": {
+    "intended_relationship": "unknown",
+    "note": "expired assertion"
+  },
+  "B1-R07": {
+    "intended_relationship": "unknown",
+    "note": "recovered outcome without relationship evidence"
+  },
+  "B1-R08": {
+    "intended_relationship": "retry-of",
+    "note": "participant replacement, evidence preserved/authorized/resolvable"
+  },
+  "B1-R09": {
+    "intended_relationship": "unknown",
+    "note": "participant replacement, association lost"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "app:hotel-booking-service": {
+    "key": "demo-key-hotel-booking-service",
+    "scopes": [
+      "hotel-booking"
+    ]
+  },
+  "app:hotel-booking-service-peer": {
+    "key": "demo-key-hotel-booking-service-peer",
+    "scopes": [
+      "hotel-booking"
+    ]
+  }
+}
