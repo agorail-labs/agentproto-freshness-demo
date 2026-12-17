@@ -37,7 +37,7 @@
   },
   "B1-NC08": {
     "intended_relationship": "retry-of",
-    "note": "duplicate equivalent assertions are not a conflict"
+    "note": "duplicate equivalent assertions, both valid, are not a conflict"
   },
   "B1-NC09": {
     "intended_relationship": "retry-of",
@@ -49,7 +49,35 @@
   },
   "B1-NC11": {
     "intended_relationship": "unknown",
-    "note": "stale/superseded: assertion retracted by its own source"
+    "note": "assertion retracted by its own source (authenticated retraction); opposite relationship not established"
+  },
+  "B1-NC12": {
+    "intended_relationship": "retry-of",
+    "note": "malformed duplicate (stale integrity): finding from the one valid assertion; invalid copy recorded"
+  },
+  "B1-NC13": {
+    "intended_relationship": "independent-of",
+    "note": "Ise counterexample order AB: source-scoped retraction leaves B effective"
+  },
+  "B1-NC14": {
+    "intended_relationship": "independent-of",
+    "note": "Ise counterexample order BA: source-scoped retraction leaves B effective"
+  },
+  "B1-NC15": {
+    "intended_relationship": "retry-of",
+    "note": "retraction by a different source: not its own assertion, ineffective"
+  },
+  "B1-NC16": {
+    "intended_relationship": "retry-of",
+    "note": "tampered retraction: integrity no longer verifies, ineffective"
+  },
+  "B1-NC17": {
+    "intended_relationship": "retry-of",
+    "note": "retraction naming a non-existent assertion: target not found, ineffective"
+  },
+  "B1-NC18": {
+    "intended_relationship": "retry-of",
+    "note": "ambiguous retraction (no source): ineffective"
   },
   "B1-R01": {
     "intended_relationship": "retry-of",
@@ -86,5 +114,33 @@
   "B1-R09": {
     "intended_relationship": "unknown",
     "note": "participant replacement, association lost"
+  },
+  "B1-R10": {
+    "intended_relationship": "retry-of",
+    "note": "persistent holder preserves op ref + assertion; authorized successor resolves"
+  },
+  "B1-R11": {
+    "intended_relationship": "unknown",
+    "note": "holder preserves both; successor not authorized to resolve holder evidence"
+  },
+  "B1-R12": {
+    "intended_relationship": "unknown",
+    "note": "holder preserves operation reference only: op identified via holder, relationship not recovered"
+  },
+  "B1-R13": {
+    "intended_relationship": "retry-of",
+    "note": "holder preserves relationship evidence; outcome evidence insufficient"
+  },
+  "B1-R14": {
+    "intended_relationship": "unknown",
+    "note": "holder-preserved assertion expired; reason retained"
+  },
+  "B1-R15": {
+    "intended_relationship": "unknown",
+    "note": "holder preserves conflicting valid assertions"
+  },
+  "B1-R16": {
+    "intended_relationship": "unknown",
+    "note": "holder-preserved assertion integrity does not verify after transfer"
   }
 }

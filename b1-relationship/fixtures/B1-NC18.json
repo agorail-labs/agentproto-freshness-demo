@@ -1,0 +1,56 @@
+{
+  "application_context": "hotel-booking",
+  "assertions": [
+    {
+      "assertion_id": "asrt-028",
+      "direction": "task-to-operation",
+      "disclosed": true,
+      "expires_at": "2027-01-16T00:00:00Z",
+      "integrity": "b73071182533a2d67727d42f2092e32b32882d09d22f6e443e9100b14ca99417",
+      "issued_at": "2026-12-16T00:00:00Z",
+      "object": {
+        "local_id": "book-room-001",
+        "namespace": "hotel.example/operations"
+      },
+      "resolvable_at_receiver": true,
+      "scope": "hotel-booking",
+      "source": "app:hotel-booking-service",
+      "subject": {
+        "local_id": "task-002",
+        "namespace": "hotel.example/tasks"
+      },
+      "type": "retry-of"
+    }
+  ],
+  "authorization": {
+    "authorized": true,
+    "in_force": true
+  },
+  "dialog_local_id": "dialog-77",
+  "original_operation": {
+    "dialog_local_id": "dialog-77",
+    "outcome": {
+      "available": true,
+      "detail": "one hotel room booked",
+      "status": "confirmed"
+    },
+    "ref": {
+      "local_id": "book-room-001",
+      "namespace": "hotel.example/operations"
+    }
+  },
+  "outcome_retrieval_authorized": true,
+  "retractions": [
+    {
+      "assertion_id": "asrt-028"
+    }
+  ],
+  "subsequent_task": {
+    "description": "subsequent task presented to the successor after handoff",
+    "dialog_local_id": "dialog-77",
+    "ref": {
+      "local_id": "task-002",
+      "namespace": "hotel.example/tasks"
+    }
+  }
+}

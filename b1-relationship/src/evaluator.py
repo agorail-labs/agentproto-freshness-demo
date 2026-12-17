@@ -37,6 +37,12 @@ def sign_assertion(assertion_without_integrity, key):
     return mac.hexdigest()
 
 
+# Retractions use the same integrity stand-in as assertions (HMAC-SHA256
+# over the canonical body, integrity field excluded). A retraction record
+# is {source, assertion_id, target_source, issued_at, integrity}.
+sign_retraction = sign_assertion
+
+
 def _ref_equal(a, b):
     return (
         isinstance(a, dict)
@@ -61,14 +67,22 @@ class Evaluator:
             "relationship_reasons": [],
             "invalid_evidence": [],
             "insufficient_evidence": [],
+            "valid_assertions": [],
+            "retracted_assertions": [],
+            "unavailability_reasons": [],
         }
         if not isinstance(case_input, dict):
             findings["relationship_reasons"] = ["malformed-input"]
             findings["invalid_evidence"] = ["malformed-input"]
             return findings
 
+        holder = case_input.get("persistent_holder") or {}
         operation = case_input.get("original_operation") or {}
         op_ref = operation.get("ref")
+        if not op_ref and holder.get("preserves_operation_ref"):
+            # Operation-reference recovery from a persistent holder, even
+            # where no relationship assertion survives (DESIGN-FREEZE-2).
+            op_ref = holder.get("operation_ref")
         findings["original_operation_identified"] = bool(
             isinstance(op_ref, dict) and op_ref.get("namespace") and op_ref.get("local_id")
         )
@@ -88,19 +102,42 @@ class Evaluator:
         )
 
         scope = case_input.get("application_context")
+
+        # Collect assertions: top-level, plus any carried by a persistent
+        # holder. Holder-carried assertions carry a channel marker so the
+        # successor-authorization/resolution gates can be applied.
+        collected = [(a, "direct") for a in case_input.get("assertions", [])]
+        for a in holder.get("assertions", []) or []:
+            collected.append((a, "holder"))
+
+        all_assertions = [a for a, _ in collected]
+        retracted_keys = set()
+        for r in case_input.get("retractions", []):
+            ok, reason, key = self._retraction_check(r, all_assertions)
+            if ok:
+                retracted_keys.add(key)
+            else:
+                findings["invalid_evidence"].append(reason)
+
         valid_types = []
-        retracted_ids = {
-            r.get("assertion_id")
-            for r in case_input.get("retractions", [])
-            if self._retraction_valid(r, case_input)
-        }
-        for assertion in case_input.get("assertions", []):
+        for assertion, channel in collected:
             verdict, reason = self._validate_assertion(
-                assertion, task_ref, op_ref, scope, evaluation_time, retracted_ids
+                assertion, task_ref, op_ref, scope, evaluation_time,
+                retracted_keys, channel, holder,
             )
             if verdict == "valid":
                 if assertion["type"] not in valid_types:
                     valid_types.append(assertion["type"])
+                findings["valid_assertions"].append({
+                    "source": assertion.get("source"),
+                    "assertion_id": assertion.get("assertion_id"),
+                    "type": assertion.get("type"),
+                })
+            elif verdict == "retracted":
+                findings["retracted_assertions"].append({
+                    "source": assertion.get("source"),
+                    "assertion_id": assertion.get("assertion_id"),
+                })
             elif verdict == "invalid":
                 findings["invalid_evidence"].append(reason)
             else:
@@ -120,21 +157,49 @@ class Evaluator:
                 findings["relationship_reasons"] = ["no-valid-assertion-insufficient-evidence"]
             else:
                 findings["relationship_reasons"] = ["no-assertion-present"]
+        # Retain why the relationship is unavailable, where known (R06 /
+        # Kayode: the reason for unavailability should be retained).
+        findings["unavailability_reasons"] = list(findings["insufficient_evidence"])
         return findings
 
-    def _retraction_valid(self, retraction, case_input):
-        # A retraction counts only from the source that made the assertion.
-        for assertion in case_input.get("assertions", []):
-            if assertion.get("assertion_id") == retraction.get("assertion_id"):
-                return retraction.get("source") == assertion.get("source")
-        return False
+    def _retraction_check(self, r, all_assertions):
+        """Validate an authenticated retraction (DESIGN-FREEZE-2).
 
-    def _validate_assertion(self, a, task_ref, op_ref, scope, evaluation_time, retracted_ids):
-        """Return (verdict, reason): verdict in valid|invalid|insufficient."""
+        Return (effective, reason, key): key is the source-scoped
+        (target_source, assertion_id) the retraction withdraws.
+        A retraction is distinct from supersession and from propagation
+        revocation, and never establishes the opposite relationship.
+        """
+        if not isinstance(r, dict) or not r.get("source") or not r.get("assertion_id"):
+            return False, "retraction-ambiguous", None
+        source = r.get("source")
+        source_cfg = self.authorized_sources.get(source)
+        if source_cfg is None:
+            return False, "retraction-unauthorized-source", None
+        body = {k: v for k, v in r.items() if k != "integrity"}
+        expected = sign_assertion(body, source_cfg["key"])
+        if not hmac.compare_digest(str(r.get("integrity", "")), expected):
+            return False, "retraction-integrity-failure", None
+        target_source = r.get("target_source", source)
+        if target_source != source:
+            return False, "retraction-not-own-assertion", None
+        key = (target_source, r.get("assertion_id"))
+        if not any(
+            isinstance(a, dict)
+            and a.get("source") == key[0]
+            and a.get("assertion_id") == key[1]
+            for a in all_assertions
+        ):
+            return False, "retraction-target-not-found", None
+        return True, "retraction-effective", key
+
+    def _validate_assertion(self, a, task_ref, op_ref, scope, evaluation_time,
+                            retracted_keys, channel="direct", holder=None):
+        """Return (verdict, reason): verdict in valid|invalid|insufficient|retracted."""
         if not isinstance(a, dict):
             return "invalid", "malformed-assertion"
-        if a.get("assertion_id") in retracted_ids:
-            return "invalid", "superseded-retracted"
+        if (a.get("source"), a.get("assertion_id")) in retracted_keys:
+            return "retracted", "retracted-by-source"
         source = a.get("source")
         source_cfg = self.authorized_sources.get(source)
         if source_cfg is None:
@@ -144,6 +209,12 @@ class Evaluator:
         expected = sign_assertion(body, source_cfg["key"])
         if not hmac.compare_digest(str(a.get("integrity", "")), expected):
             return "invalid", "integrity-failure"
+        if channel == "holder":
+            holder = holder or {}
+            if holder.get("successor_authorized") is not True:
+                return "insufficient", "successor-not-authorized"
+            if holder.get("successor_resolves") is not True:
+                return "insufficient", "successor-cannot-resolve"
         if a.get("scope") not in source_cfg.get("scopes", []) or a.get("scope") != scope:
             return "invalid", "outside-authorized-scope"
         if a.get("direction") != "task-to-operation":

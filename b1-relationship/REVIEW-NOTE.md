@@ -33,3 +33,21 @@ state; duplicate equivalent assertions not counting as a conflict; and
 a source's retraction superseding its own assertion.
 
 — Arjun Garg
+
+## Round 2 — corrections after Kayode's and Ise's review (2026-12-17)
+
+Kayode confirmed these cases would be useful accompanying evaluation
+material for the proposal, and both reviewers found defects in the
+first version; the corrections are on this branch. NC08's duplicate
+was not in fact valid (new assertion_id, stale integrity value) — it
+is now independently re-signed, with the original malformed
+construction preserved as NC12. Retractions are now authenticated,
+integrity-protected records keyed by the source-scoped
+(source, assertion_id) pair — Ise's two-source counterexample
+(NC13/NC14) passes in both input orders — with negative controls
+NC15–NC18. Unavailability reasons are retained (R06), and R10–R16 add
+Kayode's persistent-holder / authorized-successor extension.
+Expectations were frozen in DESIGN-FREEZE-2.md / EXPECTED_RESULTS-2.md
+before implementation; the d293ef3 baseline and its results are
+preserved in git history. 36/36 cases match; the module suite and the
+full repository suite pass from a clean checkout.

@@ -29,7 +29,7 @@ in `results.json` and reproduced by `src/run_evaluation.py`.
 | B1-NC08 | Duplicate equivalent retry-of assertions | retry-of | duplicates do not conflict |
 | B1-NC09 | Valid retry-of; outcome unavailable | retry-of | outcome recovered = no |
 | B1-NC10 | Valid retry-of; outcome retrieval not authorized | retry-of | outcome recovered = no |
-| B1-NC11 | Assertion retracted by its own source | unknown | invalid/superseded |
+| B1-NC11 | Assertion retracted by its own source (authenticated, round 2) | unknown | retracted; see round-2 table |
 | B1-ER1 | Intended retry; assertions removed | unknown | outcome + authorization unchanged |
 | B1-ER2 | Intended independent; assertions removed | unknown | outcome + authorization unchanged |
 | B1-ER3 | ER1 vs ER2 canonical forms | byte-identical | verified in results.json |
@@ -37,3 +37,24 @@ in `results.json` and reproduced by `src/run_evaluation.py`.
 Deliberately inadequate baseline: shared-identifier inference
 (retry-of if a dialog/local identifier is shared, else independent-of)
 fails B1-ER1, B1-ER2 and B1-R02, as asserted by the test suite.
+
+## Round 2 cases (DESIGN-FREEZE-2 / EXPECTED_RESULTS-2)
+
+| Case | Variation | Expected relationship | Note |
+|---|---|---|---|
+| B1-NC08 (corrected) | Duplicate equivalent retry-of, independently re-signed | retry-of | both valid; provenance ×2; no invalid evidence |
+| B1-NC12 | Original malformed duplicate (stale integrity) | retry-of | invalid copy recorded; finding from one valid assertion |
+| B1-NC13 | Ise counterexample, order A,B; A retracts | independent-of | B remains effective |
+| B1-NC14 | Ise counterexample, order B,A | independent-of | order-invariant |
+| B1-NC15 | Retraction by a different source | retry-of | invalid: not-own-assertion |
+| B1-NC16 | Tampered retraction | retry-of | invalid: integrity-failure |
+| B1-NC17 | Retraction of non-existent assertion | retry-of | invalid: target-not-found |
+| B1-NC18 | Ambiguous retraction (no source) | retry-of | invalid: ambiguous |
+| B1-NC11 (corrected) | Authenticated retraction by own source | unknown | retracted, not opposite |
+| B1-R10 | Holder preserves op ref + assertion; successor authorized | retry-of | outcome recovered |
+| B1-R11 | Successor not authorized for holder evidence | unknown | successor-not-authorized |
+| B1-R12 | Holder preserves op ref only | unknown | op identified via holder |
+| B1-R13 | Holder relationship evidence; outcome unavailable | retry-of | outcome recovered = no |
+| B1-R14 | Holder-preserved assertion expired | unknown | reason: expired |
+| B1-R15 | Holder preserves conflicting assertions | unknown | conflict |
+| B1-R16 | Holder-preserved assertion integrity fails | unknown | invalid |

@@ -1,0 +1,80 @@
+{
+  "application_context": "hotel-booking",
+  "assertions": [
+    {
+      "assertion_id": "shared-001",
+      "direction": "task-to-operation",
+      "disclosed": true,
+      "expires_at": "2027-01-16T00:00:00Z",
+      "integrity": "a2e36a8f1c93b542de91e5f7bb61e6de6b5cb143c98b0879625e52fc3f081a26",
+      "issued_at": "2026-12-16T00:00:00Z",
+      "object": {
+        "local_id": "book-room-001",
+        "namespace": "hotel.example/operations"
+      },
+      "resolvable_at_receiver": true,
+      "scope": "hotel-booking",
+      "source": "app:hotel-booking-service-peer",
+      "subject": {
+        "local_id": "task-002",
+        "namespace": "hotel.example/tasks"
+      },
+      "type": "independent-of"
+    },
+    {
+      "assertion_id": "shared-001",
+      "direction": "task-to-operation",
+      "disclosed": true,
+      "expires_at": "2027-01-16T00:00:00Z",
+      "integrity": "2bad150616144415a009abb416911ada9f9ff4dfb4eb799e427536ad49580b1d",
+      "issued_at": "2026-12-16T00:00:00Z",
+      "object": {
+        "local_id": "book-room-001",
+        "namespace": "hotel.example/operations"
+      },
+      "resolvable_at_receiver": true,
+      "scope": "hotel-booking",
+      "source": "app:hotel-booking-service",
+      "subject": {
+        "local_id": "task-002",
+        "namespace": "hotel.example/tasks"
+      },
+      "type": "retry-of"
+    }
+  ],
+  "authorization": {
+    "authorized": true,
+    "in_force": true
+  },
+  "dialog_local_id": "dialog-77",
+  "original_operation": {
+    "dialog_local_id": "dialog-77",
+    "outcome": {
+      "available": true,
+      "detail": "one hotel room booked",
+      "status": "confirmed"
+    },
+    "ref": {
+      "local_id": "book-room-001",
+      "namespace": "hotel.example/operations"
+    }
+  },
+  "outcome_retrieval_authorized": true,
+  "retractions": [
+    {
+      "assertion_id": "shared-001",
+      "integrity": "2f051159235db4c761c5bb31c8a5a1d1b5da991e938bad748aab85b0a128a4e4",
+      "issued_at": "2026-12-16T12:00:00Z",
+      "source": "app:hotel-booking-service",
+      "target_source": "app:hotel-booking-service"
+    }
+  ],
+  "subsequent_task": {
+    "description": "subsequent task presented to the successor after handoff",
+    "dialog_local_id": "dialog-77",
+    "ref": {
+      "local_id": "task-002",
+      "namespace": "hotel.example/tasks"
+    }
+  }
+}

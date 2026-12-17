@@ -62,8 +62,8 @@ identifier alone establishes no relationship.
 ```sh
 cd b1-relationship
 python3 src/build_fixtures.py     # regenerates fixtures deterministically
-python3 src/run_evaluation.py     # 22/22 cases match expected; ER byte-identical: True
-python3 -m pytest tests/ -q       # 31 passed (use the repository venv if needed)
+python3 src/run_evaluation.py     # 36/36 cases match expected; ER byte-identical: True
+python3 -m pytest tests/ -q       # module tests (53) plus the repository suite; see README reproduction section
 sha256sum -c SHA256SUMS
 ```
 

@@ -10,7 +10,10 @@
       "relationship_reasons": [
         "no-assertion-present"
       ],
-      "subsequent_task_authorized": true
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": []
     },
     "input_canonical_sha256": "e5d112d922fd3ea9d81458be11fa41bac3978914a5a8825dcdfa43c6fce74d42",
     "matches_expected": true
@@ -26,7 +29,10 @@
       "relationship_reasons": [
         "no-assertion-present"
       ],
-      "subsequent_task_authorized": true
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": []
     },
     "input_canonical_sha256": "e5d112d922fd3ea9d81458be11fa41bac3978914a5a8825dcdfa43c6fce74d42",
     "matches_expected": true
@@ -44,7 +50,10 @@
       "relationship_reasons": [
         "no-valid-assertion-invalid-evidence"
       ],
-      "subsequent_task_authorized": true
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": []
     },
     "input_canonical_sha256": "5294963cb73323d85226d2c232b12bbaac112b568c42e4b852990eca242d9b14",
     "matches_expected": true
@@ -62,7 +71,10 @@
       "relationship_reasons": [
         "no-valid-assertion-invalid-evidence"
       ],
-      "subsequent_task_authorized": true
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": []
     },
     "input_canonical_sha256": "ee1a9965bfbef4616e8b100fed6860d9af832014726b3cc7c9e8c013bd075050",
     "matches_expected": true
@@ -80,7 +92,10 @@
       "relationship_reasons": [
         "no-valid-assertion-invalid-evidence"
       ],
-      "subsequent_task_authorized": true
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": []
     },
     "input_canonical_sha256": "1427d0b1bd90986a547be0ae24444a501f399805343e3b13ebbce1ea90aba25d",
     "matches_expected": true
@@ -98,7 +113,10 @@
       "relationship_reasons": [
         "no-valid-assertion-invalid-evidence"
       ],
-      "subsequent_task_authorized": true
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": []
     },
     "input_canonical_sha256": "9b2ee1b2b72a74414a338fc4e163dd977221f2df2b36f2d994619f25d0c77000",
     "matches_expected": true
@@ -116,7 +134,10 @@
       "relationship_reasons": [
         "no-valid-assertion-invalid-evidence"
       ],
-      "subsequent_task_authorized": true
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": []
     },
     "input_canonical_sha256": "1dd57f78158f90c87fa14b1075131e8aed643ae00d1315d091b1d832a85005fe",
     "matches_expected": true
@@ -134,7 +155,10 @@
       "relationship_reasons": [
         "no-valid-assertion-invalid-evidence"
       ],
-      "subsequent_task_authorized": true
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": []
     },
     "input_canonical_sha256": "94b4e512d89a2083e17b4e6f661443d6f5d3fdf88c29295c443fd9520d018adc",
     "matches_expected": true
@@ -152,7 +176,12 @@
       "relationship_reasons": [
         "no-valid-assertion-insufficient-evidence"
       ],
-      "subsequent_task_authorized": true
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [
+        "undisclosed"
+      ],
+      "valid_assertions": []
     },
     "input_canonical_sha256": "ba57fab59ba9b0db92bbc05534b506b0bdd1e5a8b771d59612ea813b1d904857",
     "matches_expected": true
@@ -161,18 +190,30 @@
     "expected_relationship": "retry-of",
     "findings": {
       "insufficient_evidence": [],
-      "invalid_evidence": [
-        "integrity-failure"
-      ],
+      "invalid_evidence": [],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
       "relationship": "retry-of",
       "relationship_reasons": [
         "valid-assertion"
       ],
-      "subsequent_task_authorized": true
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": [
+        {
+          "assertion_id": "asrt-016",
+          "source": "app:hotel-booking-service",
+          "type": "retry-of"
+        },
+        {
+          "assertion_id": "asrt-dup",
+          "source": "app:hotel-booking-service",
+          "type": "retry-of"
+        }
+      ]
     },
-    "input_canonical_sha256": "a6983e83572d17466bfb3ab38500536e6f6cd68ed5da93221a1f4ccc57112e5e",
+    "input_canonical_sha256": "77518fd76ed2f39f34149686edb8ad6a3711b24325a015272f1a70be26fdc340",
     "matches_expected": true
   },
   "B1-NC09": {
@@ -186,7 +227,16 @@
       "relationship_reasons": [
         "valid-assertion"
       ],
-      "subsequent_task_authorized": true
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": [
+        {
+          "assertion_id": "asrt-017",
+          "source": "app:hotel-booking-service",
+          "type": "retry-of"
+        }
+      ]
     },
     "input_canonical_sha256": "11a767cc05deceac7509fd725e00991471869f608e3463319dc4594dd9dd1b95",
     "matches_expected": true
@@ -202,7 +252,16 @@
       "relationship_reasons": [
         "valid-assertion"
       ],
-      "subsequent_task_authorized": true
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": [
+        {
+          "assertion_id": "asrt-018",
+          "source": "app:hotel-booking-service",
+          "type": "retry-of"
+        }
+      ]
     },
     "input_canonical_sha256": "a7e889fbae3825642b2d6b6158fb78259c17763c9d1038792624c3c905b67f38",
     "matches_expected": true
@@ -211,18 +270,219 @@
     "expected_relationship": "unknown",
     "findings": {
       "insufficient_evidence": [],
-      "invalid_evidence": [
-        "superseded-retracted"
-      ],
+      "invalid_evidence": [],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
       "relationship": "unknown",
       "relationship_reasons": [
-        "no-valid-assertion-invalid-evidence"
+        "no-assertion-present"
       ],
-      "subsequent_task_authorized": true
+      "retracted_assertions": [
+        {
+          "assertion_id": "asrt-019",
+          "source": "app:hotel-booking-service"
+        }
+      ],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": []
     },
-    "input_canonical_sha256": "4e67f8d25ca85a2ff1a2ec36bed86ff375ebf04af4cd5a0946ded1f0b6a6b5f0",
+    "input_canonical_sha256": "6a7ecdb39aa36f3ac6e857130e4ba34cb813723e2b3f8e902c77f006eac63cf1",
+    "matches_expected": true
+  },
+  "B1-NC12": {
+    "expected_relationship": "retry-of",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [
+        "integrity-failure"
+      ],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "retry-of",
+      "relationship_reasons": [
+        "valid-assertion"
+      ],
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": [
+        {
+          "assertion_id": "asrt-020",
+          "source": "app:hotel-booking-service",
+          "type": "retry-of"
+        }
+      ]
+    },
+    "input_canonical_sha256": "354d6fedeb773b0659ea7cf27153987e5325a21ab0a04a2beb003a7217e4da4e",
+    "matches_expected": true
+  },
+  "B1-NC13": {
+    "expected_relationship": "independent-of",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "independent-of",
+      "relationship_reasons": [
+        "valid-assertion"
+      ],
+      "retracted_assertions": [
+        {
+          "assertion_id": "shared-001",
+          "source": "app:hotel-booking-service"
+        }
+      ],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": [
+        {
+          "assertion_id": "shared-001",
+          "source": "app:hotel-booking-service-peer",
+          "type": "independent-of"
+        }
+      ]
+    },
+    "input_canonical_sha256": "efbc18a74ad90ba2b1eb43d13060eb657c09de64703f26e8184571df1b2f3ea0",
+    "matches_expected": true
+  },
+  "B1-NC14": {
+    "expected_relationship": "independent-of",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "independent-of",
+      "relationship_reasons": [
+        "valid-assertion"
+      ],
+      "retracted_assertions": [
+        {
+          "assertion_id": "shared-001",
+          "source": "app:hotel-booking-service"
+        }
+      ],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": [
+        {
+          "assertion_id": "shared-001",
+          "source": "app:hotel-booking-service-peer",
+          "type": "independent-of"
+        }
+      ]
+    },
+    "input_canonical_sha256": "cd10c125e4b57bd397950104ebcf3ae69cd8d942b96ff967faf442c6535dfe20",
+    "matches_expected": true
+  },
+  "B1-NC15": {
+    "expected_relationship": "retry-of",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [
+        "retraction-not-own-assertion"
+      ],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "retry-of",
+      "relationship_reasons": [
+        "valid-assertion"
+      ],
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": [
+        {
+          "assertion_id": "asrt-025",
+          "source": "app:hotel-booking-service",
+          "type": "retry-of"
+        }
+      ]
+    },
+    "input_canonical_sha256": "07baeb5da22edf0c2d45d1ff060383e2ffdb62bf2bcb4cc6baac0dae12ca4f97",
+    "matches_expected": true
+  },
+  "B1-NC16": {
+    "expected_relationship": "retry-of",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [
+        "retraction-integrity-failure"
+      ],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "retry-of",
+      "relationship_reasons": [
+        "valid-assertion"
+      ],
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": [
+        {
+          "assertion_id": "asrt-026",
+          "source": "app:hotel-booking-service",
+          "type": "retry-of"
+        }
+      ]
+    },
+    "input_canonical_sha256": "2f35793ddcd5d23fdf87ae8139f092fe4fc7e9bc547b9708763b8fcfe5bef6c5",
+    "matches_expected": true
+  },
+  "B1-NC17": {
+    "expected_relationship": "retry-of",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [
+        "retraction-target-not-found"
+      ],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "retry-of",
+      "relationship_reasons": [
+        "valid-assertion"
+      ],
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": [
+        {
+          "assertion_id": "asrt-027",
+          "source": "app:hotel-booking-service",
+          "type": "retry-of"
+        }
+      ]
+    },
+    "input_canonical_sha256": "ed2144a92b8edabdd51da0187023cc79de40a7d9773dd547ed83e24383168aa7",
+    "matches_expected": true
+  },
+  "B1-NC18": {
+    "expected_relationship": "retry-of",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [
+        "retraction-ambiguous"
+      ],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "retry-of",
+      "relationship_reasons": [
+        "valid-assertion"
+      ],
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": [
+        {
+          "assertion_id": "asrt-028",
+          "source": "app:hotel-booking-service",
+          "type": "retry-of"
+        }
+      ]
+    },
+    "input_canonical_sha256": "762da266d9afaa6eb12f880ae64569ee664f13fff5311f4dc026a802c3d07ad6",
     "matches_expected": true
   },
   "B1-R01": {
@@ -236,7 +496,16 @@
       "relationship_reasons": [
         "valid-assertion"
       ],
-      "subsequent_task_authorized": true
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": [
+        {
+          "assertion_id": "asrt-001",
+          "source": "app:hotel-booking-service",
+          "type": "retry-of"
+        }
+      ]
     },
     "input_canonical_sha256": "cfc849ecd78d80e019223ccf3a6916ceea88ae9be1a8d3a8b9f847e090574f52",
     "matches_expected": true
@@ -252,7 +521,16 @@
       "relationship_reasons": [
         "valid-assertion"
       ],
-      "subsequent_task_authorized": true
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": [
+        {
+          "assertion_id": "asrt-002",
+          "source": "app:hotel-booking-service",
+          "type": "independent-of"
+        }
+      ]
     },
     "input_canonical_sha256": "ce650913f6d5f56378c0b9a6f22f0928faebe5391b0b2cce65f41dad716fe147",
     "matches_expected": true
@@ -268,7 +546,10 @@
       "relationship_reasons": [
         "no-assertion-present"
       ],
-      "subsequent_task_authorized": true
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": []
     },
     "input_canonical_sha256": "e5d112d922fd3ea9d81458be11fa41bac3978914a5a8825dcdfa43c6fce74d42",
     "matches_expected": true
@@ -284,7 +565,21 @@
       "relationship_reasons": [
         "conflicting-assertions"
       ],
-      "subsequent_task_authorized": true
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": [
+        {
+          "assertion_id": "asrt-003",
+          "source": "app:hotel-booking-service",
+          "type": "retry-of"
+        },
+        {
+          "assertion_id": "asrt-004",
+          "source": "app:hotel-booking-service-peer",
+          "type": "independent-of"
+        }
+      ]
     },
     "input_canonical_sha256": "b80465eb52626feeea362acb5d669213ae27768ced82291317bcfe3f079255ec",
     "matches_expected": true
@@ -302,7 +597,10 @@
       "relationship_reasons": [
         "no-valid-assertion-invalid-evidence"
       ],
-      "subsequent_task_authorized": true
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": []
     },
     "input_canonical_sha256": "46d24d01ec74e44b72fba4956f57bc52af0d455ea5f2774b80bc0d7cd28f4102",
     "matches_expected": true
@@ -320,7 +618,12 @@
       "relationship_reasons": [
         "no-valid-assertion-insufficient-evidence"
       ],
-      "subsequent_task_authorized": true
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [
+        "expired"
+      ],
+      "valid_assertions": []
     },
     "input_canonical_sha256": "fc532f61dd2bd4b17514eac6283184ac211f2395a3aa085883fce801a78c35e0",
     "matches_expected": true
@@ -336,7 +639,10 @@
       "relationship_reasons": [
         "no-assertion-present"
       ],
-      "subsequent_task_authorized": true
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": []
     },
     "input_canonical_sha256": "e5d112d922fd3ea9d81458be11fa41bac3978914a5a8825dcdfa43c6fce74d42",
     "matches_expected": true
@@ -352,7 +658,16 @@
       "relationship_reasons": [
         "valid-assertion"
       ],
-      "subsequent_task_authorized": true
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": [
+        {
+          "assertion_id": "asrt-007",
+          "source": "app:hotel-booking-service",
+          "type": "retry-of"
+        }
+      ]
     },
     "input_canonical_sha256": "2cb3cde80ebe635e9b19307af7da487211ee15e4662e925caf3c834c2136b7b2",
     "matches_expected": true
@@ -370,9 +685,180 @@
       "relationship_reasons": [
         "no-valid-assertion-insufficient-evidence"
       ],
-      "subsequent_task_authorized": true
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [
+        "unresolvable-at-receiver"
+      ],
+      "valid_assertions": []
     },
     "input_canonical_sha256": "b62b4e7fb73c45fe9b36cab49aee622a0c1c91b9de57ad71a7e72654aa6ee9c3",
+    "matches_expected": true
+  },
+  "B1-R10": {
+    "expected_relationship": "retry-of",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "retry-of",
+      "relationship_reasons": [
+        "valid-assertion"
+      ],
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": [
+        {
+          "assertion_id": "asrt-029",
+          "source": "app:hotel-booking-service",
+          "type": "retry-of"
+        }
+      ]
+    },
+    "input_canonical_sha256": "42db51ac27eed4a128d3d644f33a496fc90b1244edccbdec2a486169f416dfb3",
+    "matches_expected": true
+  },
+  "B1-R11": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "insufficient_evidence": [
+        "successor-not-authorized"
+      ],
+      "invalid_evidence": [],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "no-valid-assertion-insufficient-evidence"
+      ],
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [
+        "successor-not-authorized"
+      ],
+      "valid_assertions": []
+    },
+    "input_canonical_sha256": "38915c0dd48c97ee1480b218f5b1cccb60e5ed5b126376bfdcb1405a224453dd",
+    "matches_expected": true
+  },
+  "B1-R12": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "no-assertion-present"
+      ],
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": []
+    },
+    "input_canonical_sha256": "bac84ba84ee56210d85772e2c1906d73bf77852a4e96371ea0911b1ee6b7e806",
+    "matches_expected": true
+  },
+  "B1-R13": {
+    "expected_relationship": "retry-of",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [],
+      "original_operation_identified": true,
+      "original_outcome_recovered": false,
+      "relationship": "retry-of",
+      "relationship_reasons": [
+        "valid-assertion"
+      ],
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": [
+        {
+          "assertion_id": "asrt-031",
+          "source": "app:hotel-booking-service",
+          "type": "retry-of"
+        }
+      ]
+    },
+    "input_canonical_sha256": "8f9ad91ee3afc225e1a62bfa8541356d362064fb97bdf93442d429d979ed00fb",
+    "matches_expected": true
+  },
+  "B1-R14": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "insufficient_evidence": [
+        "expired"
+      ],
+      "invalid_evidence": [],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "no-valid-assertion-insufficient-evidence"
+      ],
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [
+        "expired"
+      ],
+      "valid_assertions": []
+    },
+    "input_canonical_sha256": "46162093a0a3978b91930eaf44f2eb3787438a291e8ce1097f94c3a5d61d9899",
+    "matches_expected": true
+  },
+  "B1-R15": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "conflicting-assertions"
+      ],
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": [
+        {
+          "assertion_id": "asrt-033",
+          "source": "app:hotel-booking-service",
+          "type": "retry-of"
+        },
+        {
+          "assertion_id": "asrt-034",
+          "source": "app:hotel-booking-service-peer",
+          "type": "independent-of"
+        }
+      ]
+    },
+    "input_canonical_sha256": "60d8eef66301467364957441c5811f7850a5e59394118b3c0ef5de6edf15ff45",
+    "matches_expected": true
+  },
+  "B1-R16": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "insufficient_evidence": [],
+      "invalid_evidence": [
+        "integrity-failure"
+      ],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "no-valid-assertion-invalid-evidence"
+      ],
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": []
+    },
+    "input_canonical_sha256": "eab5c17da23e839d003e1ee21759720303c03bf16aee65ac176a0e66defdb81a",
     "matches_expected": true
   },
   "_evidence_removal": {

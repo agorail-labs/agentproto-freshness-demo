@@ -43,7 +43,10 @@
   "retractions": [
     {
       "assertion_id": "asrt-019",
-      "source": "app:hotel-booking-service"
+      "integrity": "e9eee575fd32009c27381810e7bf930259e35c64a821a411a04159b3d6b1c45f",
+      "issued_at": "2026-12-16T12:00:00Z",
+      "source": "app:hotel-booking-service",
+      "target_source": "app:hotel-booking-service"
     }
   ],
   "subsequent_task": {

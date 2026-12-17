@@ -42,7 +42,8 @@ def case(case_id):
 
 
 CASE_IDS = [f"B1-R0{i}" for i in range(1, 10)] + \
-           [f"B1-NC{i:02d}" for i in range(1, 12)] + ["B1-ER1", "B1-ER2"]
+           [f"B1-R{i}" for i in range(10, 17)] + \
+           [f"B1-NC{i:02d}" for i in range(1, 19)] + ["B1-ER1", "B1-ER2"]
 
 
 @pytest.mark.parametrize("case_id", CASE_IDS)
@@ -140,4 +141,96 @@ def test_evaluator_never_outputs_an_action(evaluator):
             "original_operation_identified", "original_outcome_recovered",
             "subsequent_task_authorized", "relationship",
             "relationship_reasons", "invalid_evidence", "insufficient_evidence",
+            "valid_assertions", "retracted_assertions", "unavailability_reasons",
         }
+        assert not any(k in f for k in ("execute", "suppress", "resend", "compensate", "action"))
+
+
+# --- Round-2 corrections (Kayode / Ise review) ------------------------------
+
+def test_nc08_corrected_duplicate_both_valid(evaluator):
+    f = evaluator.evaluate(case("B1-NC08"), EVAL_TIME)
+    assert f["relationship"] == "retry-of"
+    assert f["invalid_evidence"] == []          # both assertions individually valid
+    assert len(f["valid_assertions"]) == 2      # provenance retained for both
+    assert f["relationship_reasons"] == ["valid-assertion"]  # no conflict
+
+
+def test_nc12_malformed_duplicate_preserved_as_negative_control(evaluator):
+    f = evaluator.evaluate(case("B1-NC12"), EVAL_TIME)
+    assert f["relationship"] == "retry-of"      # from the one valid assertion
+    assert "integrity-failure" in f["invalid_evidence"]
+    assert len(f["valid_assertions"]) == 1
+
+
+def test_ise_counterexample_both_orders(evaluator):
+    for case_id in ("B1-NC13", "B1-NC14"):
+        f = evaluator.evaluate(case(case_id), EVAL_TIME)
+        assert f["relationship"] == "independent-of", (case_id, f)
+        assert len(f["retracted_assertions"]) == 1
+        assert f["retracted_assertions"][0]["source"] == "app:hotel-booking-service"
+        assert len(f["valid_assertions"]) == 1
+        assert f["valid_assertions"][0]["type"] == "independent-of"
+
+
+def test_ise_counterexample_order_invariance_programmatic(evaluator):
+    # Same construction as the fixtures, reversed at runtime: the finding
+    # must not depend on input order.
+    cases, _ = build_fixtures.build_cases()
+    for case_id in ("B1-NC13", "B1-NC14"):
+        inp = copy.deepcopy(cases[case_id])
+        inp["assertions"] = list(reversed(inp["assertions"]))
+        assert evaluator.evaluate(inp, EVAL_TIME)["relationship"] == "independent-of"
+
+
+def test_retraction_negative_controls(evaluator):
+    expected_reasons = {
+        "B1-NC15": "retraction-not-own-assertion",
+        "B1-NC16": "retraction-integrity-failure",
+        "B1-NC17": "retraction-target-not-found",
+        "B1-NC18": "retraction-ambiguous",
+    }
+    for case_id, reason in expected_reasons.items():
+        f = evaluator.evaluate(case(case_id), EVAL_TIME)
+        assert f["relationship"] == "retry-of", (case_id, f)   # assertion survives
+        assert reason in f["invalid_evidence"], (case_id, f)
+        assert f["retracted_assertions"] == []
+
+
+def test_retraction_never_establishes_opposite_relationship(evaluator):
+    f = evaluator.evaluate(case("B1-NC11"), EVAL_TIME)
+    assert f["relationship"] == "unknown"
+    assert f["relationship"] != "independent-of"
+    assert len(f["retracted_assertions"]) == 1
+    # The authenticated retraction itself is not invalid evidence.
+    assert not any(r.startswith("retraction-") for r in f["invalid_evidence"])
+
+
+def test_r06_expiry_reason_retained(evaluator):
+    f = evaluator.evaluate(case("B1-R06"), EVAL_TIME)
+    assert f["relationship"] == "unknown"
+    assert "expired" in f["unavailability_reasons"]
+    # Expiry establishes neither non-occurrence nor an action.
+    assert f["original_operation_identified"] is True
+
+
+def test_persistent_holder_extension(evaluator):
+    f = evaluator.evaluate(case("B1-R10"), EVAL_TIME)
+    assert f["relationship"] == "retry-of" and f["original_outcome_recovered"] is True
+    f = evaluator.evaluate(case("B1-R11"), EVAL_TIME)
+    assert f["relationship"] == "unknown"
+    assert "successor-not-authorized" in f["unavailability_reasons"]
+    assert f["original_operation_identified"] is True
+    f = evaluator.evaluate(case("B1-R12"), EVAL_TIME)
+    assert f["relationship"] == "unknown"
+    assert f["original_operation_identified"] is True   # recovered from holder alone
+    f = evaluator.evaluate(case("B1-R13"), EVAL_TIME)
+    assert f["relationship"] == "retry-of"
+    assert f["original_outcome_recovered"] is False     # relationship != outcome
+    f = evaluator.evaluate(case("B1-R14"), EVAL_TIME)
+    assert f["relationship"] == "unknown" and "expired" in f["unavailability_reasons"]
+    f = evaluator.evaluate(case("B1-R15"), EVAL_TIME)
+    assert f["relationship"] == "unknown"
+    assert "conflicting-assertions" in f["relationship_reasons"]
+    f = evaluator.evaluate(case("B1-R16"), EVAL_TIME)
+    assert f["relationship"] == "unknown" and "integrity-failure" in f["invalid_evidence"]

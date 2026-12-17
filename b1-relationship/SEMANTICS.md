@@ -58,3 +58,48 @@ instruction to do anything.
 - A retraction by the asserting source supersedes its assertion.
 - HMAC-SHA256 over a canonical JSON form is this module's stand-in for
   integrity protection; no wire encoding is proposed.
+
+## Round 2 — retractions, duplicates, persistent holders (DESIGN-FREEZE-2)
+
+Added after Kayode Elekula's and Ise's review of the d293ef3 baseline;
+expectations frozen in DESIGN-FREEZE-2.md / EXPECTED_RESULTS-2.md before
+implementation. Baseline semantics above are unchanged except where
+this section says so.
+
+**Retractions are authenticated records, not labels.** A retraction
+identifies its target by the source-scoped pair (target_source,
+assertion_id), is integrity-protected under the retracting source's
+key, and is effective only for the source's own assertion. Ineffective
+retractions (unauthorized source, integrity failure, another source's
+assertion, missing target, ambiguous) are recorded as invalid evidence
+and change nothing. Assertion and retraction history are preserved;
+findings list retracted assertions separately. A retraction is distinct
+from supersession (a newer assertion) and from propagation revocation
+(withdrawal of distribution), and it never establishes the opposite
+relationship: after retraction, absent other valid evidence, the
+relationship is Unknown. This answers Ise's question directly: the
+authenticity of a retraction is established by the evaluator, not
+assumed before evaluation.
+
+**Equivalent duplicates.** Assertions equivalent in type, endpoints,
+direction, scope and validity, each individually integrity-valid, are
+equivalent — they preserve the finding, retain both provenances in
+`valid_assertions`, and are not a conflict. A copy with a new
+assertion_id but a stale integrity value is not a duplicate; it is
+invalid evidence (B1-NC12, the original B1-NC08 construction).
+
+**Unavailability reasons are retained.** When the relationship is
+Unknown for insufficient evidence, `unavailability_reasons` carries the
+reasons (expired, undisclosed, unresolvable, successor-not-authorized,
+...). Expiry establishes neither that the original operation did not
+occur nor that retry is safe.
+
+**Persistent holders.** Relationship assertions may be carried by a
+persistent holder across participant replacement. Holder-carried
+assertions face the same validity rules plus two gates: the successor
+must be authorized to resolve holder evidence, and able to resolve it;
+otherwise they are insufficient, with the reason retained. A holder may
+preserve the operation reference without preserving any assertion:
+operation-reference recovery without relationship recovery (B1-R12).
+Relationship evidence without sufficient outcome evidence still leaves
+finding 2 false (B1-R13).

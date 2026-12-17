@@ -11,7 +11,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from evaluator import sign_assertion  # noqa: E402
+from evaluator import sign_assertion, sign_retraction  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIXTURES_DIR = os.path.join(HERE, "..", "fixtures")
@@ -88,6 +88,20 @@ def resign(a):
     return a
 
 
+def retraction(assertion, **overrides):
+    """An authenticated, integrity-protected retraction (DESIGN-FREEZE-2)."""
+    r = {
+        "source": assertion["source"],
+        "assertion_id": assertion["assertion_id"],
+        "target_source": assertion["source"],
+        "issued_at": "2026-12-16T12:00:00Z",
+    }
+    r.update(overrides)
+    r["integrity"] = sign_retraction(
+        {k: v for k, v in r.items() if k != "integrity"}, DEMO_KEYS[r["source"]])
+    return r
+
+
 def build_cases():
     cases = {}   # case_id -> verifier-visible input
     truth = {}   # case_id -> intended relationship + note
@@ -149,8 +163,10 @@ def build_cases():
     c = base_input(); c["assertions"] = [assertion("retry-of", disclosed=False)]
     add("B1-NC07", c, "unknown", "undisclosed relationship evidence")
 
-    c = base_input(); a1 = assertion("retry-of"); a2 = dict(a1); a2["assertion_id"] = "asrt-dup"; c["assertions"] = [a1, a2]
-    add("B1-NC08", c, "retry-of", "duplicate equivalent assertions are not a conflict")
+    # NC08 corrected (Kayode/Ise): the duplicate gets a new assertion_id
+    # AND is independently re-signed, so both assertions are valid.
+    c = base_input(); a1 = assertion("retry-of"); a2 = dict(a1); a2["assertion_id"] = "asrt-dup"; a2 = resign(a2); c["assertions"] = [a1, a2]
+    add("B1-NC08", c, "retry-of", "duplicate equivalent assertions, both valid, are not a conflict")
 
     c = base_input(); c["assertions"] = [assertion("retry-of")]; c["original_operation"]["outcome"]["available"] = False
     add("B1-NC09", c, "retry-of", "verified relationship, outcome unavailable")
@@ -158,9 +174,80 @@ def build_cases():
     c = base_input(); c["assertions"] = [assertion("retry-of")]; c["outcome_retrieval_authorized"] = False
     add("B1-NC10", c, "retry-of", "verified relationship, no authorization to retrieve outcome")
 
+    # NC11 corrected: the retraction is now authenticated and
+    # integrity-protected, keyed by (source, assertion_id).
     c = base_input(); a = assertion("retry-of"); c["assertions"] = [a]
-    c["retractions"] = [{"assertion_id": a["assertion_id"], "source": APP_SOURCE}]
-    add("B1-NC11", c, "unknown", "stale/superseded: assertion retracted by its own source")
+    c["retractions"] = [retraction(a)]
+    add("B1-NC11", c, "unknown", "assertion retracted by its own source (authenticated retraction); opposite relationship not established")
+
+    # NC12: the original malformed NC08 duplicate, preserved as a negative
+    # control — new assertion_id, stale integrity value from the first.
+    # (Built after the baseline cases so their fixture bytes are unchanged.)
+    c = base_input(); a1 = assertion("retry-of"); a2 = dict(a1); a2["assertion_id"] = "asrt-dup"; c["assertions"] = [a1, a2]
+    add("B1-NC12", c, "retry-of", "malformed duplicate (stale integrity): finding from the one valid assertion; invalid copy recorded")
+
+    # Ise counterexample: A and B assert different relationships under the
+    # SAME source-scoped assertion_id; only A retracts. B stays effective.
+    for cid, order in (("B1-NC13", "AB"), ("B1-NC14", "BA")):
+        aA = assertion("retry-of", assertion_id="shared-001", source=APP_SOURCE)
+        aB = assertion("independent-of", assertion_id="shared-001", source=SECOND_SOURCE)
+        c = base_input(); c["assertions"] = [aA, aB] if order == "AB" else [aB, aA]
+        c["retractions"] = [retraction(aA)]
+        add(cid, c, "independent-of", f"Ise counterexample order {order}: source-scoped retraction leaves B effective")
+
+    c = base_input(); a = assertion("retry-of"); c["assertions"] = [a]
+    c["retractions"] = [retraction(a, source=SECOND_SOURCE, target_source=APP_SOURCE)]
+    add("B1-NC15", c, "retry-of", "retraction by a different source: not its own assertion, ineffective")
+
+    c = base_input(); a = assertion("retry-of"); c["assertions"] = [a]
+    r = retraction(a); r["issued_at"] = "2026-12-16T13:00:00Z"  # tampered after signing
+    c["retractions"] = [r]
+    add("B1-NC16", c, "retry-of", "tampered retraction: integrity no longer verifies, ineffective")
+
+    c = base_input(); a = assertion("retry-of"); c["assertions"] = [a]
+    ghost = dict(a); ghost["assertion_id"] = "asrt-does-not-exist"
+    c["retractions"] = [retraction(ghost)]
+    add("B1-NC17", c, "retry-of", "retraction naming a non-existent assertion: target not found, ineffective")
+
+    c = base_input(); a = assertion("retry-of"); c["assertions"] = [a]
+    c["retractions"] = [{"assertion_id": a["assertion_id"]}]  # no source: ambiguous
+    add("B1-NC18", c, "retry-of", "ambiguous retraction (no source): ineffective")
+
+    # --- Persistent holder / participant replacement (Kayode extension) ---
+    def holder_case(assertions, **holder_over):
+        c = base_input()
+        h = {
+            "holder_id": "holder:persistent-store",
+            "operation_ref": dict(OP_REF),
+            "preserves_operation_ref": True,
+            "assertions": assertions,
+            "successor_authorized": True,
+            "successor_resolves": True,
+        }
+        h.update(holder_over)
+        c["persistent_holder"] = h
+        c["participant_replacement"] = {"occurred": True, "association_preserved": True}
+        return c
+
+    add("B1-R10", holder_case([assertion("retry-of")]), "retry-of",
+        "persistent holder preserves op ref + assertion; authorized successor resolves")
+    add("B1-R11", holder_case([assertion("retry-of")], successor_authorized=False), "unknown",
+        "holder preserves both; successor not authorized to resolve holder evidence")
+    c = holder_case([], preserves_operation_ref=True)
+    c["original_operation"]["ref"] = None  # only the holder still carries the reference
+    add("B1-R12", c, "unknown",
+        "holder preserves operation reference only: op identified via holder, relationship not recovered")
+    c = holder_case([assertion("retry-of")]); c["original_operation"]["outcome"]["available"] = False
+    add("B1-R13", c, "retry-of",
+        "holder preserves relationship evidence; outcome evidence insufficient")
+    add("B1-R14", holder_case([assertion("retry-of", expires_at="2026-12-16T23:59:59Z")]), "unknown",
+        "holder-preserved assertion expired; reason retained")
+    add("B1-R15", holder_case([assertion("retry-of"),
+                               assertion("independent-of", source=SECOND_SOURCE)]), "unknown",
+        "holder preserves conflicting valid assertions")
+    a = assertion("retry-of"); a["integrity"] = "0" * 64
+    add("B1-R16", holder_case([a]), "unknown",
+        "holder-preserved assertion integrity does not verify after transfer")
 
     # Evidence-removal histories: intended relationships differ, assertions removed.
     c = base_input()

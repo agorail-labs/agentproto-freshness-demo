@@ -26,7 +26,7 @@
       "direction": "task-to-operation",
       "disclosed": true,
       "expires_at": "2027-01-16T00:00:00Z",
-      "integrity": "9277bfa95b92adb7834975a011615784eb93d2711fcd829d6ff7d4e6040c553f",
+      "integrity": "0f6209ffbcad2cdd19afcec7502aef1322c359a63945bf902b4030fdabf8f5ef",
       "issued_at": "2026-12-16T00:00:00Z",
       "object": {
         "local_id": "book-room-001",

@@ -1,0 +1,67 @@
+{
+  "application_context": "hotel-booking",
+  "assertions": [],
+  "authorization": {
+    "authorized": true,
+    "in_force": true
+  },
+  "dialog_local_id": "dialog-77",
+  "original_operation": {
+    "dialog_local_id": "dialog-77",
+    "outcome": {
+      "available": true,
+      "detail": "one hotel room booked",
+      "status": "confirmed"
+    },
+    "ref": {
+      "local_id": "book-room-001",
+      "namespace": "hotel.example/operations"
+    }
+  },
+  "outcome_retrieval_authorized": true,
+  "participant_replacement": {
+    "association_preserved": true,
+    "occurred": true
+  },
+  "persistent_holder": {
+    "assertions": [
+      {
+        "assertion_id": "asrt-029",
+        "direction": "task-to-operation",
+        "disclosed": true,
+        "expires_at": "2027-01-16T00:00:00Z",
+        "integrity": "069ba3647018bb542aef88a227de0e8db93290b3f0c37184b0598b0a6a5f4ccd",
+        "issued_at": "2026-12-16T00:00:00Z",
+        "object": {
+          "local_id": "book-room-001",
+          "namespace": "hotel.example/operations"
+        },
+        "resolvable_at_receiver": true,
+        "scope": "hotel-booking",
+        "source": "app:hotel-booking-service",
+        "subject": {
+          "local_id": "task-002",
+          "namespace": "hotel.example/tasks"
+        },
+        "type": "retry-of"
+      }
+    ],
+    "holder_id": "holder:persistent-store",
+    "operation_ref": {
+      "local_id": "book-room-001",
+      "namespace": "hotel.example/operations"
+    },
+    "preserves_operation_ref": true,
+    "successor_authorized": true,
+    "successor_resolves": true
+  },
+  "retractions": [],
+  "subsequent_task": {
+    "description": "subsequent task presented to the successor after handoff",
+    "dialog_local_id": "dialog-77",
+    "ref": {
+      "local_id": "task-002",
+      "namespace": "hotel.example/tasks"
+    }
+  }
+}

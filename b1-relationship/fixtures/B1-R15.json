@@ -1,0 +1,87 @@
+{
+  "application_context": "hotel-booking",
+  "assertions": [],
+  "authorization": {
+    "authorized": true,
+    "in_force": true
+  },
+  "dialog_local_id": "dialog-77",
+  "original_operation": {
+    "dialog_local_id": "dialog-77",
+    "outcome": {
+      "available": true,
+      "detail": "one hotel room booked",
+      "status": "confirmed"
+    },
+    "ref": {
+      "local_id": "book-room-001",
+      "namespace": "hotel.example/operations"
+    }
+  },
+  "outcome_retrieval_authorized": true,
+  "participant_replacement": {
+    "association_preserved": true,
+    "occurred": true
+  },
+  "persistent_holder": {
+    "assertions": [
+      {
+        "assertion_id": "asrt-033",
+        "direction": "task-to-operation",
+        "disclosed": true,
+        "expires_at": "2027-01-16T00:00:00Z",
+        "integrity": "b64de792947c091e8ff87a31c6b2a7c85a070f6ea37e1d61e6a749a37bb01ab9",
+        "issued_at": "2026-12-16T00:00:00Z",
+        "object": {
+          "local_id": "book-room-001",
+          "namespace": "hotel.example/operations"
+        },
+        "resolvable_at_receiver": true,
+        "scope": "hotel-booking",
+        "source": "app:hotel-booking-service",
+        "subject": {
+          "local_id": "task-002",
+          "namespace": "hotel.example/tasks"
+        },
+        "type": "retry-of"
+      },
+      {
+        "assertion_id": "asrt-034",
+        "direction": "task-to-operation",
+        "disclosed": true,
+        "expires_at": "2027-01-16T00:00:00Z",
+        "integrity": "79d119cf4d5caebb418f4384c4aa7910fa6a2bb611da52a0db4208a9d9f087f5",
+        "issued_at": "2026-12-16T00:00:00Z",
+        "object": {
+          "local_id": "book-room-001",
+          "namespace": "hotel.example/operations"
+        },
+        "resolvable_at_receiver": true,
+        "scope": "hotel-booking",
+        "source": "app:hotel-booking-service-peer",
+        "subject": {
+          "local_id": "task-002",
+          "namespace": "hotel.example/tasks"
+        },
+        "type": "independent-of"
+      }
+    ],
+    "holder_id": "holder:persistent-store",
+    "operation_ref": {
+      "local_id": "book-room-001",
+      "namespace": "hotel.example/operations"
+    },
+    "preserves_operation_ref": true,
+    "successor_authorized": true,
+    "successor_resolves": true
+  },
+  "retractions": [],
+  "subsequent_task": {
+    "description": "subsequent task presented to the successor after handoff",
+    "dialog_local_id": "dialog-77",
+    "ref": {
+      "local_id": "task-002",
+      "namespace": "hotel.example/tasks"
+    }
+  }
+}
