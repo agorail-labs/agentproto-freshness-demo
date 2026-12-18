@@ -58,3 +58,15 @@ fails B1-ER1, B1-ER2 and B1-R02, as asserted by the test suite.
 | B1-R14 | Holder-preserved assertion expired | unknown | reason: expired |
 | B1-R15 | Holder preserves conflicting assertions | unknown | conflict |
 | B1-R16 | Holder-preserved assertion integrity fails | unknown | invalid |
+
+## Round 3 cases (DESIGN-FREEZE-3 / EXPECTED_RESULTS-3)
+
+| Case | Variation | Expected relationship | Note |
+|---|---|---|---|
+| B1-NC19 | NC13 conflict; A's retraction issued after evaluation time | unknown | conflict; retraction pending, reason retained |
+| B1-NC20 | Only assertion; retraction issued after evaluation time | retry-of | original remains effective; retraction pending |
+| B1-NC21 | Only assertion; retraction issued exactly at evaluation time | unknown | effective at issue time; opposite not established |
+| B1-R17 | Holder-only operation reference; successor not authorized | unknown | op NOT identified to successor; holder retains reference |
+| B1-R18 | Holder-only reference + assertion; successor not authorized | unknown | one flag governs both disclosures |
+| B1-R19 | Holder reference + assertion authorized; outcome retrieval not authorized | retry-of | op identified; outcome recovered = no |
+| B1-R20 | Holder-only reference; successor authorized, cannot resolve | unknown | op NOT identified; holder retains reference |

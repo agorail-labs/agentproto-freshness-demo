@@ -103,3 +103,40 @@ preserve the operation reference without preserving any assertion:
 operation-reference recovery without relationship recovery (B1-R12).
 Relationship evidence without sufficient outcome evidence still leaves
 finding 2 false (B1-R13).
+
+## Round 3 — retraction timing, operation-reference access (DESIGN-FREEZE-3)
+
+Added after Ise's re-evaluation of the 0acaaa2 baseline (36/36 findings
+and 53 module tests reproduced, AI-assisted as he stated; both earlier
+issues resolved) and Kayode's confirmation of the intended semantics
+for the two observations he raised; expectations frozen in
+DESIGN-FREEZE-3.md / EXPECTED_RESULTS-3.md before implementation.
+
+**Retractions take effect at their issue time, not before.** An
+authenticated, integrity-valid, own-assertion retraction whose
+`issued_at` is after the evaluation time is pending: the original
+assertion remains effective, and the pending retraction is recorded in
+`pending_retractions` with its reason, neither effective nor invalid
+evidence (B1-NC19, B1-NC20). At or after `issued_at` it withdraws only
+its own (source, assertion_id) (B1-NC21, B1-NC13/NC14); with no
+remaining valid assertion the relationship is Unknown, never the
+opposite.
+
+**Authorization governs holder-sourced reference access too.** Where
+the persistent holder is the only source of the operation reference,
+`successor_authorized` governs disclosure of the reference as well as
+of holder-carried assertions: false means
+`original_operation_identified` is false from the successor's
+perspective even though the holder retains the reference, with
+retention and the access reason recorded separately
+(`holder_retains_operation_reference`, `operation_reference_reasons`;
+B1-R17, B1-R18). A directly available reference is not gated by the
+flag (B1-R11). Whether reference access and assertion access should
+be separate permissions, rather than the single flag modeled here,
+remains open for Kayode. Reference access, outcome retrieval and
+relationship resolution remain distinct: authorized reference access
+and a verified relationship do not authorize outcome retrieval
+(B1-R19), and recovering the reference or outcome establishes no
+relationship (B1-R12). The `successor_resolves` gate is applied to a
+holder-only reference on the same terms as to holder assertions
+(B1-R20), flagged in DESIGN-FREEZE-3 as an assumption for confirmation.

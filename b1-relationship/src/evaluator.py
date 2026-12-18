@@ -1,6 +1,7 @@
 """Experimental evaluator for proposed AgentProto B1 relationship semantics.
 
-Implements the frozen model in ../DESIGN-FREEZE.md. The evaluator derives
+Implements the frozen model in ../DESIGN-FREEZE.md, as amended by
+../DESIGN-FREEZE-2.md and ../DESIGN-FREEZE-3.md. The evaluator derives
 four distinct findings from verifier-visible evidence only:
 
   1. original_operation_identified
@@ -69,7 +70,10 @@ class Evaluator:
             "insufficient_evidence": [],
             "valid_assertions": [],
             "retracted_assertions": [],
+            "pending_retractions": [],
             "unavailability_reasons": [],
+            "holder_retains_operation_reference": False,
+            "operation_reference_reasons": [],
         }
         if not isinstance(case_input, dict):
             findings["relationship_reasons"] = ["malformed-input"]
@@ -79,10 +83,36 @@ class Evaluator:
         holder = case_input.get("persistent_holder") or {}
         operation = case_input.get("original_operation") or {}
         op_ref = operation.get("ref")
-        if not op_ref and holder.get("preserves_operation_ref"):
+        holder_ref = holder.get("operation_ref") if holder.get("preserves_operation_ref") else None
+        # Retention is not disclosure (DESIGN-FREEZE-3): record whether
+        # the holder retains a well-formed reference separately from
+        # whether the successor may access it.
+        findings["holder_retains_operation_reference"] = bool(
+            isinstance(holder_ref, dict)
+            and holder_ref.get("namespace") and holder_ref.get("local_id")
+        )
+        if op_ref:
+            # A directly available reference is not gated by
+            # successor_authorized; only holder-sourced disclosure is.
+            findings["operation_reference_reasons"] = ["direct-reference"]
+        elif findings["holder_retains_operation_reference"]:
             # Operation-reference recovery from a persistent holder, even
-            # where no relationship assertion survives (DESIGN-FREEZE-2).
-            op_ref = holder.get("operation_ref")
+            # where no relationship assertion survives (DESIGN-FREEZE-2),
+            # gated by successor authorization/resolution where the
+            # holder is the only source (DESIGN-FREEZE-3).
+            if holder.get("successor_authorized") is not True:
+                op_ref = None
+                findings["operation_reference_reasons"] = [
+                    "holder-reference-access-denied-successor-not-authorized"]
+            elif holder.get("successor_resolves") is not True:
+                op_ref = None
+                findings["operation_reference_reasons"] = [
+                    "holder-reference-unresolvable-successor-cannot-resolve"]
+            else:
+                op_ref = holder_ref
+                findings["operation_reference_reasons"] = ["holder-reference-authorized"]
+        else:
+            findings["operation_reference_reasons"] = ["no-reference"]
         findings["original_operation_identified"] = bool(
             isinstance(op_ref, dict) and op_ref.get("namespace") and op_ref.get("local_id")
         )
@@ -113,9 +143,19 @@ class Evaluator:
         all_assertions = [a for a, _ in collected]
         retracted_keys = set()
         for r in case_input.get("retractions", []):
-            ok, reason, key = self._retraction_check(r, all_assertions)
-            if ok:
+            status, reason, key = self._retraction_check(r, all_assertions, evaluation_time)
+            if status == "effective":
                 retracted_keys.add(key)
+            elif status == "pending":
+                # Authenticated and valid, but not yet in effect: the
+                # original assertion remains effective and the pending
+                # reason is retained (DESIGN-FREEZE-3).
+                findings["pending_retractions"].append({
+                    "source": r.get("source"),
+                    "assertion_id": r.get("assertion_id"),
+                    "issued_at": r.get("issued_at"),
+                    "reason": reason,
+                })
             else:
                 findings["invalid_evidence"].append(reason)
 
@@ -162,27 +202,33 @@ class Evaluator:
         findings["unavailability_reasons"] = list(findings["insufficient_evidence"])
         return findings
 
-    def _retraction_check(self, r, all_assertions):
-        """Validate an authenticated retraction (DESIGN-FREEZE-2).
+    def _retraction_check(self, r, all_assertions, evaluation_time):
+        """Validate an authenticated retraction (DESIGN-FREEZE-2/-3).
 
-        Return (effective, reason, key): key is the source-scoped
-        (target_source, assertion_id) the retraction withdraws.
-        A retraction is distinct from supersession and from propagation
-        revocation, and never establishes the opposite relationship.
+        Return (status, reason, key): status is "effective", "pending"
+        or "invalid"; key is the source-scoped (target_source,
+        assertion_id) the retraction withdraws. A retraction is
+        distinct from supersession and from propagation revocation,
+        and never establishes the opposite relationship. It must not
+        take effect before its issued_at: an otherwise valid
+        future-dated retraction is pending, and the original assertion
+        remains effective until the issue time is reached.
         """
-        if not isinstance(r, dict) or not r.get("source") or not r.get("assertion_id"):
-            return False, "retraction-ambiguous", None
+        if (not isinstance(r, dict) or not r.get("source")
+                or not r.get("assertion_id")
+                or not isinstance(r.get("issued_at"), str) or not r.get("issued_at")):
+            return "invalid", "retraction-ambiguous", None
         source = r.get("source")
         source_cfg = self.authorized_sources.get(source)
         if source_cfg is None:
-            return False, "retraction-unauthorized-source", None
+            return "invalid", "retraction-unauthorized-source", None
         body = {k: v for k, v in r.items() if k != "integrity"}
         expected = sign_assertion(body, source_cfg["key"])
         if not hmac.compare_digest(str(r.get("integrity", "")), expected):
-            return False, "retraction-integrity-failure", None
+            return "invalid", "retraction-integrity-failure", None
         target_source = r.get("target_source", source)
         if target_source != source:
-            return False, "retraction-not-own-assertion", None
+            return "invalid", "retraction-not-own-assertion", None
         key = (target_source, r.get("assertion_id"))
         if not any(
             isinstance(a, dict)
@@ -190,8 +236,10 @@ class Evaluator:
             and a.get("assertion_id") == key[1]
             for a in all_assertions
         ):
-            return False, "retraction-target-not-found", None
-        return True, "retraction-effective", key
+            return "invalid", "retraction-target-not-found", None
+        if evaluation_time < r["issued_at"]:
+            return "pending", "retraction-pending-not-yet-issued", key
+        return "effective", "retraction-effective", key
 
     def _validate_assertion(self, a, task_ref, op_ref, scope, evaluation_time,
                             retracted_keys, channel="direct", holder=None):

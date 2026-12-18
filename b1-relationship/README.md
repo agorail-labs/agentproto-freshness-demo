@@ -42,7 +42,10 @@ identifier alone establishes no relationship.
 
 - `DESIGN-FREEZE.md` — the experimental design and assumptions, frozen
   and committed (aab4264) before the evaluator was implemented.
-- `EXPECTED_RESULTS.md` — expected outcomes, frozen at the same time.
+  `DESIGN-FREEZE-2.md` / `DESIGN-FREEZE-3.md` freeze the round-2 and
+  round-3 corrections (Kayode/Ise review) the same way.
+- `EXPECTED_RESULTS.md` — expected outcomes, frozen at the same time
+  (`EXPECTED_RESULTS-2.md` / `EXPECTED_RESULTS-3.md` for rounds 2–3).
 - `SEMANTICS.md` — the experimental semantics being evaluated.
 - `SCENARIOS.md` — the case matrix (B1-R01…R09, B1-NC01…NC11, B1-ER1/2).
 - `src/evaluator.py` — the evaluator (Python standard library only).
@@ -62,8 +65,8 @@ identifier alone establishes no relationship.
 ```sh
 cd b1-relationship
 python3 src/build_fixtures.py     # regenerates fixtures deterministically
-python3 src/run_evaluation.py     # 36/36 cases match expected; ER byte-identical: True
-python3 -m pytest tests/ -q       # module tests (53) plus the repository suite; see README reproduction section
+python3 src/run_evaluation.py     # 43/43 cases match expected; ER byte-identical: True
+python3 -m pytest tests/ -q       # module tests (65) plus the repository suite; see README reproduction section
 sha256sum -c SHA256SUMS
 ```
 

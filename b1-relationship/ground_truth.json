@@ -79,6 +79,18 @@
     "intended_relationship": "retry-of",
     "note": "ambiguous retraction (no source): ineffective"
   },
+  "B1-NC19": {
+    "intended_relationship": "unknown",
+    "note": "future-dated retraction pending: NC13 assertions still conflict"
+  },
+  "B1-NC20": {
+    "intended_relationship": "retry-of",
+    "note": "future-dated retraction pending: only assertion remains effective"
+  },
+  "B1-NC21": {
+    "intended_relationship": "unknown",
+    "note": "retraction issued exactly at evaluation time: effective, opposite not established"
+  },
   "B1-R01": {
     "intended_relationship": "retry-of",
     "note": "valid authorized retry assertion (positive control)"
@@ -142,5 +154,21 @@
   "B1-R16": {
     "intended_relationship": "unknown",
     "note": "holder-preserved assertion integrity does not verify after transfer"
+  },
+  "B1-R17": {
+    "intended_relationship": "unknown",
+    "note": "holder-only operation reference, successor not authorized: not identified to successor"
+  },
+  "B1-R18": {
+    "intended_relationship": "unknown",
+    "note": "holder-only reference + assertion, successor not authorized: flag governs both"
+  },
+  "B1-R19": {
+    "intended_relationship": "retry-of",
+    "note": "holder reference + relationship authorized; outcome retrieval not authorized"
+  },
+  "B1-R20": {
+    "intended_relationship": "unknown",
+    "note": "holder-only reference, successor authorized but cannot resolve holder evidence"
   }
 }

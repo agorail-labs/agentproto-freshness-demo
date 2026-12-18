@@ -2,10 +2,15 @@
   "B1-ER1": {
     "expected_relationship": "unknown",
     "findings": {
+      "holder_retains_operation_reference": false,
       "insufficient_evidence": [],
       "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "unknown",
       "relationship_reasons": [
         "no-assertion-present"
@@ -21,10 +26,15 @@
   "B1-ER2": {
     "expected_relationship": "unknown",
     "findings": {
+      "holder_retains_operation_reference": false,
       "insufficient_evidence": [],
       "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "unknown",
       "relationship_reasons": [
         "no-assertion-present"
@@ -40,12 +50,17 @@
   "B1-NC01": {
     "expected_relationship": "unknown",
     "findings": {
+      "holder_retains_operation_reference": false,
       "insufficient_evidence": [],
       "invalid_evidence": [
         "wrong-original-operation-reference"
       ],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "unknown",
       "relationship_reasons": [
         "no-valid-assertion-invalid-evidence"
@@ -61,12 +76,17 @@
   "B1-NC02": {
     "expected_relationship": "unknown",
     "findings": {
+      "holder_retains_operation_reference": false,
       "insufficient_evidence": [],
       "invalid_evidence": [
         "wrong-subsequent-task-reference"
       ],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "unknown",
       "relationship_reasons": [
         "no-valid-assertion-invalid-evidence"
@@ -82,12 +102,17 @@
   "B1-NC03": {
     "expected_relationship": "unknown",
     "findings": {
+      "holder_retains_operation_reference": false,
       "insufficient_evidence": [],
       "invalid_evidence": [
         "reversed-direction"
       ],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "unknown",
       "relationship_reasons": [
         "no-valid-assertion-invalid-evidence"
@@ -103,12 +128,17 @@
   "B1-NC04": {
     "expected_relationship": "unknown",
     "findings": {
+      "holder_retains_operation_reference": false,
       "insufficient_evidence": [],
       "invalid_evidence": [
         "wrong-original-operation-reference"
       ],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "unknown",
       "relationship_reasons": [
         "no-valid-assertion-invalid-evidence"
@@ -124,12 +154,17 @@
   "B1-NC05": {
     "expected_relationship": "unknown",
     "findings": {
+      "holder_retains_operation_reference": false,
       "insufficient_evidence": [],
       "invalid_evidence": [
         "integrity-failure"
       ],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "unknown",
       "relationship_reasons": [
         "no-valid-assertion-invalid-evidence"
@@ -145,12 +180,17 @@
   "B1-NC06": {
     "expected_relationship": "unknown",
     "findings": {
+      "holder_retains_operation_reference": false,
       "insufficient_evidence": [],
       "invalid_evidence": [
         "outside-authorized-scope"
       ],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "unknown",
       "relationship_reasons": [
         "no-valid-assertion-invalid-evidence"
@@ -166,12 +206,17 @@
   "B1-NC07": {
     "expected_relationship": "unknown",
     "findings": {
+      "holder_retains_operation_reference": false,
       "insufficient_evidence": [
         "undisclosed"
       ],
       "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "unknown",
       "relationship_reasons": [
         "no-valid-assertion-insufficient-evidence"
@@ -189,10 +234,15 @@
   "B1-NC08": {
     "expected_relationship": "retry-of",
     "findings": {
+      "holder_retains_operation_reference": false,
       "insufficient_evidence": [],
       "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "retry-of",
       "relationship_reasons": [
         "valid-assertion"
@@ -219,10 +269,15 @@
   "B1-NC09": {
     "expected_relationship": "retry-of",
     "findings": {
+      "holder_retains_operation_reference": false,
       "insufficient_evidence": [],
       "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": false,
+      "pending_retractions": [],
       "relationship": "retry-of",
       "relationship_reasons": [
         "valid-assertion"
@@ -244,10 +299,15 @@
   "B1-NC10": {
     "expected_relationship": "retry-of",
     "findings": {
+      "holder_retains_operation_reference": false,
       "insufficient_evidence": [],
       "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": false,
+      "pending_retractions": [],
       "relationship": "retry-of",
       "relationship_reasons": [
         "valid-assertion"
@@ -269,10 +329,15 @@
   "B1-NC11": {
     "expected_relationship": "unknown",
     "findings": {
+      "holder_retains_operation_reference": false,
       "insufficient_evidence": [],
       "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "unknown",
       "relationship_reasons": [
         "no-assertion-present"
@@ -293,12 +358,17 @@
   "B1-NC12": {
     "expected_relationship": "retry-of",
     "findings": {
+      "holder_retains_operation_reference": false,
       "insufficient_evidence": [],
       "invalid_evidence": [
         "integrity-failure"
       ],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "retry-of",
       "relationship_reasons": [
         "valid-assertion"
@@ -320,10 +390,15 @@
   "B1-NC13": {
     "expected_relationship": "independent-of",
     "findings": {
+      "holder_retains_operation_reference": false,
       "insufficient_evidence": [],
       "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "independent-of",
       "relationship_reasons": [
         "valid-assertion"
@@ -350,10 +425,15 @@
   "B1-NC14": {
     "expected_relationship": "independent-of",
     "findings": {
+      "holder_retains_operation_reference": false,
       "insufficient_evidence": [],
       "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "independent-of",
       "relationship_reasons": [
         "valid-assertion"
@@ -380,12 +460,17 @@
   "B1-NC15": {
     "expected_relationship": "retry-of",
     "findings": {
+      "holder_retains_operation_reference": false,
       "insufficient_evidence": [],
       "invalid_evidence": [
         "retraction-not-own-assertion"
       ],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "retry-of",
       "relationship_reasons": [
         "valid-assertion"
@@ -407,12 +492,17 @@
   "B1-NC16": {
     "expected_relationship": "retry-of",
     "findings": {
+      "holder_retains_operation_reference": false,
       "insufficient_evidence": [],
       "invalid_evidence": [
         "retraction-integrity-failure"
       ],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "retry-of",
       "relationship_reasons": [
         "valid-assertion"
@@ -434,12 +524,17 @@
   "B1-NC17": {
     "expected_relationship": "retry-of",
     "findings": {
+      "holder_retains_operation_reference": false,
       "insufficient_evidence": [],
       "invalid_evidence": [
         "retraction-target-not-found"
       ],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "retry-of",
       "relationship_reasons": [
         "valid-assertion"
@@ -461,12 +556,17 @@
   "B1-NC18": {
     "expected_relationship": "retry-of",
     "findings": {
+      "holder_retains_operation_reference": false,
       "insufficient_evidence": [],
       "invalid_evidence": [
         "retraction-ambiguous"
       ],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "retry-of",
       "relationship_reasons": [
         "valid-assertion"
@@ -485,13 +585,126 @@
     "input_canonical_sha256": "762da266d9afaa6eb12f880ae64569ee664f13fff5311f4dc026a802c3d07ad6",
     "matches_expected": true
   },
+  "B1-NC19": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "holder_retains_operation_reference": false,
+      "insufficient_evidence": [],
+      "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "pending_retractions": [
+        {
+          "assertion_id": "shared-001",
+          "issued_at": "2026-12-18T00:00:00Z",
+          "reason": "retraction-pending-not-yet-issued",
+          "source": "app:hotel-booking-service"
+        }
+      ],
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "conflicting-assertions"
+      ],
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": [
+        {
+          "assertion_id": "shared-001",
+          "source": "app:hotel-booking-service",
+          "type": "retry-of"
+        },
+        {
+          "assertion_id": "shared-001",
+          "source": "app:hotel-booking-service-peer",
+          "type": "independent-of"
+        }
+      ]
+    },
+    "input_canonical_sha256": "f5416f22bce081aa0d79c8a2c6ae0a93c9e29072c2e312eb997d2ac4f1230f4c",
+    "matches_expected": true
+  },
+  "B1-NC20": {
+    "expected_relationship": "retry-of",
+    "findings": {
+      "holder_retains_operation_reference": false,
+      "insufficient_evidence": [],
+      "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "pending_retractions": [
+        {
+          "assertion_id": "asrt-038",
+          "issued_at": "2026-12-18T00:00:00Z",
+          "reason": "retraction-pending-not-yet-issued",
+          "source": "app:hotel-booking-service"
+        }
+      ],
+      "relationship": "retry-of",
+      "relationship_reasons": [
+        "valid-assertion"
+      ],
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": [
+        {
+          "assertion_id": "asrt-038",
+          "source": "app:hotel-booking-service",
+          "type": "retry-of"
+        }
+      ]
+    },
+    "input_canonical_sha256": "ca2a4b5aac33d47a8b3c2f109283a5ee5a376c584effc12737c56f832a698c14",
+    "matches_expected": true
+  },
+  "B1-NC21": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "holder_retains_operation_reference": false,
+      "insufficient_evidence": [],
+      "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "pending_retractions": [],
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "no-assertion-present"
+      ],
+      "retracted_assertions": [
+        {
+          "assertion_id": "asrt-039",
+          "source": "app:hotel-booking-service"
+        }
+      ],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": []
+    },
+    "input_canonical_sha256": "910729f625096bd2cd381f1331cf552719334aba96958048c3935eaa7d09e28c",
+    "matches_expected": true
+  },
   "B1-R01": {
     "expected_relationship": "retry-of",
     "findings": {
+      "holder_retains_operation_reference": false,
       "insufficient_evidence": [],
       "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "retry-of",
       "relationship_reasons": [
         "valid-assertion"
@@ -513,10 +726,15 @@
   "B1-R02": {
     "expected_relationship": "independent-of",
     "findings": {
+      "holder_retains_operation_reference": false,
       "insufficient_evidence": [],
       "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "independent-of",
       "relationship_reasons": [
         "valid-assertion"
@@ -538,10 +756,15 @@
   "B1-R03": {
     "expected_relationship": "unknown",
     "findings": {
+      "holder_retains_operation_reference": false,
       "insufficient_evidence": [],
       "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "unknown",
       "relationship_reasons": [
         "no-assertion-present"
@@ -557,10 +780,15 @@
   "B1-R04": {
     "expected_relationship": "unknown",
     "findings": {
+      "holder_retains_operation_reference": false,
       "insufficient_evidence": [],
       "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "unknown",
       "relationship_reasons": [
         "conflicting-assertions"
@@ -587,12 +815,17 @@
   "B1-R05": {
     "expected_relationship": "unknown",
     "findings": {
+      "holder_retains_operation_reference": false,
       "insufficient_evidence": [],
       "invalid_evidence": [
         "unauthorized-source"
       ],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "unknown",
       "relationship_reasons": [
         "no-valid-assertion-invalid-evidence"
@@ -608,12 +841,17 @@
   "B1-R06": {
     "expected_relationship": "unknown",
     "findings": {
+      "holder_retains_operation_reference": false,
       "insufficient_evidence": [
         "expired"
       ],
       "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "unknown",
       "relationship_reasons": [
         "no-valid-assertion-insufficient-evidence"
@@ -631,10 +869,15 @@
   "B1-R07": {
     "expected_relationship": "unknown",
     "findings": {
+      "holder_retains_operation_reference": false,
       "insufficient_evidence": [],
       "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "unknown",
       "relationship_reasons": [
         "no-assertion-present"
@@ -650,10 +893,15 @@
   "B1-R08": {
     "expected_relationship": "retry-of",
     "findings": {
+      "holder_retains_operation_reference": false,
       "insufficient_evidence": [],
       "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "retry-of",
       "relationship_reasons": [
         "valid-assertion"
@@ -675,12 +923,17 @@
   "B1-R09": {
     "expected_relationship": "unknown",
     "findings": {
+      "holder_retains_operation_reference": false,
       "insufficient_evidence": [
         "unresolvable-at-receiver"
       ],
       "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "unknown",
       "relationship_reasons": [
         "no-valid-assertion-insufficient-evidence"
@@ -698,10 +951,15 @@
   "B1-R10": {
     "expected_relationship": "retry-of",
     "findings": {
+      "holder_retains_operation_reference": true,
       "insufficient_evidence": [],
       "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "retry-of",
       "relationship_reasons": [
         "valid-assertion"
@@ -723,12 +981,17 @@
   "B1-R11": {
     "expected_relationship": "unknown",
     "findings": {
+      "holder_retains_operation_reference": true,
       "insufficient_evidence": [
         "successor-not-authorized"
       ],
       "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "unknown",
       "relationship_reasons": [
         "no-valid-assertion-insufficient-evidence"
@@ -746,10 +1009,15 @@
   "B1-R12": {
     "expected_relationship": "unknown",
     "findings": {
+      "holder_retains_operation_reference": true,
       "insufficient_evidence": [],
       "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "holder-reference-authorized"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "unknown",
       "relationship_reasons": [
         "no-assertion-present"
@@ -765,10 +1033,15 @@
   "B1-R13": {
     "expected_relationship": "retry-of",
     "findings": {
+      "holder_retains_operation_reference": true,
       "insufficient_evidence": [],
       "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": false,
+      "pending_retractions": [],
       "relationship": "retry-of",
       "relationship_reasons": [
         "valid-assertion"
@@ -790,12 +1063,17 @@
   "B1-R14": {
     "expected_relationship": "unknown",
     "findings": {
+      "holder_retains_operation_reference": true,
       "insufficient_evidence": [
         "expired"
       ],
       "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "unknown",
       "relationship_reasons": [
         "no-valid-assertion-insufficient-evidence"
@@ -813,10 +1091,15 @@
   "B1-R15": {
     "expected_relationship": "unknown",
     "findings": {
+      "holder_retains_operation_reference": true,
       "insufficient_evidence": [],
       "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "unknown",
       "relationship_reasons": [
         "conflicting-assertions"
@@ -843,12 +1126,17 @@
   "B1-R16": {
     "expected_relationship": "unknown",
     "findings": {
+      "holder_retains_operation_reference": true,
       "insufficient_evidence": [],
       "invalid_evidence": [
         "integrity-failure"
       ],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
       "original_operation_identified": true,
       "original_outcome_recovered": true,
+      "pending_retractions": [],
       "relationship": "unknown",
       "relationship_reasons": [
         "no-valid-assertion-invalid-evidence"
@@ -859,6 +1147,116 @@
       "valid_assertions": []
     },
     "input_canonical_sha256": "eab5c17da23e839d003e1ee21759720303c03bf16aee65ac176a0e66defdb81a",
+    "matches_expected": true
+  },
+  "B1-R17": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "holder_retains_operation_reference": true,
+      "insufficient_evidence": [],
+      "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "holder-reference-access-denied-successor-not-authorized"
+      ],
+      "original_operation_identified": false,
+      "original_outcome_recovered": false,
+      "pending_retractions": [],
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "no-assertion-present"
+      ],
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": []
+    },
+    "input_canonical_sha256": "130c206ee42faf829d01f9833923a400312aa40b3e7edc58b7310113affb178a",
+    "matches_expected": true
+  },
+  "B1-R18": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "holder_retains_operation_reference": true,
+      "insufficient_evidence": [
+        "successor-not-authorized"
+      ],
+      "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "holder-reference-access-denied-successor-not-authorized"
+      ],
+      "original_operation_identified": false,
+      "original_outcome_recovered": false,
+      "pending_retractions": [],
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "no-valid-assertion-insufficient-evidence"
+      ],
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [
+        "successor-not-authorized"
+      ],
+      "valid_assertions": []
+    },
+    "input_canonical_sha256": "ca70148ada6fcf972c6ca2ced3aaab3d4fffd56c6d17c0a6be9ccb01a43d1cf4",
+    "matches_expected": true
+  },
+  "B1-R19": {
+    "expected_relationship": "retry-of",
+    "findings": {
+      "holder_retains_operation_reference": true,
+      "insufficient_evidence": [],
+      "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "holder-reference-authorized"
+      ],
+      "original_operation_identified": true,
+      "original_outcome_recovered": false,
+      "pending_retractions": [],
+      "relationship": "retry-of",
+      "relationship_reasons": [
+        "valid-assertion"
+      ],
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [],
+      "valid_assertions": [
+        {
+          "assertion_id": "asrt-041",
+          "source": "app:hotel-booking-service",
+          "type": "retry-of"
+        }
+      ]
+    },
+    "input_canonical_sha256": "8e32116f7a3d4a0cc7894ceff04e523217b893533de560acc9280868b31d6e4e",
+    "matches_expected": true
+  },
+  "B1-R20": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "holder_retains_operation_reference": true,
+      "insufficient_evidence": [
+        "successor-cannot-resolve"
+      ],
+      "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "holder-reference-unresolvable-successor-cannot-resolve"
+      ],
+      "original_operation_identified": false,
+      "original_outcome_recovered": false,
+      "pending_retractions": [],
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "no-valid-assertion-insufficient-evidence"
+      ],
+      "retracted_assertions": [],
+      "subsequent_task_authorized": true,
+      "unavailability_reasons": [
+        "successor-cannot-resolve"
+      ],
+      "valid_assertions": []
+    },
+    "input_canonical_sha256": "5fb7829f6d602424a6e52774a336f139806cc4ba3cb2eb8cd7801bca993821a1",
     "matches_expected": true
   },
   "_evidence_removal": {

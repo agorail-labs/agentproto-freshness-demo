@@ -42,8 +42,8 @@ def case(case_id):
 
 
 CASE_IDS = [f"B1-R0{i}" for i in range(1, 10)] + \
-           [f"B1-R{i}" for i in range(10, 17)] + \
-           [f"B1-NC{i:02d}" for i in range(1, 19)] + ["B1-ER1", "B1-ER2"]
+           [f"B1-R{i}" for i in range(10, 21)] + \
+           [f"B1-NC{i:02d}" for i in range(1, 22)] + ["B1-ER1", "B1-ER2"]
 
 
 @pytest.mark.parametrize("case_id", CASE_IDS)
@@ -141,7 +141,9 @@ def test_evaluator_never_outputs_an_action(evaluator):
             "original_operation_identified", "original_outcome_recovered",
             "subsequent_task_authorized", "relationship",
             "relationship_reasons", "invalid_evidence", "insufficient_evidence",
-            "valid_assertions", "retracted_assertions", "unavailability_reasons",
+            "valid_assertions", "retracted_assertions", "pending_retractions",
+            "unavailability_reasons", "holder_retains_operation_reference",
+            "operation_reference_reasons",
         }
         assert not any(k in f for k in ("execute", "suppress", "resend", "compensate", "action"))
 
@@ -234,3 +236,100 @@ def test_persistent_holder_extension(evaluator):
     assert "conflicting-assertions" in f["relationship_reasons"]
     f = evaluator.evaluate(case("B1-R16"), EVAL_TIME)
     assert f["relationship"] == "unknown" and "integrity-failure" in f["invalid_evidence"]
+
+
+# --- Round-3 corrections (Ise observations, Kayode confirmation) -----------
+
+def test_future_dated_retraction_is_pending_not_effective(evaluator):
+    # NC19: Ise's NC13 observation. Before issued_at both assertions
+    # remain effective and conflict; the retraction is pending, neither
+    # effective nor invalid evidence.
+    f = evaluator.evaluate(case("B1-NC19"), EVAL_TIME)
+    assert f["relationship"] == "unknown"
+    assert f["relationship_reasons"] == ["conflicting-assertions"]
+    assert len(f["valid_assertions"]) == 2
+    assert f["retracted_assertions"] == []
+    assert f["invalid_evidence"] == []
+    assert len(f["pending_retractions"]) == 1
+    assert f["pending_retractions"][0]["reason"] == "retraction-pending-not-yet-issued"
+    assert f["pending_retractions"][0]["source"] == "app:hotel-booking-service"
+    # NC20: with no competing assertion, the original remains effective.
+    f = evaluator.evaluate(case("B1-NC20"), EVAL_TIME)
+    assert f["relationship"] == "retry-of"
+    assert f["retracted_assertions"] == []
+    assert len(f["pending_retractions"]) == 1
+
+
+def test_retraction_effective_at_issued_at(evaluator):
+    # NC21: issued exactly at evaluation time withdraws the assertion;
+    # Unknown, never the opposite relationship.
+    f = evaluator.evaluate(case("B1-NC21"), EVAL_TIME)
+    assert f["relationship"] == "unknown"
+    assert f["relationship"] != "independent-of"
+    assert len(f["retracted_assertions"]) == 1
+    assert f["pending_retractions"] == []
+    # Evaluating NC19/NC20 at/after the retraction's issued_at makes the
+    # same pending retraction effective, withdrawing only its own
+    # (source, assertion_id): NC19 resolves to B's independent-of.
+    f = evaluator.evaluate(case("B1-NC19"), "2026-12-18T00:00:00Z")
+    assert f["relationship"] == "independent-of"
+    assert len(f["retracted_assertions"]) == 1
+    assert f["pending_retractions"] == []
+    f = evaluator.evaluate(case("B1-NC20"), "2026-12-18T00:00:00Z")
+    assert f["relationship"] == "unknown"
+    assert len(f["retracted_assertions"]) == 1
+
+
+def test_holder_only_reference_access_denied(evaluator):
+    # R17: Kayode's R12 case. The holder retains the reference, but an
+    # unauthorized successor does not identify the operation.
+    f = evaluator.evaluate(case("B1-R17"), EVAL_TIME)
+    assert f["original_operation_identified"] is False
+    assert f["holder_retains_operation_reference"] is True
+    assert f["operation_reference_reasons"] == [
+        "holder-reference-access-denied-successor-not-authorized"]
+    assert f["original_outcome_recovered"] is False
+    assert f["relationship"] == "unknown"
+    # R18: the single successor_authorized flag governs both the
+    # reference and the holder-carried assertion.
+    f = evaluator.evaluate(case("B1-R18"), EVAL_TIME)
+    assert f["original_operation_identified"] is False
+    assert f["holder_retains_operation_reference"] is True
+    assert f["relationship"] == "unknown"
+    assert "successor-not-authorized" in f["unavailability_reasons"]
+    assert f["original_outcome_recovered"] is False
+
+
+def test_reference_outcome_relationship_separation(evaluator):
+    # R19: authorized reference access + relationship do not authorize
+    # outcome retrieval.
+    f = evaluator.evaluate(case("B1-R19"), EVAL_TIME)
+    assert f["original_operation_identified"] is True
+    assert f["operation_reference_reasons"] == ["holder-reference-authorized"]
+    assert f["relationship"] == "retry-of"
+    assert f["original_outcome_recovered"] is False
+    # R12 reaffirmed: reference + outcome recovery establish no relationship.
+    f = evaluator.evaluate(case("B1-R12"), EVAL_TIME)
+    assert f["original_operation_identified"] is True
+    assert f["original_outcome_recovered"] is True
+    assert f["relationship"] == "unknown"
+    # R11 reaffirmed: a direct reference is not gated by
+    # successor_authorized, and outcome retrieval stays separately
+    # authorized even where holder evidence is gated.
+    f = evaluator.evaluate(case("B1-R11"), EVAL_TIME)
+    assert f["original_operation_identified"] is True
+    assert f["operation_reference_reasons"] == ["direct-reference"]
+    assert f["original_outcome_recovered"] is True
+    assert f["relationship"] == "unknown"
+
+
+def test_holder_only_reference_unresolvable(evaluator):
+    # R20: authorized but unable to resolve holder evidence.
+    f = evaluator.evaluate(case("B1-R20"), EVAL_TIME)
+    assert f["original_operation_identified"] is False
+    assert f["holder_retains_operation_reference"] is True
+    assert f["operation_reference_reasons"] == [
+        "holder-reference-unresolvable-successor-cannot-resolve"]
+    assert f["relationship"] == "unknown"
+    assert "successor-cannot-resolve" in f["unavailability_reasons"]
+    assert f["original_outcome_recovered"] is False

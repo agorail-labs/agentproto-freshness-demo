@@ -255,6 +255,48 @@ def build_cases():
     c = base_input()
     add("B1-ER2", c, "unknown", "intended independent, relationship assertions removed")
 
+    # --- Round 3 (DESIGN-FREEZE-3): retraction timing + reference access ---
+    # Built after every earlier case so their fixture bytes are unchanged.
+    # NC19 is Ise's exact observation: NC13 with the retraction re-signed
+    # to an issued_at after the evaluation time. It is pending, so both
+    # assertions remain effective and conflict.
+    aA = assertion("retry-of", assertion_id="shared-001", source=APP_SOURCE)
+    aB = assertion("independent-of", assertion_id="shared-001", source=SECOND_SOURCE)
+    c = base_input(); c["assertions"] = [aA, aB]
+    c["retractions"] = [retraction(aA, issued_at="2026-12-18T00:00:00Z")]
+    add("B1-NC19", c, "unknown",
+        "future-dated retraction pending: NC13 assertions still conflict")
+
+    c = base_input(); a = assertion("retry-of"); c["assertions"] = [a]
+    c["retractions"] = [retraction(a, issued_at="2026-12-18T00:00:00Z")]
+    add("B1-NC20", c, "retry-of",
+        "future-dated retraction pending: only assertion remains effective")
+
+    c = base_input(); a = assertion("retry-of"); c["assertions"] = [a]
+    c["retractions"] = [retraction(a, issued_at=EVAL_TIME)]
+    add("B1-NC21", c, "unknown",
+        "retraction issued exactly at evaluation time: effective, opposite not established")
+
+    # R17 is Kayode's R12 case: the holder retains the only operation
+    # reference, but the successor is not authorized to access it.
+    c = holder_case([], successor_authorized=False)
+    c["original_operation"]["ref"] = None  # only the holder carries the reference
+    add("B1-R17", c, "unknown",
+        "holder-only operation reference, successor not authorized: not identified to successor")
+    c = holder_case([assertion("retry-of")], successor_authorized=False)
+    c["original_operation"]["ref"] = None
+    add("B1-R18", c, "unknown",
+        "holder-only reference + assertion, successor not authorized: flag governs both")
+    c = holder_case([assertion("retry-of")])
+    c["original_operation"]["ref"] = None
+    c["outcome_retrieval_authorized"] = False
+    add("B1-R19", c, "retry-of",
+        "holder reference + relationship authorized; outcome retrieval not authorized")
+    c = holder_case([assertion("retry-of")], successor_resolves=False)
+    c["original_operation"]["ref"] = None
+    add("B1-R20", c, "unknown",
+        "holder-only reference, successor authorized but cannot resolve holder evidence")
+
     return cases, truth
 
 
