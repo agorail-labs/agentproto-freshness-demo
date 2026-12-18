@@ -42,8 +42,8 @@ def case(case_id):
 
 
 CASE_IDS = [f"B1-R0{i}" for i in range(1, 10)] + \
-           [f"B1-R{i}" for i in range(10, 21)] + \
-           [f"B1-NC{i:02d}" for i in range(1, 22)] + ["B1-ER1", "B1-ER2"]
+           [f"B1-R{i}" for i in range(10, 24)] + \
+           [f"B1-NC{i:02d}" for i in range(1, 25)] + ["B1-ER1", "B1-ER2"]
 
 
 @pytest.mark.parametrize("case_id", CASE_IDS)
@@ -143,7 +143,7 @@ def test_evaluator_never_outputs_an_action(evaluator):
             "relationship_reasons", "invalid_evidence", "insufficient_evidence",
             "valid_assertions", "retracted_assertions", "pending_retractions",
             "unavailability_reasons", "holder_retains_operation_reference",
-            "operation_reference_reasons",
+            "operation_reference_reasons", "successor_conditions",
         }
         assert not any(k in f for k in ("execute", "suppress", "resend", "compensate", "action"))
 
@@ -333,3 +333,98 @@ def test_holder_only_reference_unresolvable(evaluator):
     assert f["relationship"] == "unknown"
     assert "successor-cannot-resolve" in f["unavailability_reasons"]
     assert f["original_outcome_recovered"] is False
+
+
+# --- Round-4 clarifications (Kayode / Ise, 2026-12-18) ----------------------
+
+def test_separate_permissions_both_granted(evaluator):
+    # R21: the separate permission fields alone (no legacy flag) govern.
+    f = evaluator.evaluate(case("B1-R21"), EVAL_TIME)
+    assert f["original_operation_identified"] is True
+    assert f["operation_reference_reasons"] == ["holder-reference-authorized"]
+    assert f["relationship"] == "retry-of"
+    assert f["original_outcome_recovered"] is True
+    assert f["successor_conditions"]["reference_authorized"] is True
+    assert f["successor_conditions"]["assertion_authorized"] is True
+
+
+def test_reference_granted_assertion_denied(evaluator):
+    # R22 (Kayode case 2; Ise observation 1): O is identified and the
+    # outcome is recovered, but the relationship stays Unknown.
+    f = evaluator.evaluate(case("B1-R22"), EVAL_TIME)
+    assert f["original_operation_identified"] is True
+    assert f["relationship"] == "unknown"
+    assert "successor-not-authorized" in f["unavailability_reasons"]
+    assert f["valid_assertions"] == []
+    assert f["original_outcome_recovered"] is True
+
+
+def test_assertion_granted_reference_denied_not_disclosed(evaluator):
+    # NC22 (Kayode case 1): disclosing the assertion would disclose the
+    # reference it names, so reference denial blocks both.
+    f = evaluator.evaluate(case("B1-NC22"), EVAL_TIME)
+    assert f["original_operation_identified"] is False
+    assert f["holder_retains_operation_reference"] is True
+    assert f["operation_reference_reasons"] == [
+        "holder-reference-access-denied-successor-not-authorized"]
+    assert f["relationship"] == "unknown"
+    assert "successor-reference-access-denied" in f["unavailability_reasons"]
+    assert f["valid_assertions"] == []
+    assert f["original_outcome_recovered"] is False
+
+
+def test_previously_recovered_reference_survives_unreachable_holder(evaluator):
+    # R23: reachability and resolution are distinct. The holder cannot
+    # be contacted, but the previously recovered reference still
+    # resolves locally to O.
+    f = evaluator.evaluate(case("B1-R23"), EVAL_TIME)
+    assert f["original_operation_identified"] is True
+    assert f["operation_reference_reasons"] == [
+        "holder-reference-previously-recovered"]
+    assert f["relationship"] == "retry-of"
+    assert f["original_outcome_recovered"] is True
+    assert f["successor_conditions"]["holder_reachable"] is False
+    assert f["successor_conditions"]["reference_resolved"] is True
+
+
+def test_unreachable_holder_nothing_recovered(evaluator):
+    # NC23: authorized and able to resolve, but nothing can be obtained
+    # from an unreachable holder.
+    f = evaluator.evaluate(case("B1-NC23"), EVAL_TIME)
+    assert f["original_operation_identified"] is False
+    assert f["holder_retains_operation_reference"] is True
+    assert f["operation_reference_reasons"] == [
+        "holder-reference-unavailable-holder-unreachable"]
+    assert f["relationship"] == "unknown"
+    assert "holder-unreachable" in f["unavailability_reasons"]
+    assert f["original_outcome_recovered"] is False
+
+
+def test_reference_unavailable_recorded_separately_from_resolution(evaluator):
+    # NC24: the reference cannot be obtained, yet resolution is
+    # recorded as its own (satisfied) condition — an obtain failure is
+    # not a resolution failure, and vice versa (R20).
+    f = evaluator.evaluate(case("B1-NC24"), EVAL_TIME)
+    assert f["original_operation_identified"] is False
+    assert f["operation_reference_reasons"] == ["holder-reference-unavailable"]
+    assert f["relationship"] == "unknown"
+    assert "operation-reference-not-established" in f["unavailability_reasons"]
+    assert f["successor_conditions"]["reference_available"] is False
+    assert f["successor_conditions"]["reference_resolved"] is True
+    f = evaluator.evaluate(case("B1-R20"), EVAL_TIME)
+    assert f["successor_conditions"]["reference_available"] is True
+    assert f["successor_conditions"]["reference_resolved"] is False
+
+
+def test_legacy_flag_still_supplies_both_permissions(evaluator):
+    # Compatibility rule (DESIGN-FREEZE-4): rounds 2-3 cases carry only
+    # successor_authorized; it still governs both disclosures.
+    f = evaluator.evaluate(case("B1-R18"), EVAL_TIME)
+    assert f["successor_conditions"]["reference_authorized"] is False
+    assert f["successor_conditions"]["assertion_authorized"] is False
+    f = evaluator.evaluate(case("B1-R19"), EVAL_TIME)
+    assert f["successor_conditions"]["reference_authorized"] is True
+    assert f["successor_conditions"]["assertion_authorized"] is True
+    # No holder at all: every condition is null, not false.
+    f = evaluator.evaluate(case("B1-R01"), EVAL_TIME)
+    assert all(v is None for v in f["successor_conditions"].values())

@@ -91,6 +91,18 @@
     "intended_relationship": "unknown",
     "note": "retraction issued exactly at evaluation time: effective, opposite not established"
   },
+  "B1-NC22": {
+    "intended_relationship": "unknown",
+    "note": "assertion access granted but reference access denied: assertion not disclosed (it exposes the reference)"
+  },
+  "B1-NC23": {
+    "intended_relationship": "unknown",
+    "note": "holder unreachable, nothing previously recovered: reference unobtainable, holder assertions unobtainable"
+  },
+  "B1-NC24": {
+    "intended_relationship": "unknown",
+    "note": "authorized and resolvable but reference unavailable: not identified; unavailability recorded separately from resolution"
+  },
   "B1-R01": {
     "intended_relationship": "retry-of",
     "note": "valid authorized retry assertion (positive control)"
@@ -170,5 +182,17 @@
   "B1-R20": {
     "intended_relationship": "unknown",
     "note": "holder-only reference, successor authorized but cannot resolve holder evidence"
+  },
+  "B1-R21": {
+    "intended_relationship": "retry-of",
+    "note": "separate permissions both granted: reference and assertion disclosed"
+  },
+  "B1-R22": {
+    "intended_relationship": "unknown",
+    "note": "reference access granted, assertion access denied: O identified, relationship unknown"
+  },
+  "B1-R23": {
+    "intended_relationship": "retry-of",
+    "note": "holder unreachable but reference previously recovered: still identified and resolvable"
   }
 }

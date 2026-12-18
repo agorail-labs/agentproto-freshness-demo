@@ -1,7 +1,8 @@
 """Experimental evaluator for proposed AgentProto B1 relationship semantics.
 
 Implements the frozen model in ../DESIGN-FREEZE.md, as amended by
-../DESIGN-FREEZE-2.md and ../DESIGN-FREEZE-3.md. The evaluator derives
+../DESIGN-FREEZE-2.md, ../DESIGN-FREEZE-3.md and
+../DESIGN-FREEZE-4.md. The evaluator derives
 four distinct findings from verifier-visible evidence only:
 
   1. original_operation_identified
@@ -74,6 +75,13 @@ class Evaluator:
             "unavailability_reasons": [],
             "holder_retains_operation_reference": False,
             "operation_reference_reasons": [],
+            "successor_conditions": {
+                "reference_authorized": None,
+                "assertion_authorized": None,
+                "reference_available": None,
+                "reference_resolved": None,
+                "holder_reachable": None,
+            },
         }
         if not isinstance(case_input, dict):
             findings["relationship_reasons"] = ["malformed-input"]
@@ -81,6 +89,7 @@ class Evaluator:
             return findings
 
         holder = case_input.get("persistent_holder") or {}
+        holder_present = isinstance(case_input.get("persistent_holder"), dict)
         operation = case_input.get("original_operation") or {}
         op_ref = operation.get("ref")
         holder_ref = holder.get("operation_ref") if holder.get("preserves_operation_ref") else None
@@ -91,26 +100,71 @@ class Evaluator:
             isinstance(holder_ref, dict)
             and holder_ref.get("namespace") and holder_ref.get("local_id")
         )
+        # Distinct successor conditions (DESIGN-FREEZE-4): reference
+        # access and assertion access are separate permissions. When a
+        # separate permission is absent, the legacy successor_authorized
+        # flag supplies it (its rounds 2-3 meaning), so earlier cases
+        # evaluate identically. Authorization, reference availability,
+        # reference resolution and holder reachability are recorded
+        # independently; none is derived from another.
+        def _permission(specific):
+            if not holder_present:
+                return None
+            if holder.get(specific) is not None:
+                return holder.get(specific) is True
+            return holder.get("successor_authorized") is True
+
+        reference_authorized = _permission("successor_reference_authorized")
+        assertion_authorized = _permission("successor_assertion_authorized")
+        holder_reachable = (holder.get("holder_reachable") is not False) if holder_present else None
+        reference_available = (holder.get("reference_available") is not False) if holder_present else None
+        findings["successor_conditions"] = {
+            "reference_authorized": reference_authorized,
+            "assertion_authorized": assertion_authorized,
+            "reference_available": reference_available,
+            "reference_resolved": (holder.get("successor_resolves") is True) if holder_present else None,
+            "holder_reachable": holder_reachable,
+        }
+        holder_ctx = {
+            "reference_authorized": reference_authorized,
+            "assertion_authorized": assertion_authorized,
+            "holder_reachable": holder_reachable,
+            "successor_resolves": holder.get("successor_resolves") is True,
+        }
         if op_ref:
-            # A directly available reference is not gated by
-            # successor_authorized; only holder-sourced disclosure is.
+            # A directly available reference is not gated by the
+            # successor permissions; only holder-sourced disclosure is.
             findings["operation_reference_reasons"] = ["direct-reference"]
         elif findings["holder_retains_operation_reference"]:
             # Operation-reference recovery from a persistent holder, even
             # where no relationship assertion survives (DESIGN-FREEZE-2),
-            # gated by successor authorization/resolution where the
-            # holder is the only source (DESIGN-FREEZE-3).
-            if holder.get("successor_authorized") is not True:
+            # gated from the successor's perspective (DESIGN-FREEZE-3/-4):
+            # authorization, then obtainability (availability and holder
+            # reachability, excused by a previously recovered reference),
+            # then resolution — whether the successor can determine which
+            # specific operation the reference denotes within its scope.
+            previously_recovered = holder.get("reference_previously_recovered") is True
+            if reference_authorized is not True:
                 op_ref = None
                 findings["operation_reference_reasons"] = [
                     "holder-reference-access-denied-successor-not-authorized"]
+            elif not previously_recovered and holder_reachable is not True:
+                op_ref = None
+                findings["operation_reference_reasons"] = [
+                    "holder-reference-unavailable-holder-unreachable"]
+            elif not previously_recovered and holder.get("reference_available") is False:
+                op_ref = None
+                findings["operation_reference_reasons"] = [
+                    "holder-reference-unavailable"]
             elif holder.get("successor_resolves") is not True:
                 op_ref = None
                 findings["operation_reference_reasons"] = [
                     "holder-reference-unresolvable-successor-cannot-resolve"]
             else:
                 op_ref = holder_ref
-                findings["operation_reference_reasons"] = ["holder-reference-authorized"]
+                findings["operation_reference_reasons"] = [
+                    "holder-reference-previously-recovered" if previously_recovered
+                    else "holder-reference-authorized"]
         else:
             findings["operation_reference_reasons"] = ["no-reference"]
         findings["original_operation_identified"] = bool(
@@ -163,7 +217,7 @@ class Evaluator:
         for assertion, channel in collected:
             verdict, reason = self._validate_assertion(
                 assertion, task_ref, op_ref, scope, evaluation_time,
-                retracted_keys, channel, holder,
+                retracted_keys, channel, holder_ctx,
             )
             if verdict == "valid":
                 if assertion["type"] not in valid_types:
@@ -242,7 +296,7 @@ class Evaluator:
         return "effective", "retraction-effective", key
 
     def _validate_assertion(self, a, task_ref, op_ref, scope, evaluation_time,
-                            retracted_keys, channel="direct", holder=None):
+                            retracted_keys, channel="direct", holder_ctx=None):
         """Return (verdict, reason): verdict in valid|invalid|insufficient|retracted."""
         if not isinstance(a, dict):
             return "invalid", "malformed-assertion"
@@ -258,11 +312,23 @@ class Evaluator:
         if not hmac.compare_digest(str(a.get("integrity", "")), expected):
             return "invalid", "integrity-failure"
         if channel == "holder":
-            holder = holder or {}
-            if holder.get("successor_authorized") is not True:
+            # Successor-perspective gates for holder-carried assertions
+            # (DESIGN-FREEZE-4), each insufficient evidence, in order:
+            # the assertion's own permission; the reference permission
+            # (disclosing the assertion discloses the reference it
+            # names); holder reachability; reference resolution; and
+            # that the operation reference was established at all.
+            ctx = holder_ctx or {}
+            if ctx.get("assertion_authorized") is not True:
                 return "insufficient", "successor-not-authorized"
-            if holder.get("successor_resolves") is not True:
+            if ctx.get("reference_authorized") is not True:
+                return "insufficient", "successor-reference-access-denied"
+            if ctx.get("holder_reachable") is not True:
+                return "insufficient", "holder-unreachable"
+            if ctx.get("successor_resolves") is not True:
                 return "insufficient", "successor-cannot-resolve"
+            if op_ref is None:
+                return "insufficient", "operation-reference-not-established"
         if a.get("scope") not in source_cfg.get("scopes", []) or a.get("scope") != scope:
             return "invalid", "outside-authorized-scope"
         if a.get("direction") != "task-to-operation":

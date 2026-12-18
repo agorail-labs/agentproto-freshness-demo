@@ -297,6 +297,77 @@ def build_cases():
     add("B1-R20", c, "unknown",
         "holder-only reference, successor authorized but cannot resolve holder evidence")
 
+    # --- Round 4 (DESIGN-FREEZE-4): separate permissions; authorization,
+    # availability, resolution and reachability as distinct conditions ---
+    # Built after every earlier case so their fixture bytes are unchanged.
+    # These cases use the separate permission fields only (no legacy
+    # successor_authorized key); the holder is the only source of the
+    # operation reference unless stated.
+    def holder_case4(assertions, direct_assertions=None, **holder_over):
+        c = base_input()
+        h = {
+            "holder_id": "holder:persistent-store",
+            "operation_ref": dict(OP_REF),
+            "preserves_operation_ref": True,
+            "assertions": assertions,
+            "successor_resolves": True,
+        }
+        h.update(holder_over)
+        c["persistent_holder"] = h
+        c["participant_replacement"] = {"occurred": True, "association_preserved": True}
+        if direct_assertions is not None:
+            c["assertions"] = direct_assertions
+        return c
+
+    c = holder_case4([assertion("retry-of")],
+                     successor_reference_authorized=True,
+                     successor_assertion_authorized=True)
+    c["original_operation"]["ref"] = None
+    add("B1-R21", c, "retry-of",
+        "separate permissions both granted: reference and assertion disclosed")
+
+    c = holder_case4([assertion("retry-of")],
+                     successor_reference_authorized=True,
+                     successor_assertion_authorized=False)
+    c["original_operation"]["ref"] = None
+    add("B1-R22", c, "unknown",
+        "reference access granted, assertion access denied: O identified, relationship unknown")
+
+    c = holder_case4([assertion("retry-of")],
+                     successor_reference_authorized=False,
+                     successor_assertion_authorized=True)
+    c["original_operation"]["ref"] = None
+    add("B1-NC22", c, "unknown",
+        "assertion access granted but reference access denied: assertion not disclosed (it exposes the reference)")
+
+    # The valid assertion here is direct; only the reference is
+    # holder-sourced, previously recovered, and the holder is now
+    # unreachable. Resolution is successor-local and still succeeds.
+    c = holder_case4([], direct_assertions=[assertion("retry-of")],
+                     holder_reachable=False,
+                     reference_previously_recovered=True,
+                     successor_reference_authorized=True,
+                     successor_assertion_authorized=True)
+    c["original_operation"]["ref"] = None
+    add("B1-R23", c, "retry-of",
+        "holder unreachable but reference previously recovered: still identified and resolvable")
+
+    c = holder_case4([assertion("retry-of")],
+                     holder_reachable=False,
+                     successor_reference_authorized=True,
+                     successor_assertion_authorized=True)
+    c["original_operation"]["ref"] = None
+    add("B1-NC23", c, "unknown",
+        "holder unreachable, nothing previously recovered: reference unobtainable, holder assertions unobtainable")
+
+    c = holder_case4([assertion("retry-of")],
+                     reference_available=False,
+                     successor_reference_authorized=True,
+                     successor_assertion_authorized=True)
+    c["original_operation"]["ref"] = None
+    add("B1-NC24", c, "unknown",
+        "authorized and resolvable but reference unavailable: not identified; unavailability recorded separately from resolution")
+
     return cases, truth
 
 

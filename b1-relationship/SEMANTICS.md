@@ -140,3 +140,25 @@ and a verified relationship do not authorize outcome retrieval
 relationship (B1-R12). The `successor_resolves` gate is applied to a
 holder-only reference on the same terms as to holder assertions
 (B1-R20), flagged in DESIGN-FREEZE-3 as an assumption for confirmation.
+
+**Round 4 (DESIGN-FREEZE-4): separate permissions; four distinct
+conditions.** Kayode has since confirmed that operation-reference
+access and relationship-assertion access are separate permissions,
+evaluated independently (`successor_reference_authorized`,
+`successor_assertion_authorized`; the legacy `successor_authorized`
+flag still supplies both where the separate fields are absent, so
+rounds 2–3 cases evaluate identically). Because an assertion names
+the operation by its reference, disclosing an assertion discloses
+the reference: reference denial blocks assertion disclosure too
+(B1-NC22), while reference access without assertion access leaves O
+identified and the relationship Unknown (B1-R22). Authorization,
+reference availability, reference resolution and holder reachability
+are distinct conditions, recorded in `successor_conditions`.
+`successor_resolves` now carries Kayode's narrower meaning — whether
+the successor can determine which specific operation the reference
+denotes, uniquely within its authorized scope — not holder or
+service reachability: a previously recovered reference remains
+resolvable while the holder is unreachable (B1-R23), an unreachable
+holder with nothing recovered makes holder evidence unobtainable
+(B1-NC23), and an unavailable reference is recorded separately from
+resolution (B1-NC24; contrast B1-R20).
