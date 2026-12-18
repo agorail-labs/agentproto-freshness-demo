@@ -1,0 +1,8 @@
+292331b32cfe047ded783fd1ca6ed3fd1e51a6278406df05c98473c61b1f26a9  ./README.md
+fd1a44fec2ec8d3a401931647ecd1fd0d3033dd477cfffc7824bc390a121c04a  ./VERIFICATION-MATRIX.md
+e14828433a306a9ba50923881b745e3285b29fa57d414b42c084cd6c3ada8452  ./cross_suite_adapter.py
+49f79defd4032b4ffbb4c01be1858ae86f33ccb017828b5334110888f7e101a5  ./fixtures/journal-2026-01-07.jsonl
+e62b186cf250ab4561af61299b1524c978de3b4621953b54082f0bbbb3feece3  ./fixtures/witness-2026-01-07.jsonl
+164620b12c0795b54c040fd44fa68715fd4d8b92fbcb8450b3744c5635ae928c  ./fixtures/xq-1-journal-only-decision.json
+b95725d776ec52500b67c2135da4306471564fdbcbc13e952fa1f3beadbea4ef  ./fixtures/xq-2-witness-backed-decision.json
+dc4462d34a50d1e741e1cdf1645965e85988bc4222967cf3d3f65bbd8c78b262  ./q1_verify_lookup.py
