@@ -70,3 +70,34 @@ Expectations were frozen in DESIGN-FREEZE-3.md /
 EXPECTED_RESULTS-3.md before implementation; all 36 earlier cases and
 their finding values are unchanged. 43/43 cases match; the module
 suite (65 tests) and the full repository suite (111 tests) pass.
+
+## Round 4 — separate permissions; four distinct conditions (2026-12-18)
+
+Kayode clarified, in two messages, that operation-reference access and
+relationship-assertion access are separate permissions, evaluated
+independently, and gave `successor_resolves` its narrower meaning:
+whether the successor can determine which specific operation the
+reference denotes, uniquely within its authorized scope — not holder
+or service reachability. Ise reproduced round 3 in full (43/43
+findings and 65 module tests at 0e0f76e; AI-assisted, as he stated).
+Authorization, reference availability, reference resolution and
+holder reachability are now distinct inputs, recorded separately in
+`successor_conditions`. Because an assertion names the operation by
+its reference, reference denial also blocks assertion disclosure
+(NC22), while reference access without assertion access leaves the
+operation identified and the relationship Unknown (R22).
+Expectations were frozen in DESIGN-FREEZE-4.md /
+EXPECTED_RESULTS-4.md before implementation; all 43 earlier cases
+keep every pre-existing finding value. 49/49 cases match; the module
+suite (78 tests) and the full repository suite (124 tests) pass from
+a clean checkout.
+
+## Attribution across the four rounds (corrected 2026-12-19)
+
+The README's Attribution section now records the contributions round
+by round, at Kayode's request: the operation-level relationship
+proposal and its refinements — including the persistent-holder
+extension and the round-3 and round-4 clarifications — are Kayode's;
+the hotel-booking scenario, the independent reproductions and the
+defect findings are Ise's; the experimental design, implementation
+and evaluation are Arjun's.

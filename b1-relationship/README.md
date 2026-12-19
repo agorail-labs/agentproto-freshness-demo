@@ -42,10 +42,11 @@ identifier alone establishes no relationship.
 
 - `DESIGN-FREEZE.md` — the experimental design and assumptions, frozen
   and committed (aab4264) before the evaluator was implemented.
-  `DESIGN-FREEZE-2.md` / `DESIGN-FREEZE-3.md` freeze the round-2 and
-  round-3 corrections (Kayode/Ise review) the same way.
+  `DESIGN-FREEZE-2.md` / `DESIGN-FREEZE-3.md` / `DESIGN-FREEZE-4.md`
+  freeze the round-2, round-3 and round-4 corrections (Kayode/Ise
+  review) the same way.
 - `EXPECTED_RESULTS.md` — expected outcomes, frozen at the same time
-  (`EXPECTED_RESULTS-2.md` / `EXPECTED_RESULTS-3.md` for rounds 2–3).
+  (`EXPECTED_RESULTS-2.md` / `-3.md` / `-4.md` for rounds 2–4).
 - `SEMANTICS.md` — the experimental semantics being evaluated.
 - `SCENARIOS.md` — the case matrix (B1-R01…R09, B1-NC01…NC11, B1-ER1/2).
 - `src/evaluator.py` — the evaluator (Python standard library only).
@@ -72,13 +73,42 @@ sha256sum -c SHA256SUMS
 
 ## Attribution
 
-- **Kayode Elekula** — proposed relationship semantics and architectural
-  direction (typed, directional Task-level assertions in DMS
-  Correlation Metadata; Unknown for absent, unverifiable or conflicting
-  assertions).
-- **Ise (Shuichi Kumon)** — the hotel-booking handoff example.
-- **Arjun Garg** — executable verification contribution: experimental
-  construction, evidence-removal analysis and implementation.
+(Expanded 2026-12-19, at Kayode Elekula's request, to record the
+contributions across all four evaluation rounds.)
+
+- **Kayode Elekula** — originator of the proposal this module
+  evaluates, and of its refinements across all four rounds:
+  - the original operation-level relationship proposal (14–17
+    December 2026): an application-scoped operation reference in
+    Dialog Management State, preserved across authorized Dialog
+    replacement; typed, directional Task-level assertions (`retry-of`,
+    `independent-of`) carried in DMS Correlation Metadata (§6.4 model,
+    §8.8 propagation, §6.1.2 taxonomy); Unknown for absent,
+    unverifiable or conflicting assertions; the relationship kept
+    separate from outcome recovery and from authorization;
+  - round 2: endorsement of these cases as accompanying evaluation
+    material for the proposal, and the persistent-holder /
+    authorized-successor extension (R10–R16);
+  - round 3: confirmation of the intended semantics for retraction
+    timing (a retraction takes effect only at or after its
+    `issued_at`) and for authorization governing holder-sourced
+    operation-reference access;
+  - round 4: the clarification that operation-reference access and
+    relationship-assertion access are separate permissions, evaluated
+    independently, and the narrower meaning of reference resolution
+    recorded in DESIGN-FREEZE-4.
+- **Ise (Shuichi Kumon)** — the hotel-booking handoff example and his
+  public support for the proposal; independent reproductions of the
+  round-1, round-2 and round-3 results (AI-assisted, as he states);
+  and the defect findings and observations the corrections rest on:
+  the invalid NC08 duplicate and the unauthenticated NC11 retraction
+  construction, the two-source same-identifier counterexample
+  (NC13/NC14), and the round-3 observations on retraction timing
+  (NC13) and holder-only reference access (R12).
+- **Arjun Garg** — experimental design, implementation and
+  evaluation: the frozen design and expectation records, the
+  evaluator, the evidence-removal analysis, and the corrections
+  across rounds 2–4.
 - **Tiru (Tirumal Reddy)** — scope clarification that retry decisions
   are application logic, reflected in the evaluator's limits.
 - Sascha Witaseck, Darren Wright and other B1 thread participants —

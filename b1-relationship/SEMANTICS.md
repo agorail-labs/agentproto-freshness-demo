@@ -109,7 +109,7 @@ finding 2 false (B1-R13).
 Added after Ise's re-evaluation of the 0acaaa2 baseline (36/36 findings
 and 53 module tests reproduced, AI-assisted as he stated; both earlier
 issues resolved) and Kayode's confirmation of the intended semantics
-for the two observations he raised; expectations frozen in
+for the two observations Ise raised; expectations frozen in
 DESIGN-FREEZE-3.md / EXPECTED_RESULTS-3.md before implementation.
 
 **Retractions take effect at their issue time, not before.** An
