@@ -42,11 +42,12 @@ identifier alone establishes no relationship.
 
 - `DESIGN-FREEZE.md` — the experimental design and assumptions, frozen
   and committed (aab4264) before the evaluator was implemented.
-  `DESIGN-FREEZE-2.md` / `DESIGN-FREEZE-3.md` / `DESIGN-FREEZE-4.md`
-  freeze the round-2, round-3 and round-4 corrections (Kayode/Ise
+  `DESIGN-FREEZE-2.md` / `DESIGN-FREEZE-3.md` / `DESIGN-FREEZE-4.md` /
+  `DESIGN-FREEZE-5.md`
+  freeze the round-2, round-3, round-4 and round-5 corrections (Kayode/Ise
   review) the same way.
 - `EXPECTED_RESULTS.md` — expected outcomes, frozen at the same time
-  (`EXPECTED_RESULTS-2.md` / `-3.md` / `-4.md` for rounds 2–4).
+  (`EXPECTED_RESULTS-2.md` / `-3.md` / `-4.md` / `-5.md` for rounds 2–5).
 - `SEMANTICS.md` — the experimental semantics being evaluated.
 - `SCENARIOS.md` — the case matrix (B1-R01…R09, B1-NC01…NC11, B1-ER1/2).
 - `src/evaluator.py` — the evaluator (Python standard library only).
@@ -66,18 +67,18 @@ identifier alone establishes no relationship.
 ```sh
 cd b1-relationship
 python3 src/build_fixtures.py     # regenerates fixtures deterministically
-python3 src/run_evaluation.py     # 49/49 cases match expected; ER byte-identical: True
-python3 -m pytest tests/ -q       # module tests (78) plus the repository suite; see README reproduction section
+python3 src/run_evaluation.py     # 60/60 cases match expected; ER byte-identical: True
+python3 -m pytest tests/ -q       # module tests (97) plus the repository suite; see README reproduction section
 sha256sum -c SHA256SUMS
 ```
 
 ## Attribution
 
 (Expanded 2026-12-19, at Kayode Elekula's request, to record the
-contributions across all four evaluation rounds.)
+contributions across all five evaluation rounds.)
 
 - **Kayode Elekula** — originator of the proposal this module
-  evaluates, and of its refinements across all four rounds:
+  evaluates, and of its refinements across all five rounds:
   - the original operation-level relationship proposal (14–17
     December 2026): an application-scoped operation reference in
     Dialog Management State, preserved across authorized Dialog
@@ -96,7 +97,13 @@ contributions across all four evaluation rounds.)
   - round 4: the clarification that operation-reference access and
     relationship-assertion access are separate permissions, evaluated
     independently, and the narrower meaning of reference resolution
-    recorded in DESIGN-FREEZE-4.
+    recorded in DESIGN-FREEZE-4;
+  - round 5: the clarification that holder reachability governs the
+    acquisition of evidence, not the continuing validity of evidence
+    already recovered — applying the previously-recovered exception
+    to relationship assertions as well as operation references — and
+    the two recorded results, reliance permitted and status known
+    through, recorded in DESIGN-FREEZE-5.
 - **Ise (Shuichi Kumon)** — the hotel-booking handoff example and his
   public support for the proposal; independent reproductions of the
   round-1, round-2 and round-3 results (AI-assisted, as he states);
@@ -104,11 +111,14 @@ contributions across all four evaluation rounds.)
   the invalid NC08 duplicate and the unauthenticated NC11 retraction
   construction, the two-source same-identifier counterexample
   (NC13/NC14), and the round-3 observations on retraction timing
-  (NC13) and holder-only reference access (R12).
+  (NC13) and holder-only reference access (R12); and, in round 5,
+  the matched pair of histories differing only in an unseen
+  retraction (R25/NC25) and the question that produced the
+  reliance / status-known-through distinction.
 - **Arjun Garg** — experimental design, implementation and
   evaluation: the frozen design and expectation records, the
   evaluator, the evidence-removal analysis, and the corrections
-  across rounds 2–4.
+  across rounds 2–5.
 - **Tiru (Tirumal Reddy)** — scope clarification that retry decisions
   are application logic, reflected in the evaluator's limits.
 - Sascha Witaseck, Darren Wright and other B1 thread participants —

@@ -1,0 +1,73 @@
+{
+  "application_context": "hotel-booking",
+  "assertion_status_evidence": {
+    "authoritative_through": "2026-12-17T00:00:00Z",
+    "last_retrieved_at": "2026-12-16T18:00:00Z"
+  },
+  "assertions": [],
+  "authorization": {
+    "authorized": true,
+    "in_force": true
+  },
+  "dialog_local_id": "dialog-77",
+  "original_operation": {
+    "dialog_local_id": "dialog-77",
+    "outcome": {
+      "available": true,
+      "detail": "one hotel room booked",
+      "status": "confirmed"
+    },
+    "ref": null
+  },
+  "outcome_retrieval_authorized": true,
+  "participant_replacement": {
+    "association_preserved": true,
+    "occurred": true
+  },
+  "persistent_holder": {
+    "assertions": [
+      {
+        "assertion_id": "asrt-051",
+        "direction": "task-to-operation",
+        "disclosed": true,
+        "expires_at": "2027-01-16T00:00:00Z",
+        "integrity": "5f1a36db50e5eba80eb323143618ce298cfe05485d200971e3f04634012bc62c",
+        "issued_at": "2026-12-16T00:00:00Z",
+        "object": {
+          "local_id": "book-room-001",
+          "namespace": "hotel.example/operations"
+        },
+        "resolvable_at_receiver": true,
+        "scope": "hotel-booking",
+        "source": "app:hotel-booking-service",
+        "subject": {
+          "local_id": "task-002",
+          "namespace": "hotel.example/tasks"
+        },
+        "type": "retry-of"
+      }
+    ],
+    "assertions_previously_recovered": true,
+    "holder_id": "holder:persistent-store",
+    "holder_reachable": false,
+    "operation_ref": {
+      "local_id": "book-room-001",
+      "namespace": "hotel.example/operations"
+    },
+    "preserves_operation_ref": true,
+    "reference_previously_recovered": true,
+    "successor_assertion_authorized": true,
+    "successor_reference_authorized": true,
+    "successor_resolves": true
+  },
+  "reliance_policy": "require-confirmed-status",
+  "retractions": [],
+  "subsequent_task": {
+    "description": "subsequent task presented to the successor after handoff",
+    "dialog_local_id": "dialog-77",
+    "ref": {
+      "local_id": "task-002",
+      "namespace": "hotel.example/tasks"
+    }
+  }
+}

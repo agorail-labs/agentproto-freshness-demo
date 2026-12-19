@@ -162,3 +162,51 @@ resolvable while the holder is unreachable (B1-R23), an unreachable
 holder with nothing recovered makes holder evidence unobtainable
 (B1-NC23), and an unavailable reference is recorded separately from
 resolution (B1-NC24; contrast B1-R20).
+
+## Round 5 — recovered evidence; reliance vs. status (DESIGN-FREEZE-5)
+
+Added after Kayode's answer to the round-4 open question and Ise's
+matched-pair construction (19 December 2026); expectations frozen in
+DESIGN-FREEZE-5.md / EXPECTED_RESULTS-5.md before implementation.
+
+**Reachability governs acquisition, not validity of recovered
+evidence.** Kayode confirmed the previously-recovered exception
+applies to relationship assertions as it already did to the
+operation reference: a successor that recovered an assertion before
+its holder became unreachable may still use it, subject to the
+assertion's own checks — source, integrity, authority, scope,
+references, validity period, and any known effective authenticated
+retraction (recovery is not immunity: B1-R27; the own checks still
+apply: B1-NC27, B1-NC28). An assertion that was *not* recovered
+still cannot be obtained from an unreachable holder (B1-NC26;
+B1-NC23 reaffirmed).
+
+**Reliance permitted is distinct from status known through.** The
+findings now record two further results (Kayode's formulation of
+Ise's question). `status_known_through` is the latest time through
+which *authoritative* evidence establishes the assertion's status;
+`status_characterization` is `confirmed-not-retracted` only when
+that coverage reaches the evaluation time, and otherwise
+`no-known-retraction` — the absence of a known retraction is never
+recorded as confirmation that none occurred. The last retrieval
+time is recorded (`status_last_retrieved_at`) but never establishes
+coverage, however recent it is (B1-R28). Where a reliance policy is
+stated, `reliance_permitted` records whether policy permits reliance
+on the assertion: a `permit` policy may permit reliance on a valid
+assertion whose status is unconfirmed (recorded with the reason
+`reliance-without-confirmed-status`); a `require-confirmed-status`
+policy permits it only on confirmed status (B1-R26, B1-NC29 — the
+same evidence as B1-R28 under the other policy). Reliance is a
+separate recorded result: it does not change the relationship
+finding, and what an application does with either remains an
+application decision.
+
+**The matched pair.** B1-R25 and B1-NC25 have byte-identical
+verifier-visible inputs; in one hidden history the recovered
+assertion remains in force, in the other the issuer retracted it
+after recovery and the successor never learns of it. The findings
+are identical in every field — `retry-of`, `no-known-retraction`,
+no status coverage, reliance permitted under the stated policy —
+which is the executable form of the rule that a finding records the
+policy decision and the status the available evidence establishes,
+without inferring an unseen retraction.

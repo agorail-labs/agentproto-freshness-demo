@@ -42,8 +42,8 @@ def case(case_id):
 
 
 CASE_IDS = [f"B1-R0{i}" for i in range(1, 10)] + \
-           [f"B1-R{i}" for i in range(10, 24)] + \
-           [f"B1-NC{i:02d}" for i in range(1, 25)] + ["B1-ER1", "B1-ER2"]
+           [f"B1-R{i}" for i in range(10, 29)] + \
+           [f"B1-NC{i:02d}" for i in range(1, 31)] + ["B1-ER1", "B1-ER2"]
 
 
 @pytest.mark.parametrize("case_id", CASE_IDS)
@@ -144,6 +144,8 @@ def test_evaluator_never_outputs_an_action(evaluator):
             "valid_assertions", "retracted_assertions", "pending_retractions",
             "unavailability_reasons", "holder_retains_operation_reference",
             "operation_reference_reasons", "successor_conditions",
+            "status_known_through", "status_last_retrieved_at",
+            "status_characterization", "reliance_permitted", "reliance_reasons",
         }
         assert not any(k in f for k in ("execute", "suppress", "resend", "compensate", "action"))
 
@@ -428,3 +430,140 @@ def test_legacy_flag_still_supplies_both_permissions(evaluator):
     # No holder at all: every condition is null, not false.
     f = evaluator.evaluate(case("B1-R01"), EVAL_TIME)
     assert all(v is None for v in f["successor_conditions"].values())
+
+
+# --- Round-5 clarifications (Kayode / Ise, 2026-12-19) ----------------------
+
+def test_recovered_assertion_usable_when_holder_unreachable(evaluator):
+    # R24 (Kayode): reachability governs acquisition, not the validity
+    # of evidence already recovered — for assertions, as round 4
+    # established for the reference.
+    f = evaluator.evaluate(case("B1-R24"), EVAL_TIME)
+    assert f["original_operation_identified"] is True
+    assert f["operation_reference_reasons"] == [
+        "holder-reference-previously-recovered"]
+    assert f["relationship"] == "retry-of"
+    assert f["original_outcome_recovered"] is True
+    assert "holder-unreachable" not in f["unavailability_reasons"]
+    assert f["successor_conditions"]["holder_reachable"] is False
+
+
+def test_matched_pair_unseen_retraction_identical_findings(evaluator):
+    # R25 / NC25 (Ise's two-history test): byte-identical inputs whose
+    # hidden histories differ — in NC25 the issuer retracted the
+    # assertion after recovery and the successor never learns of it.
+    # The findings must be identical in every field, and must record
+    # no-known-retraction rather than confirmation.
+    r25, nc25 = case("B1-R25"), case("B1-NC25")
+    assert canonical(r25) == canonical(nc25)
+    f_a = evaluator.evaluate(r25, EVAL_TIME)
+    f_b = evaluator.evaluate(nc25, EVAL_TIME)
+    assert f_a == f_b
+    assert f_a["relationship"] == "retry-of"
+    assert f_a["status_characterization"] == "no-known-retraction"
+    assert f_a["status_known_through"] is None
+    assert f_a["status_last_retrieved_at"] == "2026-12-16T18:00:00Z"
+    assert f_a["reliance_permitted"] is True
+    assert "reliance-without-confirmed-status" in f_a["reliance_reasons"]
+
+
+def test_known_retraction_of_recovered_assertion(evaluator):
+    # R27: recovery is not immunity — a known, authenticated, effective
+    # retraction withdraws a recovered assertion, and no policy permits
+    # reliance on it.
+    f = evaluator.evaluate(case("B1-R27"), EVAL_TIME)
+    assert f["relationship"] == "unknown"
+    assert len(f["retracted_assertions"]) == 1
+    assert f["status_characterization"] == "retracted"
+    assert f["reliance_permitted"] is False
+    assert f["reliance_reasons"] == ["no-valid-assertion-to-rely-on"]
+
+
+def test_recovered_assertion_own_checks_still_apply(evaluator):
+    # NC27 / NC28: a recovered assertion still faces its own expiry and
+    # integrity checks even though the holder is unreachable.
+    f = evaluator.evaluate(case("B1-NC27"), EVAL_TIME)
+    assert f["relationship"] == "unknown"
+    assert "expired" in f["unavailability_reasons"]
+    assert f["original_operation_identified"] is True
+    assert f["status_characterization"] is None
+    f = evaluator.evaluate(case("B1-NC28"), EVAL_TIME)
+    assert f["relationship"] == "unknown"
+    assert "integrity-failure" in f["invalid_evidence"]
+    assert f["original_operation_identified"] is True
+    assert f["status_characterization"] is None
+
+
+def test_status_coverage_requires_authoritative_evidence(evaluator):
+    # R26: authoritative evidence through the evaluation time confirms
+    # status; a require-confirmed-status policy then permits reliance.
+    f = evaluator.evaluate(case("B1-R26"), EVAL_TIME)
+    assert f["relationship"] == "retry-of"
+    assert f["status_characterization"] == "confirmed-not-retracted"
+    assert f["status_known_through"] == EVAL_TIME
+    assert f["reliance_permitted"] is True
+    assert f["reliance_reasons"] == ["status-confirmed-through-evaluation-time"]
+    # R28: retrieval AT the evaluation time does not extend coverage
+    # past the authoritative through-time a day earlier.
+    f = evaluator.evaluate(case("B1-R28"), EVAL_TIME)
+    assert f["status_characterization"] == "no-known-retraction"
+    assert f["status_known_through"] == "2026-12-16T00:00:00Z"
+    assert f["status_last_retrieved_at"] == EVAL_TIME
+
+
+def test_reliance_is_a_separate_recorded_result(evaluator):
+    # R28 vs NC29: identical status evidence, different policy. The
+    # relationship finding and the status fields agree; only the
+    # recorded reliance differs.
+    f_permit = evaluator.evaluate(case("B1-R28"), EVAL_TIME)
+    f_require = evaluator.evaluate(case("B1-NC29"), EVAL_TIME)
+    assert f_permit["relationship"] == f_require["relationship"] == "retry-of"
+    assert f_permit["status_characterization"] == \
+        f_require["status_characterization"] == "no-known-retraction"
+    assert f_permit["status_known_through"] == f_require["status_known_through"]
+    assert f_permit["reliance_permitted"] is True
+    assert "reliance-without-confirmed-status" in f_permit["reliance_reasons"]
+    assert f_require["reliance_permitted"] is False
+    assert f_require["reliance_reasons"] == [
+        "status-not-confirmed-through-evaluation-time"]
+
+
+def test_acquisition_still_gated_when_nothing_recovered(evaluator):
+    # NC26: only the assertion is holder-carried and it was not
+    # recovered — the unreachable holder still gates its acquisition,
+    # while the direct reference path is unaffected.
+    f = evaluator.evaluate(case("B1-NC26"), EVAL_TIME)
+    assert f["original_operation_identified"] is True
+    assert f["operation_reference_reasons"] == ["direct-reference"]
+    assert f["original_outcome_recovered"] is True
+    assert f["relationship"] == "unknown"
+    assert "holder-unreachable" in f["unavailability_reasons"]
+    # NC30: nothing recovered at all; retrieval alone establishes no
+    # coverage and there is nothing to characterize or rely on.
+    f = evaluator.evaluate(case("B1-NC30"), EVAL_TIME)
+    assert f["original_operation_identified"] is False
+    assert f["holder_retains_operation_reference"] is True
+    assert f["operation_reference_reasons"] == [
+        "holder-reference-unavailable-holder-unreachable"]
+    assert f["relationship"] == "unknown"
+    assert f["reliance_permitted"] is False
+    assert f["status_characterization"] is None
+    assert f["status_known_through"] is None
+    assert f["status_last_retrieved_at"] == EVAL_TIME
+
+
+def test_round5_fields_neutral_on_earlier_cases(evaluator):
+    # No earlier case states a reliance policy or supplies status
+    # evidence: reliance stays unrecorded, coverage stays null, and a
+    # valid assertion is characterized honestly as no-known-retraction
+    # (the earlier rounds never claimed confirmed status).
+    f = evaluator.evaluate(case("B1-R01"), EVAL_TIME)
+    assert f["reliance_permitted"] is None and f["reliance_reasons"] == []
+    assert f["status_known_through"] is None
+    assert f["status_last_retrieved_at"] is None
+    assert f["status_characterization"] == "no-known-retraction"
+    f = evaluator.evaluate(case("B1-NC11"), EVAL_TIME)
+    assert f["status_characterization"] == "retracted"
+    assert f["reliance_permitted"] is None
+    f = evaluator.evaluate(case("B1-R03"), EVAL_TIME)
+    assert f["status_characterization"] is None

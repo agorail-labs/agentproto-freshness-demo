@@ -1,8 +1,8 @@
 """Experimental evaluator for proposed AgentProto B1 relationship semantics.
 
 Implements the frozen model in ../DESIGN-FREEZE.md, as amended by
-../DESIGN-FREEZE-2.md, ../DESIGN-FREEZE-3.md and
-../DESIGN-FREEZE-4.md. The evaluator derives
+../DESIGN-FREEZE-2.md, ../DESIGN-FREEZE-3.md,
+../DESIGN-FREEZE-4.md and ../DESIGN-FREEZE-5.md. The evaluator derives
 four distinct findings from verifier-visible evidence only:
 
   1. original_operation_identified
@@ -82,6 +82,11 @@ class Evaluator:
                 "reference_resolved": None,
                 "holder_reachable": None,
             },
+            "status_known_through": None,
+            "status_last_retrieved_at": None,
+            "status_characterization": None,
+            "reliance_permitted": None,
+            "reliance_reasons": [],
         }
         if not isinstance(case_input, dict):
             findings["relationship_reasons"] = ["malformed-input"]
@@ -130,6 +135,12 @@ class Evaluator:
             "assertion_authorized": assertion_authorized,
             "holder_reachable": holder_reachable,
             "successor_resolves": holder.get("successor_resolves") is True,
+            # Round 5 (DESIGN-FREEZE-5): reachability governs the
+            # acquisition of evidence, not the continuing validity of
+            # evidence already recovered — for assertions, as round 4
+            # established for the operation reference.
+            "assertions_previously_recovered":
+                holder.get("assertions_previously_recovered") is True,
         }
         if op_ref:
             # A directly available reference is not gated by the
@@ -254,6 +265,48 @@ class Evaluator:
         # Retain why the relationship is unavailable, where known (R06 /
         # Kayode: the reason for unavailability should be retained).
         findings["unavailability_reasons"] = list(findings["insufficient_evidence"])
+
+        # Reliance permitted vs. status known through (DESIGN-FREEZE-5;
+        # Ise's matched-pair question, Kayode's two recorded results).
+        # Status coverage comes only from authoritative status evidence:
+        # the latest retrieval time is recorded but never establishes
+        # coverage, and the absence of a known retraction is never
+        # recorded as confirmation that no retraction occurred.
+        status_evidence = case_input.get("assertion_status_evidence") or {}
+        if isinstance(status_evidence, dict):
+            coverage = status_evidence.get("authoritative_through")
+            retrieved = status_evidence.get("last_retrieved_at")
+        else:
+            coverage = retrieved = None
+        findings["status_known_through"] = coverage if isinstance(coverage, str) else None
+        findings["status_last_retrieved_at"] = retrieved if isinstance(retrieved, str) else None
+        if findings["valid_assertions"]:
+            if (findings["status_known_through"] is not None
+                    and findings["status_known_through"] >= evaluation_time):
+                findings["status_characterization"] = "confirmed-not-retracted"
+            else:
+                findings["status_characterization"] = "no-known-retraction"
+        elif findings["retracted_assertions"]:
+            findings["status_characterization"] = "retracted"
+        policy = case_input.get("reliance_policy")
+        if policy in ("permit", "require-confirmed-status"):
+            if not findings["valid_assertions"]:
+                findings["reliance_permitted"] = False
+                findings["reliance_reasons"] = ["no-valid-assertion-to-rely-on"]
+            elif policy == "permit":
+                findings["reliance_permitted"] = True
+                findings["reliance_reasons"] = ["policy-permits-reliance"]
+                if findings["status_characterization"] == "no-known-retraction":
+                    findings["reliance_reasons"].append(
+                        "reliance-without-confirmed-status")
+            elif findings["status_characterization"] == "confirmed-not-retracted":
+                findings["reliance_permitted"] = True
+                findings["reliance_reasons"] = [
+                    "status-confirmed-through-evaluation-time"]
+            else:
+                findings["reliance_permitted"] = False
+                findings["reliance_reasons"] = [
+                    "status-not-confirmed-through-evaluation-time"]
         return findings
 
     def _retraction_check(self, r, all_assertions, evaluation_time):
@@ -323,7 +376,12 @@ class Evaluator:
                 return "insufficient", "successor-not-authorized"
             if ctx.get("reference_authorized") is not True:
                 return "insufficient", "successor-reference-access-denied"
-            if ctx.get("holder_reachable") is not True:
+            if (ctx.get("holder_reachable") is not True
+                    and not ctx.get("assertions_previously_recovered")):
+                # Reachability gates acquisition only (DESIGN-FREEZE-5):
+                # a previously recovered assertion is already held by
+                # the successor, so an unreachable holder does not make
+                # it insufficient. Every other check still applies.
                 return "insufficient", "holder-unreachable"
             if ctx.get("successor_resolves") is not True:
                 return "insufficient", "successor-cannot-resolve"

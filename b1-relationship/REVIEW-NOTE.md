@@ -92,12 +92,35 @@ keep every pre-existing finding value. 49/49 cases match; the module
 suite (78 tests) and the full repository suite (124 tests) pass from
 a clean checkout.
 
-## Attribution across the four rounds (corrected 2026-12-19)
+## Round 5 — recovered evidence; reliance vs. status (2026-12-19)
+
+Kayode answered the round-4 open question: the previously-recovered
+exception applies to relationship assertions as well as to the
+operation reference — holder reachability governs the acquisition of
+evidence, not the continuing validity of evidence already recovered.
+A recovered assertion remains subject to its own checks, including a
+known effective authenticated retraction (R24, R27; NC27, NC28), and
+an assertion that was not recovered still cannot be obtained from an
+unreachable holder (NC26). Ise contributed the matched pair: two
+histories with byte-identical evidence, policy and evaluation time,
+differing only in a retraction the successor never learns of — the
+findings are identical (R25/NC25). The findings now also record, as
+two separate results in Kayode's formulation, whether policy permits
+reliance on the assertion and the latest time through which
+authoritative evidence establishes its status: no known retraction
+is not confirmation of non-retraction, and retrieval time alone
+establishes no coverage (R26, R28, NC29). Expectations were frozen
+in DESIGN-FREEZE-5.md / EXPECTED_RESULTS-5.md before implementation;
+all 49 earlier cases keep every pre-existing finding value. 60/60
+cases match; the module suite (97 tests) and the full repository
+suite (143 tests) pass from a clean checkout.
+
+## Attribution across the five rounds (corrected 2026-12-19)
 
 The README's Attribution section now records the contributions round
 by round, at Kayode's request: the operation-level relationship
 proposal and its refinements — including the persistent-holder
-extension and the round-3 and round-4 clarifications — are Kayode's;
-the hotel-booking scenario, the independent reproductions and the
-defect findings are Ise's; the experimental design, implementation
-and evaluation are Arjun's.
+extension and the round-3, round-4 and round-5 clarifications — are
+Kayode's; the hotel-booking scenario, the independent reproductions,
+the defect findings and the round-5 matched pair are Ise's; the
+experimental design, implementation and evaluation are Arjun's.

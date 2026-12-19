@@ -368,6 +368,106 @@ def build_cases():
     add("B1-NC24", c, "unknown",
         "authorized and resolvable but reference unavailable: not identified; unavailability recorded separately from resolution")
 
+    # --- Round 5 (DESIGN-FREEZE-5): recovered evidence and holder
+    # reachability; reliance permitted vs. status known through ---
+    # Built after every earlier case so their fixture bytes are unchanged.
+    # Base construction: the successor previously recovered both the
+    # operation reference and the holder-carried assertion; the holder
+    # is now unreachable. Reachability governs acquisition only.
+    def holder_case5(assertion_list, **over):
+        c = holder_case4(assertion_list,
+                         holder_reachable=False,
+                         reference_previously_recovered=True,
+                         assertions_previously_recovered=True,
+                         successor_reference_authorized=True,
+                         successor_assertion_authorized=True)
+        c["original_operation"]["ref"] = None
+        for k, v in over.items():
+            if k in ("reliance_policy", "assertion_status_evidence"):
+                c[k] = v
+            else:
+                c["persistent_holder"][k] = v
+        return c
+
+    add("B1-R24", holder_case5([assertion("retry-of")]), "retry-of",
+        "previously recovered assertion, holder now unreachable: still usable (reachability governs acquisition, not validity of recovered evidence)")
+
+    # The matched pair (Ise): byte-identical verifier-visible inputs,
+    # different hidden histories. The assertion object is built once and
+    # deep-copied so the two fixtures are identical in every byte.
+    import copy as _copy
+    _pair_assertion = assertion("retry-of")
+    _pair_status = {"last_retrieved_at": "2026-12-16T18:00:00Z",
+                    "authoritative_through": None}
+    c = holder_case5([_copy.deepcopy(_pair_assertion)],
+                     reliance_policy="permit",
+                     assertion_status_evidence=dict(_pair_status))
+    add("B1-R25", c, "retry-of",
+        "matched pair, history A: recovered assertion remains in force; finding records no-known-retraction, not confirmation")
+    c = holder_case5([_copy.deepcopy(_pair_assertion)],
+                     reliance_policy="permit",
+                     assertion_status_evidence=dict(_pair_status))
+    add("B1-NC25", c, "retry-of",
+        "matched pair, history B: issuer retracted the assertion after recovery and the successor never learns of it; identical evidence, policy and evaluation time must produce findings identical to B1-R25")
+
+    c = holder_case5([assertion("retry-of")],
+                     reliance_policy="require-confirmed-status",
+                     assertion_status_evidence={
+                         "authoritative_through": EVAL_TIME,
+                         "last_retrieved_at": "2026-12-16T18:00:00Z"})
+    add("B1-R26", c, "retry-of",
+        "authoritative status evidence covers the period through the evaluation time: confirmed not retracted; reliance permitted under a require-confirmed-status policy")
+
+    a = assertion("retry-of")
+    c = holder_case5([a], reliance_policy="permit")
+    c["retractions"] = [retraction(a)]
+    add("B1-R27", c, "unknown",
+        "known authenticated effective retraction of a previously recovered assertion: recovery is not immunity; no reliance on a retracted assertion")
+
+    c = holder_case5([assertion("retry-of")],
+                     reliance_policy="permit",
+                     assertion_status_evidence={
+                         "authoritative_through": "2026-12-16T00:00:00Z",
+                         "last_retrieved_at": EVAL_TIME})
+    add("B1-R28", c, "retry-of",
+        "retrieval at the evaluation time does not extend status coverage beyond the authoritative through-time; reliance permitted by policy without confirmed status")
+
+    # NC26: the reference is direct, so identification and outcome
+    # recovery succeed; only the (non-recovered) holder-carried
+    # assertion is unobtainable from the unreachable holder.
+    c = holder_case4([assertion("retry-of")],
+                     holder_reachable=False,
+                     successor_reference_authorized=True,
+                     successor_assertion_authorized=True)
+    add("B1-NC26", c, "unknown",
+        "assertion not previously recovered and holder unreachable: acquisition still gated, isolated from the direct reference path")
+
+    add("B1-NC27", holder_case5([assertion("retry-of", expires_at="2026-12-16T23:59:59Z")]),
+        "unknown",
+        "previously recovered assertion expired: recovery does not excuse the assertion's own expiry check")
+
+    a = assertion("retry-of"); a["integrity"] = "0" * 64
+    add("B1-NC28", holder_case5([a]), "unknown",
+        "previously recovered assertion integrity does not verify: recovery does not excuse the assertion's own integrity check")
+
+    c = holder_case5([assertion("retry-of")],
+                     reliance_policy="require-confirmed-status",
+                     assertion_status_evidence={
+                         "authoritative_through": "2026-12-16T00:00:00Z",
+                         "last_retrieved_at": EVAL_TIME})
+    add("B1-NC29", c, "retry-of",
+        "B1-R28's evidence under a require-confirmed-status policy: relationship finding unchanged, reliance refused — reliance is a separate recorded result")
+
+    c = holder_case5([assertion("retry-of")],
+                     reference_previously_recovered=False,
+                     assertions_previously_recovered=False,
+                     reliance_policy="require-confirmed-status",
+                     assertion_status_evidence={
+                         "authoritative_through": None,
+                         "last_retrieved_at": EVAL_TIME})
+    add("B1-NC30", c, "unknown",
+        "unreachable holder, nothing previously recovered: nothing obtainable, nothing to characterize; retrieval alone establishes no status coverage")
+
     return cases, truth
 
 

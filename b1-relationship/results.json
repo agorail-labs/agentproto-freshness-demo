@@ -15,7 +15,12 @@
       "relationship_reasons": [
         "no-assertion-present"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": null,
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -46,7 +51,12 @@
       "relationship_reasons": [
         "no-assertion-present"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": null,
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -79,7 +89,12 @@
       "relationship_reasons": [
         "no-valid-assertion-invalid-evidence"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": null,
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -112,7 +127,12 @@
       "relationship_reasons": [
         "no-valid-assertion-invalid-evidence"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": null,
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -145,7 +165,12 @@
       "relationship_reasons": [
         "no-valid-assertion-invalid-evidence"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": null,
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -178,7 +203,12 @@
       "relationship_reasons": [
         "no-valid-assertion-invalid-evidence"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": null,
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -211,7 +241,12 @@
       "relationship_reasons": [
         "no-valid-assertion-invalid-evidence"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": null,
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -244,7 +279,12 @@
       "relationship_reasons": [
         "no-valid-assertion-invalid-evidence"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": null,
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -277,7 +317,12 @@
       "relationship_reasons": [
         "no-valid-assertion-insufficient-evidence"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": null,
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -310,7 +355,12 @@
       "relationship_reasons": [
         "valid-assertion"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": "no-known-retraction",
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -352,7 +402,12 @@
       "relationship_reasons": [
         "valid-assertion"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": "no-known-retraction",
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -389,7 +444,12 @@
       "relationship_reasons": [
         "valid-assertion"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": "no-known-retraction",
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -426,12 +486,17 @@
       "relationship_reasons": [
         "no-assertion-present"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [
         {
           "assertion_id": "asrt-019",
           "source": "app:hotel-booking-service"
         }
       ],
+      "status_characterization": "retracted",
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -464,7 +529,12 @@
       "relationship_reasons": [
         "valid-assertion"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": "no-known-retraction",
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -501,12 +571,17 @@
       "relationship_reasons": [
         "valid-assertion"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [
         {
           "assertion_id": "shared-001",
           "source": "app:hotel-booking-service"
         }
       ],
+      "status_characterization": "no-known-retraction",
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -543,12 +618,17 @@
       "relationship_reasons": [
         "valid-assertion"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [
         {
           "assertion_id": "shared-001",
           "source": "app:hotel-booking-service"
         }
       ],
+      "status_characterization": "no-known-retraction",
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -587,7 +667,12 @@
       "relationship_reasons": [
         "valid-assertion"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": "no-known-retraction",
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -626,7 +711,12 @@
       "relationship_reasons": [
         "valid-assertion"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": "no-known-retraction",
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -665,7 +755,12 @@
       "relationship_reasons": [
         "valid-assertion"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": "no-known-retraction",
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -704,7 +799,12 @@
       "relationship_reasons": [
         "valid-assertion"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": "no-known-retraction",
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -748,7 +848,12 @@
       "relationship_reasons": [
         "conflicting-assertions"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": "no-known-retraction",
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -797,7 +902,12 @@
       "relationship_reasons": [
         "valid-assertion"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": "no-known-retraction",
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -834,12 +944,17 @@
       "relationship_reasons": [
         "no-assertion-present"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [
         {
           "assertion_id": "asrt-039",
           "source": "app:hotel-booking-service"
         }
       ],
+      "status_characterization": "retracted",
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -872,7 +987,12 @@
       "relationship_reasons": [
         "no-valid-assertion-insufficient-evidence"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": null,
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": true,
@@ -907,7 +1027,12 @@
       "relationship_reasons": [
         "no-valid-assertion-insufficient-evidence"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": null,
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": true,
@@ -942,7 +1067,12 @@
       "relationship_reasons": [
         "no-valid-assertion-insufficient-evidence"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": null,
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": true,
@@ -957,6 +1087,255 @@
       "valid_assertions": []
     },
     "input_canonical_sha256": "87d45c642874c6b47b054a27908f372c8aee0b42e51eca824665fb0edc463530",
+    "matches_expected": true
+  },
+  "B1-NC25": {
+    "expected_relationship": "retry-of",
+    "findings": {
+      "holder_retains_operation_reference": true,
+      "insufficient_evidence": [],
+      "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "holder-reference-previously-recovered"
+      ],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "pending_retractions": [],
+      "relationship": "retry-of",
+      "relationship_reasons": [
+        "valid-assertion"
+      ],
+      "reliance_permitted": true,
+      "reliance_reasons": [
+        "policy-permits-reliance",
+        "reliance-without-confirmed-status"
+      ],
+      "retracted_assertions": [],
+      "status_characterization": "no-known-retraction",
+      "status_known_through": null,
+      "status_last_retrieved_at": "2026-12-16T18:00:00Z",
+      "subsequent_task_authorized": true,
+      "successor_conditions": {
+        "assertion_authorized": true,
+        "holder_reachable": false,
+        "reference_authorized": true,
+        "reference_available": true,
+        "reference_resolved": true
+      },
+      "unavailability_reasons": [],
+      "valid_assertions": [
+        {
+          "assertion_id": "asrt-050",
+          "source": "app:hotel-booking-service",
+          "type": "retry-of"
+        }
+      ]
+    },
+    "input_canonical_sha256": "279572eac6e2deb4ebc66cde18e9161e02a0370c2faa9cb027d5c3c2e52aeae1",
+    "matches_expected": true
+  },
+  "B1-NC26": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "holder_retains_operation_reference": true,
+      "insufficient_evidence": [
+        "holder-unreachable"
+      ],
+      "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "direct-reference"
+      ],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "pending_retractions": [],
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "no-valid-assertion-insufficient-evidence"
+      ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
+      "retracted_assertions": [],
+      "status_characterization": null,
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
+      "subsequent_task_authorized": true,
+      "successor_conditions": {
+        "assertion_authorized": true,
+        "holder_reachable": false,
+        "reference_authorized": true,
+        "reference_available": true,
+        "reference_resolved": true
+      },
+      "unavailability_reasons": [
+        "holder-unreachable"
+      ],
+      "valid_assertions": []
+    },
+    "input_canonical_sha256": "c02483cfe9588f0027617867edf1677bb3514e57d0f72fb06879bf6383a2da08",
+    "matches_expected": true
+  },
+  "B1-NC27": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "holder_retains_operation_reference": true,
+      "insufficient_evidence": [
+        "expired"
+      ],
+      "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "holder-reference-previously-recovered"
+      ],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "pending_retractions": [],
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "no-valid-assertion-insufficient-evidence"
+      ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
+      "retracted_assertions": [],
+      "status_characterization": null,
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
+      "subsequent_task_authorized": true,
+      "successor_conditions": {
+        "assertion_authorized": true,
+        "holder_reachable": false,
+        "reference_authorized": true,
+        "reference_available": true,
+        "reference_resolved": true
+      },
+      "unavailability_reasons": [
+        "expired"
+      ],
+      "valid_assertions": []
+    },
+    "input_canonical_sha256": "798d622481c31041d7414731e13b0d05d096bd8cda8df75450838acb0d9dc38a",
+    "matches_expected": true
+  },
+  "B1-NC28": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "holder_retains_operation_reference": true,
+      "insufficient_evidence": [],
+      "invalid_evidence": [
+        "integrity-failure"
+      ],
+      "operation_reference_reasons": [
+        "holder-reference-previously-recovered"
+      ],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "pending_retractions": [],
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "no-valid-assertion-invalid-evidence"
+      ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
+      "retracted_assertions": [],
+      "status_characterization": null,
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
+      "subsequent_task_authorized": true,
+      "successor_conditions": {
+        "assertion_authorized": true,
+        "holder_reachable": false,
+        "reference_authorized": true,
+        "reference_available": true,
+        "reference_resolved": true
+      },
+      "unavailability_reasons": [],
+      "valid_assertions": []
+    },
+    "input_canonical_sha256": "a1a420293601fdcd51a1884010f41aa88a312dd714b97b602feebc7a380213de",
+    "matches_expected": true
+  },
+  "B1-NC29": {
+    "expected_relationship": "retry-of",
+    "findings": {
+      "holder_retains_operation_reference": true,
+      "insufficient_evidence": [],
+      "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "holder-reference-previously-recovered"
+      ],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "pending_retractions": [],
+      "relationship": "retry-of",
+      "relationship_reasons": [
+        "valid-assertion"
+      ],
+      "reliance_permitted": false,
+      "reliance_reasons": [
+        "status-not-confirmed-through-evaluation-time"
+      ],
+      "retracted_assertions": [],
+      "status_characterization": "no-known-retraction",
+      "status_known_through": "2026-12-16T00:00:00Z",
+      "status_last_retrieved_at": "2026-12-17T00:00:00Z",
+      "subsequent_task_authorized": true,
+      "successor_conditions": {
+        "assertion_authorized": true,
+        "holder_reachable": false,
+        "reference_authorized": true,
+        "reference_available": true,
+        "reference_resolved": true
+      },
+      "unavailability_reasons": [],
+      "valid_assertions": [
+        {
+          "assertion_id": "asrt-057",
+          "source": "app:hotel-booking-service",
+          "type": "retry-of"
+        }
+      ]
+    },
+    "input_canonical_sha256": "581dfff77be224551149e019dbf5cce0ccb7688bb1f71744aba10d945990949c",
+    "matches_expected": true
+  },
+  "B1-NC30": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "holder_retains_operation_reference": true,
+      "insufficient_evidence": [
+        "holder-unreachable"
+      ],
+      "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "holder-reference-unavailable-holder-unreachable"
+      ],
+      "original_operation_identified": false,
+      "original_outcome_recovered": false,
+      "pending_retractions": [],
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "no-valid-assertion-insufficient-evidence"
+      ],
+      "reliance_permitted": false,
+      "reliance_reasons": [
+        "no-valid-assertion-to-rely-on"
+      ],
+      "retracted_assertions": [],
+      "status_characterization": null,
+      "status_known_through": null,
+      "status_last_retrieved_at": "2026-12-17T00:00:00Z",
+      "subsequent_task_authorized": true,
+      "successor_conditions": {
+        "assertion_authorized": true,
+        "holder_reachable": false,
+        "reference_authorized": true,
+        "reference_available": true,
+        "reference_resolved": true
+      },
+      "unavailability_reasons": [
+        "holder-unreachable"
+      ],
+      "valid_assertions": []
+    },
+    "input_canonical_sha256": "bd2f7111bfd9179e978c25697cb79e03c425e0e8ed0fa9438632006528dbf121",
     "matches_expected": true
   },
   "B1-R01": {
@@ -975,7 +1354,12 @@
       "relationship_reasons": [
         "valid-assertion"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": "no-known-retraction",
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -1012,7 +1396,12 @@
       "relationship_reasons": [
         "valid-assertion"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": "no-known-retraction",
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -1049,7 +1438,12 @@
       "relationship_reasons": [
         "no-assertion-present"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": null,
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -1080,7 +1474,12 @@
       "relationship_reasons": [
         "conflicting-assertions"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": "no-known-retraction",
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -1124,7 +1523,12 @@
       "relationship_reasons": [
         "no-valid-assertion-invalid-evidence"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": null,
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -1157,7 +1561,12 @@
       "relationship_reasons": [
         "no-valid-assertion-insufficient-evidence"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": null,
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -1190,7 +1599,12 @@
       "relationship_reasons": [
         "no-assertion-present"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": null,
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -1221,7 +1635,12 @@
       "relationship_reasons": [
         "valid-assertion"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": "no-known-retraction",
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -1260,7 +1679,12 @@
       "relationship_reasons": [
         "no-valid-assertion-insufficient-evidence"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": null,
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": null,
@@ -1293,7 +1717,12 @@
       "relationship_reasons": [
         "valid-assertion"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": "no-known-retraction",
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": true,
@@ -1332,7 +1761,12 @@
       "relationship_reasons": [
         "no-valid-assertion-insufficient-evidence"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": null,
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": false,
@@ -1365,7 +1799,12 @@
       "relationship_reasons": [
         "no-assertion-present"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": null,
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": true,
@@ -1396,7 +1835,12 @@
       "relationship_reasons": [
         "valid-assertion"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": "no-known-retraction",
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": true,
@@ -1435,7 +1879,12 @@
       "relationship_reasons": [
         "no-valid-assertion-insufficient-evidence"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": null,
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": true,
@@ -1468,7 +1917,12 @@
       "relationship_reasons": [
         "conflicting-assertions"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": "no-known-retraction",
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": true,
@@ -1512,7 +1966,12 @@
       "relationship_reasons": [
         "no-valid-assertion-invalid-evidence"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": null,
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": true,
@@ -1543,7 +2002,12 @@
       "relationship_reasons": [
         "no-assertion-present"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": null,
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": false,
@@ -1576,7 +2040,12 @@
       "relationship_reasons": [
         "no-valid-assertion-insufficient-evidence"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": null,
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": false,
@@ -1609,7 +2078,12 @@
       "relationship_reasons": [
         "valid-assertion"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": "no-known-retraction",
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": true,
@@ -1648,7 +2122,12 @@
       "relationship_reasons": [
         "no-valid-assertion-insufficient-evidence"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": null,
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": true,
@@ -1681,7 +2160,12 @@
       "relationship_reasons": [
         "valid-assertion"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": "no-known-retraction",
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": true,
@@ -1720,7 +2204,12 @@
       "relationship_reasons": [
         "no-valid-assertion-insufficient-evidence"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": null,
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": false,
@@ -1753,7 +2242,12 @@
       "relationship_reasons": [
         "valid-assertion"
       ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
       "retracted_assertions": [],
+      "status_characterization": "no-known-retraction",
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
       "subsequent_task_authorized": true,
       "successor_conditions": {
         "assertion_authorized": true,
@@ -1772,6 +2266,225 @@
       ]
     },
     "input_canonical_sha256": "0e1e6b909ed793466423ac35b55b0fea35660af31a213e83932c816ed6802b06",
+    "matches_expected": true
+  },
+  "B1-R24": {
+    "expected_relationship": "retry-of",
+    "findings": {
+      "holder_retains_operation_reference": true,
+      "insufficient_evidence": [],
+      "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "holder-reference-previously-recovered"
+      ],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "pending_retractions": [],
+      "relationship": "retry-of",
+      "relationship_reasons": [
+        "valid-assertion"
+      ],
+      "reliance_permitted": null,
+      "reliance_reasons": [],
+      "retracted_assertions": [],
+      "status_characterization": "no-known-retraction",
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
+      "subsequent_task_authorized": true,
+      "successor_conditions": {
+        "assertion_authorized": true,
+        "holder_reachable": false,
+        "reference_authorized": true,
+        "reference_available": true,
+        "reference_resolved": true
+      },
+      "unavailability_reasons": [],
+      "valid_assertions": [
+        {
+          "assertion_id": "asrt-049",
+          "source": "app:hotel-booking-service",
+          "type": "retry-of"
+        }
+      ]
+    },
+    "input_canonical_sha256": "012beeb393cdb052adf4a039914c99421ba9760e1c850e6ee5ff2b3583b9171e",
+    "matches_expected": true
+  },
+  "B1-R25": {
+    "expected_relationship": "retry-of",
+    "findings": {
+      "holder_retains_operation_reference": true,
+      "insufficient_evidence": [],
+      "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "holder-reference-previously-recovered"
+      ],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "pending_retractions": [],
+      "relationship": "retry-of",
+      "relationship_reasons": [
+        "valid-assertion"
+      ],
+      "reliance_permitted": true,
+      "reliance_reasons": [
+        "policy-permits-reliance",
+        "reliance-without-confirmed-status"
+      ],
+      "retracted_assertions": [],
+      "status_characterization": "no-known-retraction",
+      "status_known_through": null,
+      "status_last_retrieved_at": "2026-12-16T18:00:00Z",
+      "subsequent_task_authorized": true,
+      "successor_conditions": {
+        "assertion_authorized": true,
+        "holder_reachable": false,
+        "reference_authorized": true,
+        "reference_available": true,
+        "reference_resolved": true
+      },
+      "unavailability_reasons": [],
+      "valid_assertions": [
+        {
+          "assertion_id": "asrt-050",
+          "source": "app:hotel-booking-service",
+          "type": "retry-of"
+        }
+      ]
+    },
+    "input_canonical_sha256": "279572eac6e2deb4ebc66cde18e9161e02a0370c2faa9cb027d5c3c2e52aeae1",
+    "matches_expected": true
+  },
+  "B1-R26": {
+    "expected_relationship": "retry-of",
+    "findings": {
+      "holder_retains_operation_reference": true,
+      "insufficient_evidence": [],
+      "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "holder-reference-previously-recovered"
+      ],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "pending_retractions": [],
+      "relationship": "retry-of",
+      "relationship_reasons": [
+        "valid-assertion"
+      ],
+      "reliance_permitted": true,
+      "reliance_reasons": [
+        "status-confirmed-through-evaluation-time"
+      ],
+      "retracted_assertions": [],
+      "status_characterization": "confirmed-not-retracted",
+      "status_known_through": "2026-12-17T00:00:00Z",
+      "status_last_retrieved_at": "2026-12-16T18:00:00Z",
+      "subsequent_task_authorized": true,
+      "successor_conditions": {
+        "assertion_authorized": true,
+        "holder_reachable": false,
+        "reference_authorized": true,
+        "reference_available": true,
+        "reference_resolved": true
+      },
+      "unavailability_reasons": [],
+      "valid_assertions": [
+        {
+          "assertion_id": "asrt-051",
+          "source": "app:hotel-booking-service",
+          "type": "retry-of"
+        }
+      ]
+    },
+    "input_canonical_sha256": "a53aa5620605e3063c55d18a68f853366518f42a4c66e6d6729f855d1c3129d5",
+    "matches_expected": true
+  },
+  "B1-R27": {
+    "expected_relationship": "unknown",
+    "findings": {
+      "holder_retains_operation_reference": true,
+      "insufficient_evidence": [],
+      "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "holder-reference-previously-recovered"
+      ],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "pending_retractions": [],
+      "relationship": "unknown",
+      "relationship_reasons": [
+        "no-assertion-present"
+      ],
+      "reliance_permitted": false,
+      "reliance_reasons": [
+        "no-valid-assertion-to-rely-on"
+      ],
+      "retracted_assertions": [
+        {
+          "assertion_id": "asrt-052",
+          "source": "app:hotel-booking-service"
+        }
+      ],
+      "status_characterization": "retracted",
+      "status_known_through": null,
+      "status_last_retrieved_at": null,
+      "subsequent_task_authorized": true,
+      "successor_conditions": {
+        "assertion_authorized": true,
+        "holder_reachable": false,
+        "reference_authorized": true,
+        "reference_available": true,
+        "reference_resolved": true
+      },
+      "unavailability_reasons": [],
+      "valid_assertions": []
+    },
+    "input_canonical_sha256": "7b692dd4f856bc598b5f3b028522a54768fe695ef5ee62424d3e956feb577add",
+    "matches_expected": true
+  },
+  "B1-R28": {
+    "expected_relationship": "retry-of",
+    "findings": {
+      "holder_retains_operation_reference": true,
+      "insufficient_evidence": [],
+      "invalid_evidence": [],
+      "operation_reference_reasons": [
+        "holder-reference-previously-recovered"
+      ],
+      "original_operation_identified": true,
+      "original_outcome_recovered": true,
+      "pending_retractions": [],
+      "relationship": "retry-of",
+      "relationship_reasons": [
+        "valid-assertion"
+      ],
+      "reliance_permitted": true,
+      "reliance_reasons": [
+        "policy-permits-reliance",
+        "reliance-without-confirmed-status"
+      ],
+      "retracted_assertions": [],
+      "status_characterization": "no-known-retraction",
+      "status_known_through": "2026-12-16T00:00:00Z",
+      "status_last_retrieved_at": "2026-12-17T00:00:00Z",
+      "subsequent_task_authorized": true,
+      "successor_conditions": {
+        "assertion_authorized": true,
+        "holder_reachable": false,
+        "reference_authorized": true,
+        "reference_available": true,
+        "reference_resolved": true
+      },
+      "unavailability_reasons": [],
+      "valid_assertions": [
+        {
+          "assertion_id": "asrt-053",
+          "source": "app:hotel-booking-service",
+          "type": "retry-of"
+        }
+      ]
+    },
+    "input_canonical_sha256": "27ea547c120969e62ff89583617ee3eb297d29e7b76ac71f13f27f319ba532cc",
     "matches_expected": true
   },
   "_evidence_removal": {

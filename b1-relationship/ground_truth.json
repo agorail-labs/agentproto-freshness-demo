@@ -103,6 +103,30 @@
     "intended_relationship": "unknown",
     "note": "authorized and resolvable but reference unavailable: not identified; unavailability recorded separately from resolution"
   },
+  "B1-NC25": {
+    "intended_relationship": "retry-of",
+    "note": "matched pair, history B: issuer retracted the assertion after recovery and the successor never learns of it; identical evidence, policy and evaluation time must produce findings identical to B1-R25"
+  },
+  "B1-NC26": {
+    "intended_relationship": "unknown",
+    "note": "assertion not previously recovered and holder unreachable: acquisition still gated, isolated from the direct reference path"
+  },
+  "B1-NC27": {
+    "intended_relationship": "unknown",
+    "note": "previously recovered assertion expired: recovery does not excuse the assertion's own expiry check"
+  },
+  "B1-NC28": {
+    "intended_relationship": "unknown",
+    "note": "previously recovered assertion integrity does not verify: recovery does not excuse the assertion's own integrity check"
+  },
+  "B1-NC29": {
+    "intended_relationship": "retry-of",
+    "note": "B1-R28's evidence under a require-confirmed-status policy: relationship finding unchanged, reliance refused \u2014 reliance is a separate recorded result"
+  },
+  "B1-NC30": {
+    "intended_relationship": "unknown",
+    "note": "unreachable holder, nothing previously recovered: nothing obtainable, nothing to characterize; retrieval alone establishes no status coverage"
+  },
   "B1-R01": {
     "intended_relationship": "retry-of",
     "note": "valid authorized retry assertion (positive control)"
@@ -194,5 +218,25 @@
   "B1-R23": {
     "intended_relationship": "retry-of",
     "note": "holder unreachable but reference previously recovered: still identified and resolvable"
+  },
+  "B1-R24": {
+    "intended_relationship": "retry-of",
+    "note": "previously recovered assertion, holder now unreachable: still usable (reachability governs acquisition, not validity of recovered evidence)"
+  },
+  "B1-R25": {
+    "intended_relationship": "retry-of",
+    "note": "matched pair, history A: recovered assertion remains in force; finding records no-known-retraction, not confirmation"
+  },
+  "B1-R26": {
+    "intended_relationship": "retry-of",
+    "note": "authoritative status evidence covers the period through the evaluation time: confirmed not retracted; reliance permitted under a require-confirmed-status policy"
+  },
+  "B1-R27": {
+    "intended_relationship": "unknown",
+    "note": "known authenticated effective retraction of a previously recovered assertion: recovery is not immunity; no reliance on a retracted assertion"
+  },
+  "B1-R28": {
+    "intended_relationship": "retry-of",
+    "note": "retrieval at the evaluation time does not extend status coverage beyond the authoritative through-time; reliance permitted by policy without confirmed status"
   }
 }
